@@ -1,0 +1,1362 @@
+[
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Host / End System",
+    "term_vi": "Thiết bị đầu cuối",
+    "def": "Thiết bị tính toán kết nối vào mạng để chạy các ứng dụng mạng của người dùng.",
+    "extra": "Máy tính, điện thoại, máy chủ, camera IoT, smart TV."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Client",
+    "term_vi": "Máy khách",
+    "def": "Tiến trình khởi tạo yêu cầu dịch vụ trong một lần giao tiếp; thiết bị chạy tiến trình đó thường được gọi là máy khách.",
+    "extra": "Ví dụ: trình duyệt gửi HTTP request. Client/server mô tả vai trò; một host có thể chạy cả hai."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Server",
+    "term_vi": "Máy chủ",
+    "def": "Tiến trình chờ và phục vụ yêu cầu từ client; thiết bị chạy dịch vụ đó thường được gọi là máy chủ.",
+    "extra": "Ví dụ: web server nhận HTTP request và trả response."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Network Edge",
+    "term_vi": "Biên mạng",
+    "def": "Vùng biên của mạng Internet chứa các thiết bị đầu cuối (hosts) và các ứng dụng mạng.",
+    "extra": "Nơi phát sinh và tiếp nhận dữ liệu cuối cùng."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Access Network",
+    "term_vi": "Mạng truy cập",
+    "def": "Hạ tầng mạng vật lý kết nối trực tiếp thiết bị đầu cuối tới bộ định tuyến biên (edge router) đầu tiên.",
+    "extra": "DSL cáp đồng, Cable mạng truyền hình cáp, FTTH cáp quang, Wi-Fi, 4G/5G."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Edge Router",
+    "term_vi": "Bộ định tuyến biên",
+    "def": "Bộ định tuyến ở ranh giới của một mạng; trong mô hình mạng truy cập, đó là router đầu tiên trên đường từ host vào mạng lõi.",
+    "extra": "Phân biệt router gia đình với router biên ISP; không mặc định chúng là cùng một thiết bị."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Guided Media",
+    "term_vi": "Môi trường có định hướng",
+    "def": "Môi trường truyền dẫn trong đó tín hiệu được dẫn dọc theo đường vật lý như dây đồng hoặc sợi quang.",
+    "extra": "Dây đồng truyền tín hiệu điện; sợi quang truyền ánh sáng. Không phải môi trường có định hướng nào cũng dẫn điện."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Unguided Media",
+    "term_vi": "Môi trường không định hướng",
+    "def": "Tín hiệu điện từ lan truyền tự do trong không gian hoặc khí quyển.",
+    "extra": "Sóng vô tuyến (Radio): Wi-Fi, 4G/5G, vệ tinh, Bluetooth."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.1 Biên mạng & Môi trường truyền dẫn (Network Edge & Physical Media)",
+    "term_en": "Transmission Rate (R) / Bandwidth",
+    "term_vi": "Tốc độ truyền / Băng thông",
+    "def": "Số lượng bit dữ liệu có thể đẩy vào đường truyền vật lý trong một đơn vị thời gian (bit/giây).",
+    "extra": "Đơn vị: bps, Mbps, Gbps (1  Gbps = 10^9  bps)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Network Core",
+    "term_vi": "Lõi mạng",
+    "def": "Mạng lưới các thiết bị chuyển mạch (routers, switches) và đường truyền liên kết đan xen nhau để truyền dữ liệu giữa các biên mạng.",
+    "extra": "Hoạt động chủ yếu theo cơ chế chuyển mạch gói (Packet Switching)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Packet",
+    "term_vi": "Gói tin",
+    "def": "Khối dữ liệu nhị phân đã được cắt nhỏ từ thông điệp gốc, kèm theo thông tin điều khiển (header) để định tuyến trên mạng.",
+    "extra": "Chứa địa chỉ IP nguồn và địa chỉ IP đích."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Packet Switching",
+    "term_vi": "Chuyển mạch gói",
+    "def": "Cơ chế chia dữ liệu thành các gói tin rời rạc và chia sẻ động tài nguyên đường truyền; mỗi router chuyển tiếp từng gói độc lập.",
+    "extra": "Chia sẻ thống kê phù hợp lưu lượng ngắt quãng; khi tải cao có thể xuất hiện hàng đợi và mất gói. Không luôn nhanh hơn chuyển mạch kênh."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Store-and-Forward",
+    "term_vi": "Lưu và chuyển tiếp",
+    "def": "Cơ chế router phải nhận toàn bộ các bit của gói tin vào bộ nhớ đệm trước khi bắt đầu phát bit đầu tiên lên liên kết kế tiếp.",
+    "extra": "Trễ truyền tại 1 nút: d_trans = L/R."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Circuit Switching",
+    "term_vi": "Chuyển mạch kênh",
+    "def": "Cơ chế cấp phát tài nguyên đường truyền riêng biệt (dedicated circuit) dành riêng cố định cho một phiên liên lạc từ đầu đến cuối.",
+    "extra": "Tài nguyên đã dành riêng cho phiên được chấp nhận; khi hết tài nguyên, yêu cầu thiết lập mới có thể bị từ chối. Kênh nhàn rỗi vẫn chiếm phần tài nguyên đó."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "FDM (Frequency-Division Multiplexing)",
+    "term_vi": "Ghép kênh phân chia theo tần số",
+    "def": "Kênh truyền được chia thành nhiều dải tần số cố định riêng biệt cho từng người dùng.",
+    "extra": "Mỗi cuộc gọi dùng một dải tần số riêng suốt cuộc gọi (như đài radio)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "TDM (Time-Division Multiplexing)",
+    "term_vi": "Ghép kênh phân chia theo thời gian",
+    "def": "Kênh truyền chia thời gian thành các khung tuần hoàn, mỗi khung chia thành các khe thời gian (time slot) cấp riêng cho một phiên.",
+    "extra": "Mỗi phiên chỉ được phát trong đúng khe thời gian được chỉ định."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Routing",
+    "term_vi": "Định tuyến",
+    "def": "Quá trình mang tính toàn cục (Global) nhằm xác định lộ trình tốt nhất mà gói tin đi từ nguồn đến đích thông qua các thuật toán định tuyến.",
+    "extra": "Routing algorithm tạo ra bảng chuyển tiếp (Forwarding Table)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Forwarding",
+    "term_vi": "Chuyển tiếp",
+    "def": "Hành động mang tính cục bộ (Local) tại một router: chuyển gói tin từ cổng vào (input link) sang cổng ra phù hợp (output link).",
+    "extra": "Tra cứu địa chỉ đích trong bảng chuyển tiếp (Forwarding table lookup)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "ISP (Internet Service Provider)",
+    "term_vi": "Nhà cung cấp dịch vụ Internet",
+    "def": "Tổ chức/doanh nghiệp cung cấp đường truyền và dịch vụ truy cập mạng cho khách hàng.",
+    "extra": "Viettel, VNPT, FPT, Comcast."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "Tier-1 ISP",
+    "term_vi": "ISP Cấp 1",
+    "def": "Mạng có thể tiếp cận toàn Internet qua khách hàng và các thỏa thuận peering, không phải mua IP transit từ nhà cung cấp khác.",
+    "extra": "Không nên định nghĩa chỉ bằng quy mô hay học thuộc danh sách doanh nghiệp."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.2 Lõi mạng & Cơ chế chuyển mạch (Network Core & Switching)",
+    "term_en": "IXP (Internet Exchange Point)",
+    "term_vi": "Điểm trao đổi Internet",
+    "def": "Điểm vật lý nơi nhiều ISP và mạng nội dung (CDN) kết nối trực tiếp để trao đổi lưu lượng miễn phí hoặc giá rẻ (Peering).",
+    "extra": "IXP tạo hạ tầng kết nối; điều kiện trao đổi lưu lượng và chi phí phụ thuộc thỏa thuận giữa các mạng."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Total Nodal Delay (d_nodal)",
+    "term_vi": "Tổng trễ tại nút",
+    "def": "Toàn bộ thời gian một gói tin phải trải qua tại một nút mạng (router).",
+    "extra": "d_nodal = d_proc + d_queue + d_trans + d_prop."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Processing Delay (d_proc)",
+    "term_vi": "Trễ xử lý",
+    "def": "Thời gian router kiểm tra lỗi bit (checksum) và tra bảng định tuyến để tìm cổng ra.",
+    "extra": "Thường rất nhỏ (cỡ micro-giây, μ s)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Queueing Delay (d_queue)",
+    "term_vi": "Trễ hàng đợi",
+    "def": "Thời gian gói tin phải nằm chờ trong bộ đệm (buffer) trước khi được đưa lên đường truyền.",
+    "extra": "Phụ thuộc vào mật độ tải: Tỉ số cường độ giao thông I = (L × a)/(R) (I → 1: trễ tăng vọt)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Transmission Delay (d_trans)",
+    "term_vi": "Trễ truyền",
+    "def": "Thời gian cần thiết để đẩy tất cả các bit của gói tin có độ dài L lên đường truyền có tốc độ R.",
+    "extra": "**d_trans = (L)/(R)** (L: kích thước gói theo bit, R: tốc độ truyền bps).",
+    "question": "Gói 1500 byte qua đường 10 Mbps mất bao lâu để đẩy hết bit? Tăng khoảng cách có đổi giá trị này không?",
+    "answer": "1500 byte = 12.000 bit; L/R = 12.000/10⁷ s = 1,2 ms. Tăng khoảng cách không đổi L/R nếu L và R giữ nguyên."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Propagation Delay (d_prop)",
+    "term_vi": "Trễ lan truyền",
+    "def": "Thời gian một bit tín hiệu điện từ di chuyển trên đường truyền vật lý có độ dài d với vận tốc ánh sáng/vật lý s.",
+    "extra": "**d_prop = (d)/(s)** (s ≈ 2 × 10^8  m/s trong cáp).",
+    "question": "Cáp dài 1000 km, tốc độ tín hiệu 2×10⁸ m/s: một bit mất bao lâu để đi hết cáp?",
+    "answer": "1000 km = 10⁶ m; d/s = 10⁶/(2×10⁸) = 0,005 s = 5 ms."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Packet Loss",
+    "term_vi": "Mất gói tin",
+    "def": "Gói không đến đích; trong mô hình hàng đợi chương 1, nguyên nhân điển hình là bộ đệm router đầy nên gói mới bị loại.",
+    "extra": "TCP có cơ chế phục hồi mất dữ liệu; UDP tự nó không truyền lại, nhưng ứng dụng trên UDP có thể làm việc đó."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Throughput",
+    "term_vi": "Thông lượng",
+    "def": "Tốc độ truyền tải dữ liệu thực tế thành công giữa bên gửi và bên nhận trên một đơn vị thời gian (bps).",
+    "extra": "Thông lượng tức thời (Instantaneous) & Thông lượng trung bình (Average)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Bottleneck Link",
+    "term_vi": "Liên kết thắt cổ chai",
+    "def": "Liên kết mạng trên lộ trình từ nguồn đến đích có tốc độ truyền dẫn R nhỏ nhất, quyết định thông lượng tối đa của toàn tuyến.",
+    "extra": "Với một luồng, bỏ qua overhead và lưu lượng cạnh tranh: throughput ≈ min(R₁, …, Rₙ). Nếu liên kết dùng chung, phải xét phần tốc độ luồng thực nhận."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Traffic Intensity",
+    "term_vi": "Cường độ lưu lượng",
+    "def": "Tỷ số I = La/R, với a là tốc độ gói đến trung bình (gói/s), L là số bit/gói, R là bit/s.",
+    "extra": "I không có đơn vị. I gần 1 dễ gây trễ lớn; I < 1 vẫn có thể mất gói do lưu lượng dồn cục và bộ đệm hữu hạn."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "End-to-End Delay",
+    "term_vi": "Trễ đầu cuối",
+    "def": "Tổng trễ xử lý, hàng đợi, truyền và lan truyền dọc toàn bộ tuyến.",
+    "extra": "Một gói qua N liên kết cùng tốc độ R: d = N×L/R + tổng d_prop nếu bỏ qua xử lý/hàng đợi. N liên kết tương ứng N−1 router trung gian."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.3 Hiệu năng: Độ trễ, Mất gói & Thông lượng (Performance Metrics)",
+    "term_en": "Traceroute",
+    "term_vi": "Theo dõi tuyến",
+    "def": "Công cụ dùng các probe với TTL/hop limit tăng dần để suy ra các chặng router và đo RTT tới từng chặng.",
+    "extra": "RTT của traceroute là khứ hồi tới chặng đó; không được coi là độ trễ một chiều của riêng liên kết vừa đi qua."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Protocol",
+    "term_vi": "Giao thức",
+    "def": "Tập hợp các quy tắc chuẩn xác định dạng, cú pháp, ý nghĩa và thứ tự trao đổi thông điệp giữa các thực thể mạng, cùng hành vi khi gửi/nhận.",
+    "extra": "Ví dụ: HTTP, TCP, IP, Ethernet."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Protocol Stack",
+    "term_vi": "Chồng giao thức",
+    "def": "Cấu trúc phân cấp nhiều tầng chức năng độc lập; mỗi tầng cung cấp dịch vụ cho tầng bên trên và dựa vào dịch vụ tầng dưới.",
+    "extra": "Dễ bảo trì, mở rộng và chuẩn hóa module."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Internet Protocol Stack",
+    "term_vi": "Chồng giao thức Internet",
+    "def": "Mô hình Internet 5 tầng dùng trong giáo trình: Application, Transport, Network, Link, Physical.",
+    "extra": "Một số tài liệu gộp Link và Physical thành một tầng truy cập mạng, tạo mô hình TCP/IP 4 tầng."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Application Layer",
+    "term_vi": "Tầng ứng dụng",
+    "def": "Tầng trên cùng, nơi chạy các ứng dụng mạng và giao thức hỗ trợ người dùng trao đổi dữ liệu.",
+    "extra": "Giao thức: HTTP, SMTP, DNS, FTP. Đơn vị dữ liệu: **Message**."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Transport Layer",
+    "term_vi": "Tầng giao vận",
+    "def": "Cung cấp dịch vụ truyền thông logic trực tiếp giữa các tiến trình (process-to-process) chạy trên các host khác nhau.",
+    "extra": "Giao thức: TCP, UDP. Đơn vị dữ liệu: **Segment**."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Network Layer",
+    "term_vi": "Tầng mạng",
+    "def": "Cung cấp truyền thông logic host-to-host và chuyển tiếp datagram qua các router theo mô hình best-effort của IP.",
+    "extra": "IP không đảm bảo giao đến, đúng thứ tự hay độ trễ. Đơn vị dữ liệu trong giáo trình: Datagram."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Link Layer",
+    "term_vi": "Tầng liên kết dữ liệu",
+    "def": "Chuyển giao dữ liệu giữa hai nút mạng kế cận nhau được nối trực tiếp bởi một liên kết vật lý (node-to-node).",
+    "extra": "Giao thức: Ethernet, 802.11 (Wi-Fi), PPP. Đơn vị dữ liệu: **Frame**."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Physical Layer",
+    "term_vi": "Tầng vật lý",
+    "def": "Chịu trách nhiệm di chuyển từng bit nhị phân cụ thể (0 hoặc 1) qua môi trường truyền dẫn vật lý dưới dạng tín hiệu điện, quang hoặc sóng.",
+    "extra": "Điện áp, đầu nối, bước sóng, cáp mạng. Đơn vị dữ liệu: **Bit**."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "OSI Reference Model",
+    "term_vi": "Mô hình tham chiếu OSI",
+    "def": "Mô hình 7 tầng chuẩn lý thuyết của ISO, có thêm tầng **Presentation** (Biểu diễn: nén, mã hóa) và **Session** (Phiên: đồng bộ, kiểm soát phiên).",
+    "extra": "Internet gộp 2 tầng này vào tầng Application."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Encapsulation",
+    "term_vi": "Sự đóng gói",
+    "def": "Quá trình đi từ trên xuống dưới ở bên gửi: mỗi tầng thêm tiêu đề thông tin điều khiển (Header) của mình vào dữ liệu nhận từ tầng trên.",
+    "extra": "Message → TCP segment / UDP datagram → IP datagram → frame → bit. Tầng liên kết có thể thêm cả trailer; không phải tầng nào cũng chỉ thêm header."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.4 Kiến trúc phân tầng & Đóng gói (Layering & Encapsulation)",
+    "term_en": "Decapsulation",
+    "term_vi": "Sự mở gói",
+    "def": "Quá trình đi từ dưới lên trên ở bên nhận: mỗi tầng bóc tách và xử lý Header của mình, rồi chuyển phần Payload lên tầng trên.",
+    "extra": "Xảy ra tại host nhận hoặc router (đến tầng Network)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.5 An toàn mạng cơ bản (Basic Network Security)",
+    "term_en": "Malware",
+    "term_vi": "Mã độc",
+    "def": "Phần mềm độc hại được kẻ tấn công cài vào thiết bị người dùng để phá hoại, đánh cắp thông tin hoặc chiếm quyền điều khiển.",
+    "extra": "Virus (cần người dùng kích hoạt), Worm (tự lây lan qua mạng)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.5 An toàn mạng cơ bản (Basic Network Security)",
+    "term_en": "Botnet",
+    "term_vi": "Mạng máy tính ma",
+    "def": "Mạng lưới các thiết bị bị lây nhiễm mã độc và bị kẻ tấn công (Botmaster) điều khiển từ xa đồng loạt.",
+    "extra": "Dùng để phát tán thư rác hoặc tấn công DDoS."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.5 An toàn mạng cơ bản (Basic Network Security)",
+    "term_en": "DoS (Denial of Service)",
+    "term_vi": "Tấn công từ chối dịch vụ",
+    "def": "Hành vi làm tê liệt một máy chủ hoặc mạng bằng cách làm cạn kiệt tài nguyên (băng thông, CPU, RAM) để người dùng hợp lệ không thể truy cập.",
+    "extra": "Làm ngập lụt băng thông (bandwidth flooding) hoặc kết nối."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.5 An toàn mạng cơ bản (Basic Network Security)",
+    "term_en": "DDoS (Distributed DoS)",
+    "term_vi": "Tấn công từ chối dịch vụ phân tán",
+    "def": "Tấn công DoS được thực hiện đồng thời từ hàng nghìn, hàng triệu thiết bị phân tán (thường từ Botnet) nhắm vào một mục tiêu.",
+    "extra": "Rất khó ngăn chặn vì lưu lượng đến từ vô số địa chỉ IP khác nhau."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.5 An toàn mạng cơ bản (Basic Network Security)",
+    "term_en": "Packet Sniffing",
+    "term_vi": "Bắt trộm gói tin",
+    "def": "Kẻ tấn công đặt giao diện mạng ở chế độ nhận toàn bộ (promiscuous mode) trên môi trường truyền chia sẻ để đọc lén nội dung gói tin.",
+    "extra": "Công cụ phổ biến: Wireshark; phòng chống bằng mã hóa (HTTPS, TLS)."
+  },
+  {
+    "chapter": "CHƯƠNG 1: TỔNG QUAN MẠNG & MÔ HÌNH PHÂN TẦNG",
+    "section": "1.5 An toàn mạng cơ bản (Basic Network Security)",
+    "term_en": "IP Spoofing",
+    "term_vi": "Giả mạo địa chỉ IP",
+    "def": "Kẻ tấn công tạo và gửi gói tin với địa chỉ IP nguồn giả mạo nhằm mạo danh một thiết bị hoặc người dùng đáng tin cậy.",
+    "extra": "Phòng chống bằng xác thực nguồn (Authentication) và tường lửa."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Client-Server Architecture",
+    "term_vi": "Kiến trúc Khách - Chủ",
+    "def": "Mô hình trong đó máy chủ (Server) luôn bật với địa chỉ IP cố định để phục vụ các yêu cầu từ nhiều máy khách (Client) kết nối ngắt quãng.",
+    "extra": "Web (HTTP), Email (SMTP/IMAP), DNS. Không có giao tiếp trực tiếp giữa các client."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "P2P Architecture (Peer-to-Peer)",
+    "term_vi": "Kiến trúc Ngang hàng",
+    "def": "Mô hình không cần máy chủ trung tâm cố định; các thiết bị đầu cuối (Peers) giao tiếp và chia sẻ tài nguyên trực tiếp với nhau.",
+    "extra": "BitTorrent, Skype thế hệ đầu, mạng Blockchain. Có tính tự mở rộng (Self-scalability)."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Process",
+    "term_vi": "Tiến trình",
+    "def": "Một chương trình đang thực thi bên trong một hệ điều hành trên một máy tính.",
+    "extra": "Các tiến trình trên 2 host khác nhau giao tiếp bằng cách trao đổi thông điệp qua mạng."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Socket",
+    "term_vi": "Socket (Cửa sổ giao tiếp)",
+    "def": "Giao diện phần mềm (API) giữa tiến trình ứng dụng ở tầng Application và chồng giao thức mạng ở tầng Transport bên dưới.",
+    "extra": "Ví như cánh cửa: tiến trình đẩy thông điệp ra cửa và đón nhận thông điệp từ cửa vào."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Port Number",
+    "term_vi": "Số hiệu cổng",
+    "def": "Số nguyên 16-bit dùng cùng địa chỉ IP và giao thức giao vận để phân phối dữ liệu tới socket/dịch vụ trên host.",
+    "extra": "Không định danh duy nhất một tiến trình: nhiều kết nối TCP có thể dùng chung cổng server 80, phân biệt bằng bộ 4 thông số."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Process Addressing",
+    "term_vi": "Định danh tiến trình",
+    "def": "Cặp thông tin gồm **Địa chỉ IP** (xác định host) + **Số hiệu cổng** (xác định socket của tiến trình trên host đó).",
+    "extra": "Ví dụ: `192.168.1.10:80`."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Data Loss Tolerance",
+    "term_vi": "Độ chấp nhận mất dữ liệu",
+    "def": "Mức độ ứng dụng có thể chịu đựng được việc mất mát gói tin trong quá trình truyền.",
+    "extra": "Ứng dụng truyền file, văn bản: Không chấp nhận (Loss-intolerant); Âm thanh/video: Chấp nhận mất một phần (Loss-tolerant)."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.1 Nguyên lý Tầng Ứng dụng & Socket",
+    "term_en": "Application Service Requirements",
+    "term_vi": "Yêu cầu dịch vụ của ứng dụng",
+    "def": "Ứng dụng lựa chọn dịch vụ giao vận dựa trên độ tin cậy, throughput, thời gian và bảo mật.",
+    "extra": "Truyền file cần đủ dữ liệu; thoại tương tác nhạy độ trễ. TCP/UDP cơ bản không bảo đảm deadline; TLS bổ sung bảo mật cho ứng dụng dùng TCP."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP (HyperText Transfer Protocol)",
+    "term_vi": "Giao thức truyền siêu văn bản",
+    "def": "Giao thức tầng ứng dụng của Web theo mô hình request/response. HTTP/1.1 và HTTP/2 dùng TCP; HTTP/3 dùng QUIC trên UDP.",
+    "extra": "HTTP phi trạng thái ở mức ngữ nghĩa yêu cầu; ứng dụng vẫn có thể duy trì phiên bằng cookie và dữ liệu phía server."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Stateless Protocol",
+    "term_vi": "Giao thức phi trạng thái",
+    "def": "Giao thức cho phép hiểu một yêu cầu độc lập mà không phải dựa vào lịch sử các yêu cầu trước.",
+    "extra": "HTTP stateless không cấm server ghi log, lưu giỏ hàng hoặc quản lý session của ứng dụng."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Non-persistent HTTP (HTTP 1.0)",
+    "term_vi": "HTTP không duy trì",
+    "def": "Mỗi kết nối TCP chỉ được mở để gửi đúng một đối tượng Web (file HTML, ảnh...) rồi lập tức đóng lại.",
+    "extra": "Mô hình bài tập: 2 RTT + L/R cho mỗi đối tượng, nếu mở TCP mới, bỏ qua DNS, TLS, xử lý và hàng đợi. HTTP/1.0 thường không duy trì mặc định.",
+    "question": "Một HTML và 3 ảnh, tải tuần tự, TCP mới cho mỗi object, bỏ qua transmission/DNS/TLS: cần bao nhiêu RTT?",
+    "answer": "4 object × 2 RTT/object = 8 RTT. Mỗi object dùng 1 RTT thiết lập TCP và 1 RTT request/response, theo giả thiết đề bỏ qua thời gian truyền, DNS, TLS và tải song song."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Persistent HTTP (HTTP 1.1)",
+    "term_vi": "HTTP duy trì",
+    "def": "Một kết nối TCP duy nhất sau khi mở sẽ được giữ mở để gửi/nhận nhiều đối tượng Web liên tiếp giữa client và server.",
+    "extra": "Sau thiết lập, một yêu cầu tuần tự thường cần khoảng RTT + thời gian truyền đối tượng. Pipelining giúp gửi nhiều request trước khi chờ; không làm RTT vật lý ngắn lại."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "RTT (Round-Trip Time)",
+    "term_vi": "Thời gian khứ hồi",
+    "def": "Khoảng thời gian cần thiết để một gói tin nhỏ di chuyển từ client đến server rồi quay ngược trở lại client.",
+    "extra": "2  RTT cho 1 đối tượng Non-persistent: 1 RTT để bắt tay TCP + 1 RTT gửi yêu cầu HTTP và nhận dữ liệu."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP Request Message",
+    "term_vi": "Thông điệp yêu cầu HTTP",
+    "def": "Trong HTTP/1.x, request có request line, các header, dòng trống và body tùy trường hợp.",
+    "extra": "Ví dụ: GET /index.html HTTP/1.1; header Host xác định máy chủ. HTTP/2 và HTTP/3 dùng định dạng khung nhị phân."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP Response Message",
+    "term_vi": "Thông điệp phản hồi HTTP",
+    "def": "Trong HTTP/1.x, response có status line, các header, dòng trống và body tùy loại phản hồi.",
+    "extra": "Ví dụ: HTTP/1.1 200 OK. Phản hồi 304 không có body chứa đối tượng."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP Methods",
+    "term_vi": "Phương thức HTTP",
+    "def": "Động từ chỉ định hành động mà client muốn thực hiện trên tài nguyên máy chủ.",
+    "extra": "**GET** (lấy dữ liệu), **POST** (gửi dữ liệu form), **HEAD** (chỉ lấy header), **PUT** (tải lên thay thế), **DELETE** (xóa)."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP Status Codes",
+    "term_vi": "Mã trạng thái HTTP",
+    "def": "Mã số 3 chữ số do server trả về trong phản hồi để chỉ định kết quả xử lý yêu cầu.",
+    "extra": "**200 OK** (thành công), **301 Moved Permanently** (chuyển hướng), **304 Not Modified** (dùng cache), **404 Not Found** (không thấy trang)."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Cookie",
+    "term_vi": "Cookie",
+    "def": "Chuỗi dữ liệu nhỏ do máy chủ tạo ra, gửi cho client lưu trong trình duyệt và được client tự động gửi lại kèm theo các yêu cầu sau.",
+    "extra": "Dùng để duy trì trạng thái phiên (session): Giỏ hàng, Đăng nhập, Gợi ý quảng cáo."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Web Cache (Proxy Server)",
+    "term_vi": "Máy chủ đệm Web",
+    "def": "Máy chủ trung gian lưu giữ bản sao của các đối tượng web được yêu cầu gần đây để phục vụ trực tiếp cho client mà không cần gọi đến máy chủ gốc.",
+    "extra": "Giảm độ trễ cho người dùng, giảm lưu lượng trên đường truyền kết nối Internet."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Conditional GET",
+    "term_vi": "Lệnh GET có điều kiện",
+    "def": "Cơ chế client thêm header `If-Modified-Since: <date>` vào yêu cầu GET để kiểm tra đối tượng trong bộ đệm có thay đổi hay chưa.",
+    "extra": "Nếu chưa sửa, server trả lời `304 Not Modified` (body rỗng) → tiết kiệm băng thông."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "Head-of-Line (HOL) Blocking",
+    "term_vi": "Hiện tượng nghẽn đầu dòng",
+    "def": "Hiện tượng phần tử đang chờ ở đầu hàng làm các phần tử sau phải chờ theo.",
+    "extra": "HTTP/1.1 pipelining buộc response theo thứ tự. HTTP/2 xen kẽ stream nhưng mất segment TCP vẫn có thể chặn mọi stream trên kết nối."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP/2",
+    "term_vi": "HTTP thế hệ 2",
+    "def": "Phiên bản HTTP chia thông điệp thành các khung nhị phân (Binary Frames) độc lập và ghép kênh (Multiplexing) trên cùng một kết nối TCP duy nhất.",
+    "extra": "Ghép kênh stream giảm chờ do thứ tự response của HTTP/1.1, nhưng vẫn chịu HOL do TCP khi mất dữ liệu."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.2 Web & Giao thức HTTP",
+    "term_en": "HTTP/3",
+    "term_vi": "HTTP thế hệ 3",
+    "def": "Phiên bản HTTP chạy trên nền giao thức **QUIC** (dựa trên UDP) thay vì TCP truyền thống.",
+    "extra": "Các stream QUIC độc lập giảm HOL giữa stream khi mất gói; trong cùng stream vẫn phải đảm bảo thứ tự. 0-RTT chỉ có điều kiện khi nối lại, không phải mọi kết nối.",
+    "question": "Mất dữ liệu của stream A có bắt mọi stream QUIC khác chờ không? Tại sao không được nói hết mọi HOL?",
+    "answer": "Mất dữ liệu stream A không buộc các stream QUIC độc lập phải chờ khôi phục byte của A như TCP. Nhưng A vẫn cần dữ liệu đúng thứ tự; QPACK và các phụ thuộc ứng dụng còn có thể gây chờ."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.3 Thư điện tử (Electronic Mail)",
+    "term_en": "User Agent (UA)",
+    "term_vi": "Tác tử người dùng (Mail client)",
+    "def": "Phần mềm cho phép người dùng đọc, soạn thảo, gửi và quản lý thư điện tử.",
+    "extra": "Outlook, Apple Mail, Thunderbird, Gmail web interface."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.3 Thư điện tử (Electronic Mail)",
+    "term_en": "Mail Server",
+    "term_vi": "Máy chủ thư",
+    "def": "Hệ thống máy chủ quản lý hộp thư người dùng (Mailbox) và hàng đợi thông điệp (Message Queue) cần gửi đi.",
+    "extra": "Chuyển phát thư giữa các mail server qua giao thức SMTP."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.3 Thư điện tử (Electronic Mail)",
+    "term_en": "SMTP (Simple Mail Transfer Protocol)",
+    "term_vi": "Giao thức truyền thư đơn giản",
+    "def": "Giao thức tầng ứng dụng dùng kết nối TCP tin cậy (cổng 25) để đẩy thư từ client lên server hoặc giữa các mail server với nhau.",
+    "extra": "SMTP đẩy thư; mô hình cơ bản trong giáo trình dùng ASCII 7-bit, MIME biểu diễn nội dung khác. Port 25 chủ yếu giữa mail server; submission thường dùng 587."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.3 Thư điện tử (Electronic Mail)",
+    "term_en": "Mail Access Protocol",
+    "term_vi": "Giao thức truy xuất thư",
+    "def": "Giao thức dùng để kéo/lấy thư từ hộp thư trên mail server về thiết bị của người dùng (giao thức **Pull**).",
+    "extra": "Gồm POP3, IMAP và Webmail (HTTP)."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.3 Thư điện tử (Electronic Mail)",
+    "term_en": "POP3 (Post Office Protocol 3)",
+    "term_vi": "Giao thức bưu điện phiên bản 3",
+    "def": "Giao thức truy xuất thư đơn giản; tải thư về máy client rồi thường xóa trên server, không đồng bộ trạng thái giữa nhiều thiết bị.",
+    "extra": "Đơn giản, dùng cổng TCP 110."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.3 Thư điện tử (Electronic Mail)",
+    "term_en": "IMAP (Internet Message Access Protocol)",
+    "term_vi": "Giao thức truy cập thông điệp Internet",
+    "def": "Giao thức truy xuất thư nâng cao; lưu trữ toàn bộ thư và thư mục trên máy chủ, đồng bộ hóa trạng thái (đã đọc, thư mục) trên mọi thiết bị.",
+    "extra": "Cho phép quản lý thư từ xa trên server, dùng cổng TCP 143."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "DNS (Domain Name System)",
+    "term_vi": "Hệ thống tên miền",
+    "def": "Cơ sở dữ liệu phân tán và phân cấp dùng để biên dịch (phân giải) tên máy chủ dễ nhớ (hostname) thành địa chỉ IP mà máy tính sử dụng.",
+    "extra": "DNS cổ điển dùng UDP và TCP cổng 53; TCP còn phục vụ truy vấn thường, ví dụ thử lại khi phản hồi UDP bị cắt ngắn, không chỉ zone transfer."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Root DNS Server",
+    "term_vi": "Máy chủ tên miền gốc",
+    "def": "Tầng cao nhất của cây phân cấp DNS (gồm 13 cụm địa chỉ logic trên toàn cầu), cung cấp địa chỉ IP của các máy chủ TLD tương ứng.",
+    "extra": "Điểm tựa phân giải đầu tiên khi không có cache."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "TLD (Top-Level Domain) Server",
+    "term_vi": "Máy chủ tên miền cấp cao",
+    "def": "Máy chủ quản lý các phần mở rộng tên miền như `.com`, `.org`, `.net`, `.edu` hoặc mã quốc gia `.vn`, `.de`, `.uk`.",
+    "extra": "Cung cấp địa chỉ của Authoritative DNS Server cho từng miền."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Authoritative DNS Server",
+    "term_vi": "Máy chủ tên miền có thẩm quyền",
+    "def": "Máy chủ có thẩm quyền trả lời các bản ghi của một DNS zone do nó phục vụ.",
+    "extra": "Có thể do tổ chức tự vận hành hoặc thuê nhà cung cấp DNS; không bắt buộc đặt trong chính tổ chức."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Local DNS Server (Default Name Server)",
+    "term_vi": "Máy chủ DNS nội bộ",
+    "def": "Máy chủ DNS của mạng nội bộ (ISP hoặc trường học/công ty), là nơi tiếp nhận truy vấn DNS đầu tiên từ máy tính của người dùng.",
+    "extra": "Hoạt động như proxy chuyển tiếp truy vấn và lưu đệm kết quả."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Iterated Query",
+    "term_vi": "Truy vấn lặp",
+    "def": "Kiểu truy vấn mà nếu máy chủ DNS không biết kết quả, nó sẽ trả về địa chỉ IP của máy chủ kế tiếp để client tự kết nối hỏi tiếp.",
+    "extra": "\"Tôi không biết IP này, nhưng bạn hãy đi hỏi server kia đi.\""
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Recursive Query",
+    "term_vi": "Truy vấn đệ quy",
+    "def": "Yêu cầu máy chủ DNS phân giải thay cho bên hỏi và trả kết quả cuối cùng hoặc lỗi.",
+    "extra": "Mô hình phổ biến: host hỏi đệ quy local resolver; resolver hỏi lặp root → TLD → authoritative. Root/TLD thường trả referral, không làm đệ quy cho host.",
+    "question": "Khi DNS cache rỗng, ai hỏi root/TLD/authoritative: host hay local resolver trong mô hình phổ biến?",
+    "answer": "Trong mô hình phổ biến, host hỏi đệ quy local resolver; resolver hỏi lặp root, TLD rồi authoritative và cache kết quả. Cache hit có thể bỏ qua một số hoặc toàn bộ bước hỏi phía trên."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "DNS Caching",
+    "term_vi": "Lưu đệm DNS",
+    "def": "Cơ chế máy chủ DNS lưu tạm thời bản ghi ánh xạ vừa phân giải được vào bộ nhớ trong khoảng thời gian xác định (TTL) để phục vụ nhanh các yêu cầu sau.",
+    "extra": "Giảm thiểu lưu lượng truy vấn lên các máy chủ cấp trên."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "TTL (Time to Live) - DNS",
+    "term_vi": "Thời gian sống của bản ghi",
+    "def": "Khoảng thời gian (tính bằng giây) mà một bản ghi DNS được phép lưu giữ trong bộ nhớ đệm trước khi bị coi là hết hạn và phải truy vấn lại.",
+    "extra": "Giúp kiểm soát độ trễ cập nhật khi đổi địa chỉ IP của máy chủ."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "RR (Resource Record)",
+    "term_vi": "Bản ghi tài nguyên DNS",
+    "def": "Cấu trúc dữ liệu 4 phần cơ bản lưu trong cơ sở dữ liệu DNS theo định dạng: `(Name, Value, Type, TTL)`.",
+    "extra": "Đơn vị lưu trữ thông tin của hệ thống DNS."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Type A Record",
+    "term_vi": "Bản ghi loại A",
+    "def": "Ánh xạ từ Tên máy chủ (Hostname) sang Địa chỉ IPv4 chuẩn.",
+    "extra": "Name = hostname, Value = IPv4. Ví dụ minh họa: www.example.com → 192.0.2.10; đây không phải kết quả DNS thực tế."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Type NS Record",
+    "term_vi": "Bản ghi loại NS",
+    "def": "Định danh máy chủ DNS có thẩm quyền (Authoritative Server) quản lý tên miền đó.",
+    "extra": "`Name = Domain`, `Value = Hostname của DNS server có thẩm quyền`."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Type CNAME Record",
+    "term_vi": "Bản ghi tên định danh chính thức",
+    "def": "Ánh xạ từ một tên bí danh (Alias name) sang tên máy chủ chuẩn thức (Canonical name).",
+    "extra": "Bí danh trỏ tới tên canonical, không trực tiếp chứa địa chỉ IP. Ví dụ: www.example.com → web.example.com."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Type MX Record",
+    "term_vi": "Bản ghi loại MX",
+    "def": "Xác định tên máy chủ nhận thư điện tử (Mail Server) của tên miền tương ứng.",
+    "extra": "Name = miền nhận mail, Value = hostname mail exchanger; có thêm độ ưu tiên. Cùng một tên miền có thể có bản ghi A cho web và MX cho thư."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.4 Hệ thống tên miền (DNS)",
+    "term_en": "Type AAAA Record",
+    "term_vi": "Bản ghi IPv6",
+    "def": "Bản ghi ánh xạ hostname sang địa chỉ IPv6.",
+    "extra": "A → IPv4; AAAA → IPv6. Đây là phần bổ sung để tránh hiểu mọi địa chỉ DNS đều là IPv4."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Self-scalability",
+    "term_vi": "Tính tự mở rộng quy mô",
+    "def": "Đặc tính của mạng P2P: mỗi máy tham gia (Peer) vừa tiêu thụ tài nguyên (download) vừa đóng góp năng lực tải lên (upload) cho toàn mạng.",
+    "extra": "Càng nhiều máy tham gia, tổng dung lượng cung cấp của hệ thống càng tăng."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "BitTorrent",
+    "term_vi": "Giao thức BitTorrent",
+    "def": "Giao thức chia sẻ tệp P2P phổ biến chia tệp thành các mảnh nhỏ (chunks, cỡ 256 KB) để các peer trao đổi chéo lẫn nhau.",
+    "extra": "Tải nhiều mảnh cùng lúc từ nhiều máy khác nhau."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Torrent",
+    "term_vi": "Torrent",
+    "def": "Tập hợp tất cả các peer đang tham gia vào việc cùng tải và chia sẻ một tệp tin cụ thể.",
+    "extra": "Quần thể các máy cùng tham gia tải một file."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Tracker",
+    "term_vi": "Nút theo dõi",
+    "def": "Máy chủ trung tâm trong mạng BitTorrent lưu giữ danh sách các peer đang hoạt động trong torrent để kết nối các peer mới vào mạng.",
+    "extra": "Chỉ điều phối kết nối, không lưu hay truyền nội dung file."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Churn",
+    "term_vi": "Sự biến động thành viên",
+    "def": "Hiện tượng các peer trong mạng P2P có thể tham gia vào hoặc rời khỏi mạng bất cứ lúc nào một cách ngẫu nhiên.",
+    "extra": "Hệ thống P2P phải thiết kế để chịu lỗi khi các nút ngắt kết nối đột ngột."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Rarest First",
+    "term_vi": "Chiến lược Mảnh hiếm nhất",
+    "def": "Thuật toán trong BitTorrent: peer ưu tiên yêu cầu tải các mảnh tệp có ít bản sao nhất trong cộng đồng trước.",
+    "extra": "Giúp nhân bản nhanh các mảnh hiếm, tránh nguy cơ mất hẳn mảnh đó."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Tit-for-Tat",
+    "term_vi": "Chiến lược \"Ăn miếng trả miếng\"",
+    "def": "Cơ chế khuyến khích chia sẻ: peer chỉ ưu tiên tải dữ liệu lên cho 4 peer nào đang cung cấp dữ liệu cho nó với tốc độ nhanh nhất.",
+    "extra": "Mô hình minh họa trong giáo trình ưu tiên 4 peer có tốc độ gửi cho mình cao nhất và đánh giá lại định kỳ; khuyến khích đóng góp, không loại bỏ hoàn toàn tải chùa."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "Optimistic Unchoking",
+    "term_vi": "Mở khóa lạc quan",
+    "def": "Định kỳ (mỗi 30s), peer chọn ngẫu nhiên thêm một peer mới để gửi dữ liệu với hy vọng tìm được đối tác có tốc độ trao đổi tốt hơn.",
+    "extra": "Giúp các peer mới vào mạng có được những mảnh đầu tiên."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.5 Phân phối tệp ngang hàng (P2P File Distribution)",
+    "term_en": "File Distribution Time",
+    "term_vi": "Thời gian phân phối tệp",
+    "def": "Thời gian tối thiểu để N peer nhận đủ file F bit, xét các giới hạn tải lên và tải xuống trong mô hình lý tưởng.",
+    "extra": "Client-server: D_CS ≥ max(NF/u_s, F/d_min). P2P: D_P2P ≥ max(F/u_s, F/d_min, NF/(u_s+Σu_i)). Đây là cận dưới, không phải thời gian thực luôn đạt được.",
+    "question": "Vì sao client-server có giới hạn NF/u_s còn P2P có giới hạn NF/(u_s+Σu_i)?",
+    "answer": "Client-server phải phát tổng NF bit qua upload u_s của server. P2P có thể dùng cả upload của server và peer, tổng u_s+Σu_i. Vẫn phải xét server đưa ít nhất một bản sao vào mạng và peer chậm nhất tải đủ F bit."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.6 Video, CDN & Lập trình socket (bổ sung theo khung giáo trình)",
+    "term_en": "DASH (Dynamic Adaptive Streaming over HTTP)",
+    "term_vi": "Truyền video thích ứng",
+    "def": "Video được chia thành các đoạn có nhiều mức bitrate; client chọn phiên bản đoạn kế tiếp theo điều kiện mạng và buffer.",
+    "extra": "Ví dụ: khi throughput giảm, client chọn bitrate thấp hơn để hạn chế đứng hình. Streaming không mặc định đồng nghĩa dùng UDP."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.6 Video, CDN & Lập trình socket (bổ sung theo khung giáo trình)",
+    "term_en": "CDN (Content Delivery Network)",
+    "term_vi": "Mạng phân phối nội dung",
+    "def": "Hệ thống máy chủ phân tán lưu và phục vụ nội dung gần người dùng về mặt mạng.",
+    "extra": "Giảm tải origin và độ trễ; lựa chọn cụm có thể dựa vào DNS hoặc điều hướng yêu cầu. Gần về địa lý chưa chắc gần về đường mạng."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.6 Video, CDN & Lập trình socket (bổ sung theo khung giáo trình)",
+    "term_en": "TCP Socket Programming",
+    "term_vi": "Lập trình socket TCP",
+    "def": "Server bind/listen rồi accept để tạo socket cho kết nối; client connect; hai bên send/recv trên dòng byte.",
+    "extra": "Socket lắng nghe tiếp tục nhận kết nối mới. recv không bảo đảm mỗi lần trả đúng một thông điệp ứng dụng; cần framing."
+  },
+  {
+    "chapter": "CHƯƠNG 2: TẦNG ỨNG DỤNG (APPLICATION LAYER)",
+    "section": "2.6 Video, CDN & Lập trình socket (bổ sung theo khung giáo trình)",
+    "term_en": "UDP Socket Programming",
+    "term_vi": "Lập trình socket UDP",
+    "def": "Server bind; các bên gửi/nhận datagram bằng sendto/recvfrom mà không cần bắt tay TCP.",
+    "extra": "Mỗi datagram có ranh giới riêng; ứng dụng phải tự xử lý mất gói, đảo thứ tự hoặc tin cậy nếu cần."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.1 Dịch vụ & Ghép kênh / Phân kênh (Multiplexing / Demultiplexing)",
+    "term_en": "Transport Layer",
+    "term_vi": "Tầng giao vận",
+    "def": "Tầng cung cấp kênh truyền thông logic trực tiếp giữa các tiến trình ứng dụng (process-to-process) chạy trên các host khác nhau.",
+    "extra": "Chỉ chạy trên thiết bị đầu cuối (End systems), không chạy trên router mạng lõi."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.1 Dịch vụ & Ghép kênh / Phân kênh (Multiplexing / Demultiplexing)",
+    "term_en": "Multiplexing",
+    "term_vi": "Ghép kênh (tại bên gửi)",
+    "def": "Hành động thu gom dữ liệu từ nhiều socket của các tiến trình khác nhau, gắn thêm tiêu đề tầng giao vận (header) để tạo thành segment và chuyển xuống tầng mạng.",
+    "extra": "Diễn ra ở đầu gửi của mọi giao thức giao vận."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.1 Dịch vụ & Ghép kênh / Phân kênh (Multiplexing / Demultiplexing)",
+    "term_en": "Demultiplexing",
+    "term_vi": "Phân kênh (tại bên nhận)",
+    "def": "Hành động phân tích thông tin tiêu đề trong segment để chuyển giao chính xác dữ liệu đến socket của tiến trình tương ứng.",
+    "extra": "Diễn ra ở đầu nhận dựa trên thông tin cổng và địa chỉ."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.1 Dịch vụ & Ghép kênh / Phân kênh (Multiplexing / Demultiplexing)",
+    "term_en": "Port (Transport Port)",
+    "term_vi": "Cổng giao vận",
+    "def": "Số nguyên 16-bit (0–65535) thuộc không gian cổng của một giao thức giao vận, hỗ trợ phân kênh tới socket.",
+    "extra": "TCP và UDP có không gian cổng riêng. Một số cổng không đủ xác định duy nhất một socket TCP đã kết nối."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.1 Dịch vụ & Ghép kênh / Phân kênh (Multiplexing / Demultiplexing)",
+    "term_en": "Connectionless Demux",
+    "term_vi": "Phân kênh phi kết nối (UDP)",
+    "def": "Cơ chế xác định socket đích chỉ dựa vào **Cặp 2 thông số**: [Địa chỉ IP đích, Số hiệu Port đích].",
+    "extra": "Trong mô hình UDP không kết nối của giáo trình, gói cùng IP/cổng đích tới cùng socket dù nguồn khác nhau. UDP socket đã connect và quy tắc hệ điều hành có thể xét thêm nguồn."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.1 Dịch vụ & Ghép kênh / Phân kênh (Multiplexing / Demultiplexing)",
+    "term_en": "Connection-oriented Demux",
+    "term_vi": "Phân kênh hướng kết nối (TCP)",
+    "def": "Cơ chế xác định socket đích dựa vào **Bộ 4 thông số (4-tuple)**: [Source IP, Source Port, Dest IP, Dest Port].",
+    "extra": "Mỗi kết nối TCP với một client riêng biệt sẽ được hệ điều hành định tuyến về một socket riêng độc lập."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.2 Giao thức phi kết nối: UDP & Internet Checksum",
+    "term_en": "UDP (User Datagram Protocol)",
+    "term_vi": "Giao thức dữ liệu người dùng",
+    "def": "Giao thức giao vận tối giản, phi kết nối (Connectionless), không đảm bảo độ tin cậy, chuyển giao dữ liệu theo cơ chế nỗ lực tối đa (Best-effort).",
+    "extra": "Không bắt tay thiết lập, header siêu nhẹ (chỉ **8 bytes**), không kiểm soát tắc nghẽn. Phù hợp: DNS, Streaming, VoIP."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.2 Giao thức phi kết nối: UDP & Internet Checksum",
+    "term_en": "UDP Header",
+    "term_vi": "Tiêu đề UDP",
+    "def": "Phần đầu gói UDP gồm đúng 4 trường (mỗi trường 2 bytes, tổng 8 bytes): Source Port, Dest Port, Length, Checksum.",
+    "extra": "`Length`: độ dài toàn bộ segment UDP (tính cả header)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.2 Giao thức phi kết nối: UDP & Internet Checksum",
+    "term_en": "Internet Checksum",
+    "term_vi": "Mã kiểm tra lỗi Internet",
+    "def": "Giá trị 16-bit dùng để phát hiện lỗi bit bị đảo (flip) trong quá trình truyền tải segment.",
+    "extra": "Gửi: cộng bù 1 các từ 16-bit rồi đảo bit để tạo checksum. Nhận: cộng cả checksum; tổng 0xFFFF nghĩa là chưa phát hiện lỗi, không chứng minh tuyệt đối không có lỗi.",
+    "question": "Bên nhận cộng bù 1 cả dữ liệu và checksum được 0xFFFF. Kết luận được điều gì, và chưa kết luận được điều gì?",
+    "answer": "Kiểm tra đạt: chưa phát hiện lỗi. Không kết luận tuyệt đối dữ liệu không lỗi, vì các lỗi bit có thể bù nhau. Nếu đảo tổng 0xFFFF thì được 0x0000."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.2 Giao thức phi kết nối: UDP & Internet Checksum",
+    "term_en": "1's Complement Sum",
+    "term_vi": "Phép cộng bù 1",
+    "def": "Phép cộng nhị phân trong đó bit nhớ (carry bit) tràn ra ngoài hàng cao nhất sẽ được cộng ngược lại vào hàng đơn vị thấp nhất.",
+    "extra": "Cộng cả dữ liệu và checksum ở bên nhận phải ra 0xFFFF; nếu đảo tổng kiểm tra thì kết quả phải là 0x0000. Không đảo rồi đòi kết quả vẫn toàn bit 1."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "rdt (Reliable Data Transfer)",
+    "term_vi": "Mô hình truyền dữ liệu tin cậy",
+    "def": "Khung giao thức logic được thiết kế để đảm bảo dữ liệu truyền qua một kênh truyền vật lý không tin cậy được đưa đến đích nguyên vẹn, đúng thứ tự và không thất lạc.",
+    "extra": "Nền tảng lý thuyết xây dựng nên giao thức TCP."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "rdt 1.0",
+    "term_vi": "rdt phiên bản 1.0",
+    "def": "Phiên bản truyền dữ liệu trên kênh truyền hoàn toàn tin cậy: không lỗi bit, không mất gói.",
+    "extra": "Bên gửi chỉ việc gửi, bên nhận chỉ việc nhận; không cần cơ chế kiểm soát nào."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "rdt 2.0",
+    "term_vi": "rdt phiên bản 2.0",
+    "def": "Phiên bản xử lý kênh truyền có lỗi bit: sử dụng mã kiểm tra (Checksum) cùng phản hồi **ACK** (xác nhận đúng) và **NAK** (báo lỗi để gửi lại).",
+    "extra": "Cơ chế dừng và chờ (Stop-and-wait). Dựa trên nguyên lý ARQ (Automatic Repeat reQuest)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "ACK (Positive Acknowledgment)",
+    "term_vi": "Báo nhận thành công",
+    "def": "Thông điệp phản hồi từ receiver báo cho sender biết gói tin vừa rồi đã đến nơi an toàn và không bị lỗi bit.",
+    "extra": "Cho phép sender gửi gói tiếp theo."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "NAK (Negative Acknowledgment)",
+    "term_vi": "Báo nhận thất bại",
+    "def": "Thông điệp phản hồi từ receiver báo cho sender biết gói tin bị lỗi bit và yêu cầu sender gửi lại gói đó.",
+    "extra": "Kích hoạt bên gửi retransmit ngay lập tức."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Fatal Flaw of rdt 2.0",
+    "term_vi": "Lỗi chí mạng của rdt 2.0",
+    "def": "Trường hợp chính thông điệp ACK hoặc NAK gửi về bị lỗi bit trên đường truyền: sender không thể biết receiver đã nhận được hay chưa.",
+    "extra": "Nếu gửi lại bừa bãi sẽ dẫn đến trùng lặp gói (Duplicate packet)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "rdt 2.1",
+    "term_vi": "rdt phiên bản 2.1",
+    "def": "Phiên bản khắc phục lỗi của rdt 2.0 bằng cách thêm **Số thứ tự (Sequence Number: 0 hoặc 1)** vào mỗi gói tin.",
+    "extra": "Giúp receiver phát hiện gói tin gửi lại bị trùng lặp và loại bỏ nó."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "rdt 2.2",
+    "term_vi": "rdt phiên bản 2.2",
+    "def": "Phiên bản loại bỏ hoàn toàn thông điệp NAK (NAK-free): receiver chỉ gửi ACK kèm theo số thứ tự của gói nhận đúng cuối cùng.",
+    "extra": "Khi chờ ACK cho gói 1 mà nhận ACK 0 hoặc ACK lỗi, sender gửi lại gói 1. Không áp dụng ngưỡng 3 duplicate ACK của TCP cho rdt 2.2."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "rdt 3.0",
+    "term_vi": "rdt phiên bản 3.0",
+    "def": "Phiên bản hoàn chỉnh xử lý kênh truyền vừa có lỗi bit, vừa bị mất gói (packet loss): bổ sung thêm **Đồng hồ đếm ngược (Countdown Timer)**.",
+    "extra": "Sender đặt Timer: nếu hết giờ (Timeout) mà chưa nhận được ACK thì tự động truyền lại gói tin.",
+    "question": "Nếu data đến đúng nhưng ACK mất, timer và sequence number phối hợp thế nào để không giao dữ liệu trùng?",
+    "answer": "ACK mất → sender hết timer và truyền lại. Receiver nhận ra sequence number trùng, không giao lại dữ liệu cho ứng dụng, rồi gửi lại ACK."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Stop-and-Wait Operation",
+    "term_vi": "Cơ chế Dừng và Chờ",
+    "def": "Sender chỉ gửi đúng 1 gói tin rồi dừng lại chờ ACK từ receiver trước khi được phép gửi gói tiếp theo.",
+    "extra": "Hiệu năng đường truyền cực kỳ thấp vì thời gian nhàn rỗi chờ RTT quá lớn: Hiệu suất U_sender = (L/R)/(RTT + L/R)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Pipelining",
+    "term_vi": "Cơ chế Đường ống",
+    "def": "Kỹ thuật cho phép sender gửi liên tiếp nhiều gói tin cùng lúc mà không cần đợi ACK của từng gói, miễn là chưa vượt quá giới hạn cửa sổ.",
+    "extra": "Tăng vọt hiệu năng sử dụng đường truyền; yêu cầu tăng dải số thứ tự và bộ đệm ở hai đầu."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Go-Back-N (GBN)",
+    "term_vi": "Giao thức Quay lui N",
+    "def": "Giao thức đường ống dùng cửa sổ trượt kích thước N: receiver chỉ nhận gói đúng thứ tự (loại bỏ mọi gói sai thứ tự), dùng **Cumulative ACK**; sender chỉ duy trì 1 Timer duy nhất cho gói chưa nhận ACK cũ nhất.",
+    "extra": "Khi Timeout: Sender truyền lại **toàn bộ** các gói chưa có ACK trong cửa sổ tính từ gói bị lỗi trở đi (lãng phí băng thông).",
+    "question": "Gửi gói 0,1,2,3; gói 1 mất, các ACK còn lại không mất. Receiver làm gì với 2,3; sender gửi lại gì khi timeout?",
+    "answer": "Sau khi nhận 0, receiver chờ 1; loại 2,3 đến sai thứ tự và tiếp tục ACK 0. Khi timer của gói 1 hết, sender truyền lại 1,2,3 (các gói đã gửi nhưng chưa được ACK)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Cumulative ACK",
+    "term_vi": "Báo nhận lũy tích",
+    "def": "Báo nhận lũy tích xác nhận toàn bộ dữ liệu liên tục trước một mốc; ý nghĩa con số ACK phụ thuộc giao thức.",
+    "extra": "GBN trong giáo trình: ACK n xác nhận đến gói n. TCP: ACK n xác nhận đến byte n−1 và đang chờ byte n.",
+    "question": "GBN ACK 5 và TCP ACK 5 khác nhau thế nào về đơn vị đánh số và phần dữ liệu đã xác nhận?",
+    "answer": "GBN ACK 5: đã nhận liên tục đến gói số 5 theo quy ước giáo trình. TCP ACK 5: đã nhận liên tục đến byte số 4 và chờ byte 5. GBN đánh số gói; TCP đánh số byte."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Selective Repeat (SR)",
+    "term_vi": "Giao thức Truyền lại chọn lọc",
+    "def": "Giao thức đường ống nâng cao: receiver có bộ đệm để lưu các gói đến đúng nhưng sai thứ tự và gửi ACK riêng lẻ (Individual ACK) cho từng gói; sender duy trì Timer riêng cho mỗi gói.",
+    "extra": "Khi Timeout gói nào, sender **chỉ truyền lại đúng duy nhất** gói bị mất đó → tối ưu băng thông.",
+    "question": "Trong cùng tình huống gói 1 mất, SR xử lý gói 2,3 và timeout khác GBN thế nào?",
+    "answer": "Receiver buffer 2,3 nếu còn trong cửa sổ và ACK riêng từng gói. Khi gói 1 timeout, sender chỉ gửi lại 1. Khi 1 đến, receiver giao liên tục 1,2,3 cho ứng dụng."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Window Size (N)",
+    "term_vi": "Kích thước cửa sổ",
+    "def": "Số lượng tối đa các gói tin được phép gửi đi mà chưa cần nhận phản hồi ACK tại một thời điểm.",
+    "extra": "Trong GBN/SR thường tính theo gói; rwnd/cwnd của TCP thường tính theo byte. Cửa sổ pipelining không tự nó đồng nghĩa kiểm soát tắc nghẽn."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.3 Nguyên lý truyền dữ liệu tin cậy (Reliable Data Transfer - rdt)",
+    "term_en": "Sequence Number Space",
+    "term_vi": "Không gian số thứ tự",
+    "def": "Với k bit, số thứ tự quay vòng theo modulo 2^k; cửa sổ phải đủ nhỏ để tránh nhầm gói cũ và mới.",
+    "extra": "GBN cơ bản: N ≤ 2^k−1. SR với hai cửa sổ cùng cỡ N: N ≤ 2^(k−1). Ví dụ k=3: GBN tối đa 7, SR tối đa 4.",
+    "question": "Số thứ tự dài 3 bit thì cửa sổ SR tối đa bao nhiêu? Vì sao không dùng cả 8 giá trị cho cửa sổ?",
+    "answer": "3 bit có 8 số thứ tự; SR với hai cửa sổ bằng nhau dùng tối đa 4. Cần tách vùng số của gói cũ và gói mới khi quay vòng để tránh nhận nhầm bản truyền lại."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TCP (Transmission Control Protocol)",
+    "term_vi": "Giao thức điều khiển truyền vận",
+    "def": "Giao thức hướng kết nối (Connection-oriented), cung cấp kênh truyền tin cậy, song công toàn phần (Full-duplex) và coi dữ liệu là một dòng byte liên tục (Stream of bytes).",
+    "extra": "Đảm bảo đúng thứ tự, không mất mát, có kiểm soát luồng và tắc nghẽn."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TCP Sequence Number (Seq #)",
+    "term_vi": "Số thứ tự byte TCP",
+    "def": "Số thứ tự của **byte đầu tiên** trong dòng dữ liệu mà segment đó đang chuyên chở.",
+    "extra": "Đánh số theo byte dữ liệu, không phải theo số thứ tự của packet."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TCP Acknowledgment Number (Ack #)",
+    "term_vi": "Số báo nhận TCP",
+    "def": "Số thứ tự của **byte tiếp theo** mà bên nhận đang trông đợi được nhận từ bên gửi (mang tính lũy tích Cumulative).",
+    "extra": "Báo `Ack = 535` nghĩa là đã nhận tốt đến byte 534, đang đợi byte 535.",
+    "question": "Đang chờ byte 1000, nhận đúng segment Seq=1000 dài 500 byte thì ACK bao nhiêu? Nếu nhận Seq=2000 trước thì sao?",
+    "answer": "Nếu đã nhận liên tục trước đó: Seq=1000 dài 500 mang byte 1000…1499 → ACK 1500. Nếu Seq=2000 đến trước khi nhận vùng bắt đầu ở 1000, cumulative ACK vẫn là 1000."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "Piggybacking",
+    "term_vi": "Cõng dữ liệu",
+    "def": "Kỹ thuật ghép thông tin điều khiển (như ACK) vào trong chính segment mang dữ liệu gửi ngược lại thay vì tạo một segment rỗng riêng.",
+    "extra": "Tối ưu hóa số lượng gói tin trao đổi trên mạng."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "SampleRTT",
+    "term_vi": "RTT đo mẫu",
+    "def": "Thời gian thực tế đo được từ lúc phát một segment đi cho đến khi nhận được ACK của chính segment đó về.",
+    "extra": "Trong mô hình cơ bản, không lấy mẫu từ segment truyền lại vì ACK gây nhập nhằng; TCP timestamp là một ngoại lệ. Không cần mô tả là đo ngẫu nhiên."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "EstimatedRTT",
+    "term_vi": "RTT ước lượng trung bình",
+    "def": "Giá trị RTT trung bình trơn được tính bằng công thức trung bình động có trọng số nhân (EWMA) qua các lần đo SampleRTT.",
+    "extra": "EstimatedRTT = (1 - α)EstimatedRTT + α × SampleRTT (thường chọn α = 0.125)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "DevRTT",
+    "term_vi": "Độ lệch RTT",
+    "def": "Ước lượng mức độ biến động (dao động) của SampleRTT so với EstimatedRTT.",
+    "extra": "DevRTT = (1−β)×DevRTT + β×|SampleRTT−EstimatedRTT|, β=0,25. Quy ước dùng EstimatedRTT cũ/mới phải theo đề; RFC 6298 cập nhật độ lệch bằng RTT ước lượng cũ trước."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TimeoutInterval",
+    "term_vi": "Khoảng thời gian quá hạn TCP",
+    "def": "Thời gian đếm ngược mà nếu chưa nhận được ACK thì TCP sẽ coi là mất gói và kích hoạt truyền lại.",
+    "extra": "Mô hình giáo trình: TimeoutInterval = EstimatedRTT + 4 × DevRTT. RFC 6298 còn xét độ phân giải đồng hồ, giới hạn RTO và exponential backoff; không coi công thức đơn giản là toàn bộ chuẩn."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "Fast Retransmit",
+    "term_vi": "Truyền lại nhanh",
+    "def": "Cơ chế kích hoạt truyền lại ngay lập tức segment bị mất khi sender nhận được **3 Duplicate ACKs** liên tiếp mà không cần chờ hết hạn Timer.",
+    "extra": "Giảm độ trễ phục hồi gói tin đáng kể so với việc ngồi đợi Timeout."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "Flow Control",
+    "term_vi": "Kiểm soát luồng",
+    "def": "Cơ chế điều tiết tốc độ gửi của sender để tốc độ này không vượt quá khả năng xử lý và dung lượng bộ đệm (buffer) của receiver.",
+    "extra": "Bảo vệ bộ đệm bên nhận không bị tràn lụt dữ liệu.",
+    "question": "Receiver chậm và router nghẽn là hai vấn đề khác nhau thế nào? rwnd và cwnd bảo vệ bên nào?",
+    "answer": "Receiver chậm có thể làm đầy buffer nhận: rwnd giới hạn theo chỗ trống của receiver. Router nghẽn là vấn đề tài nguyên trong mạng: sender điều chỉnh cwnd. Dữ liệu chưa ACK chịu giới hạn min(rwnd,cwnd)."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "Receive Window (`rwnd`)",
+    "term_vi": "Cửa sổ bên nhận",
+    "def": "Trường 16-bit trong TCP header thông báo số lượng byte còn trống trong bộ đệm nhận để bên gửi tự giới hạn lượng dữ liệu chưa ACK.",
+    "extra": "rwnd = RcvBuffer − (LastByteRcvd − LastByteRead) trong mô hình đơn giản. Bytes chưa ACK ≤ min(rwnd, cwnd). Header có trường window 16-bit; window scaling có thể mở rộng giá trị hiệu dụng."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "3-Way Handshake",
+    "term_vi": "Bắt tay 3 bước",
+    "def": "Quy trình 3 bước trao đổi thông điệp điều khiển giữa client và server để thống nhất các tham số khởi tạo trước khi truyền dữ liệu.",
+    "extra": "Bước 1: Client gửi `SYN (Seq=x)`.  <br>Bước 2: Server trả lời `SYN-ACK (Seq=y, Ack=x+1)`.  <br>Bước 3: Client gửi lại `ACK (Seq=x+1, Ack=y+1)`.",
+    "question": "Client bắt đầu Seq=100, server Seq=500. Viết Seq/Ack của SYN-ACK và ACK bước 3.",
+    "answer": "Bước 2: SYN-ACK Seq=500, Ack=101. Bước 3: ACK Seq=101, Ack=501. SYN của mỗi bên tiêu thụ một số thứ tự."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "SYN Flood Attack",
+    "term_vi": "Tấn công tràn ngập SYN",
+    "def": "Cuộc tấn công DoS trong đó kẻ tấn công gửi ồ ạt các gói `SYN` nhưng không bao giờ gửi lại gói `ACK` bước 3, làm cạn kiệt bảng quản lý kết nối nửa mở của server.",
+    "extra": "Phòng chống bằng kỹ thuật **SYN Cookies**."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TCP Teardown (Connection Teardown)",
+    "term_vi": "Đóng kết nối TCP",
+    "def": "Mỗi chiều TCP đóng độc lập bằng FIN và ACK; sơ đồ điển hình có bốn segment nhưng ACK và FIN có thể được gộp.",
+    "extra": "FIN tiêu thụ một số thứ tự. Bên chủ động đóng thường vào TIME_WAIT; có cả trường hợp hai bên đóng đồng thời."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TIME_WAIT State",
+    "term_vi": "Trạng thái TIME_WAIT",
+    "def": "Trạng thái giữ thông tin kết nối đã đóng trong 2 × MSL để xử lý segment cũ và FIN truyền lại.",
+    "extra": "ACK cuối vẫn có thể mất; TIME_WAIT cho phép nhận FIN truyền lại và gửi lại ACK, không bảo đảm ACK cuối không bao giờ mất."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "MSS (Maximum Segment Size)",
+    "term_vi": "Kích thước dữ liệu TCP tối đa",
+    "def": "Số byte dữ liệu ứng dụng tối đa trong một TCP segment; không bao gồm TCP/IP header.",
+    "extra": "Khác MTU là kích thước gói IP tối đa mà liên kết mang được. Ví dụ IPv4 không option, MTU 1500 → MSS thường 1460 byte."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.4 Giao thức TCP: Đánh số, Bắt tay, Kiểm soát luồng & Đóng kết nối",
+    "term_en": "TCP Header",
+    "term_vi": "Tiêu đề TCP",
+    "def": "Header cơ bản dài 20 byte, gồm cổng, seq/ack, độ dài header, cờ điều khiển, receive window, checksum và urgent pointer.",
+    "extra": "Options làm header dài hơn. SYN/FIN tiêu thụ số thứ tự; ACK thuần không tiêu thụ số thứ tự."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "Congestion Control",
+    "term_vi": "Kiểm soát tắc nghẽn",
+    "def": "Điều chỉnh lượng gửi để hạn chế quá tải các liên kết và hàng đợi trong mạng.",
+    "extra": "Flow control bảo vệ receiver bằng rwnd; congestion control bảo vệ mạng bằng cwnd. Hai giới hạn cùng có hiệu lực."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "Congestion Window (cwnd)",
+    "term_vi": "Cửa sổ tắc nghẽn",
+    "def": "Giới hạn phía sender đối với số byte chưa ACK dựa trên tình trạng mạng.",
+    "extra": "FlightSize ≤ min(cwnd, rwnd); tốc độ xấp xỉ cwnd/RTT khi cwnd là giới hạn chính và có đủ dữ liệu gửi.",
+    "question": "rwnd=12000 byte, cwnd=8000 byte, đang có 3000 byte chưa ACK: còn được gửi thêm tối đa bao nhiêu?",
+    "answer": "Giới hạn dữ liệu chưa ACK = min(12000,8000)=8000 byte. Đã có 3000 byte đang bay → còn gửi tối đa 5000 byte theo hai cửa sổ."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "Slow Start",
+    "term_vi": "Khởi đầu chậm",
+    "def": "Pha tăng cwnd nhanh: với mô hình ACK từng segment, mỗi ACK mới tăng khoảng 1 MSS nên cwnd xấp xỉ gấp đôi sau một RTT.",
+    "extra": "Ví dụ bài tập bắt đầu 1 MSS: 1 → 2 → 4 → 8 MSS; đây là giả thiết bài tập, không phải initial window cố định của mọi TCP."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "Congestion Avoidance / AIMD",
+    "term_vi": "Tránh tắc nghẽn / Tăng cộng giảm nhân",
+    "def": "Trong mô hình Reno, cwnd tăng khoảng 1 MSS mỗi RTT ở pha tránh tắc nghẽn và giảm khi phát hiện mất gói.",
+    "extra": "Cần phân biệt timeout với 3 duplicate ACK; không học quy tắc mọi sự kiện mất gói đều chỉ chia đôi cwnd."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "ssthresh",
+    "term_vi": "Ngưỡng khởi đầu chậm",
+    "def": "Ngưỡng dùng để chuyển giữa slow start và congestion avoidance trong mô hình TCP cổ điển.",
+    "extra": "Khi xử lý mất gói theo RFC 5681: ssthresh dựa trên FlightSize/2, tối thiểu 2 MSS. Bài tập thường xấp xỉ FlightSize bằng cwnd."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "TCP Reno vs Tahoe",
+    "term_vi": "Phân biệt Reno và Tahoe",
+    "def": "Hai mô hình TCP cổ điển khác nhau chủ yếu ở cách phản ứng với 3 duplicate ACK.",
+    "extra": "Tahoe về 1 MSS và slow start; Reno vào fast recovery. Timeout đưa cả hai về slow start trong mô hình cổ điển; kết quả phụ thuộc biến thể đề cho."
+  },
+  {
+    "chapter": "CHƯƠNG 3: TẦNG GIAO VẬN (TRANSPORT LAYER)",
+    "section": "3.5 Nguyên lý & Kiểm soát tắc nghẽn TCP (bổ sung theo khung giáo trình)",
+    "term_en": "Fast Recovery (Reno)",
+    "term_vi": "Phục hồi nhanh Reno",
+    "def": "Sau 3 duplicate ACK, Reno truyền lại segment nghi mất và vào fast recovery thay vì khởi đầu lại ngay từ 1 MSS.",
+    "extra": "Mô hình cơ bản: ssthresh ≈ cwnd/2; tạm đặt cwnd = ssthresh + 3 MSS; khi ACK mới xác nhận dữ liệu phục hồi, về ssthresh và congestion avoidance."
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "20, 21",
+    "term_vi": "**FTP** (File Transfer Protocol)",
+    "def": "TCP",
+    "extra": "FTP: TCP 21 cho điều khiển; TCP 20 là cổng dữ liệu phía server trong active mode. Passive mode dùng cổng dữ liệu do server thông báo."
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "22",
+    "term_vi": "**SSH** (Secure Shell)",
+    "def": "TCP",
+    "extra": "Truy cập dòng lệnh từ xa an toàn có mã hóa"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "23",
+    "term_vi": "**Telnet**",
+    "def": "TCP",
+    "extra": "Truy cập dòng lệnh từ xa không mã hóa (kém an toàn)"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "25",
+    "term_vi": "**SMTP** (Simple Mail Transfer)",
+    "def": "TCP",
+    "extra": "Đẩy thư điện tử giữa các máy chủ mail"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "53",
+    "term_vi": "**DNS** (Domain Name System)",
+    "def": "UDP / TCP",
+    "extra": "DNS cổ điển: cả truy vấn thông thường và chuyển vùng; phản hồi UDP bị cắt ngắn có thể dẫn tới thử lại qua TCP."
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "67, 68",
+    "term_vi": "**DHCP** (Dynamic Host Config)",
+    "def": "UDP",
+    "extra": "Cấp phát cấu hình IP động (67: Server, 68: Client)"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "80",
+    "term_vi": "**HTTP** (Hypertext Transfer)",
+    "def": "TCP",
+    "extra": "Truyền tải trang web thông thường (không mã hóa)"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "110",
+    "term_vi": "**POP3** (Post Office Protocol v3)",
+    "def": "TCP",
+    "extra": "Kéo thư điện tử từ mail server về máy cá nhân"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "143",
+    "term_vi": "**IMAP** (Internet Message Access)",
+    "def": "TCP",
+    "extra": "Đồng bộ và quản lý thư điện tử trực tiếp trên mail server"
+  },
+  {
+    "chapter": "Bảng tra cứu số hiệu cổng chuẩn",
+    "section": "Các cổng chuẩn (Well-known Ports)",
+    "term_en": "443",
+    "term_vi": "**HTTPS** (HTTP Secure)",
+    "def": "TCP + TLS / QUIC trên UDP",
+    "extra": "HTTPS: HTTP/1.1 và HTTP/2 thường qua TLS/TCP; HTTP/3 qua QUIC/UDP với TLS 1.3."
+  }
+]
