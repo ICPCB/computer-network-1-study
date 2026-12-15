@@ -1,0 +1,2414 @@
+[
+  {
+    "chapter": 1,
+    "title": "The role of statistics",
+    "overview": "Define the population, sampling frame, variable and parameter before calculating. Descriptive statistics summarize observed data; inference generalizes with uncertainty. Random sampling supports population inference, while random treatment assignment supports causal inference. Retrospective and observational studies can have confounding. Factorial experiments study combinations of factor levels. Mechanistic models use physical laws; empirical models fit observed patterns.",
+    "cards": [
+      [
+        "1",
+        "What distinguishes a population from a sample?",
+        "The **population** is the full target group; the **sample** is the observed subset.",
+        "Xác định nhóm muốn kết luận trước khi tính.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "2",
+        "What distinguishes a parameter from a statistic?",
+        "A **parameter** describes the population; a **statistic** is calculated from sample data.",
+        "μ và σ² là tham số; x̄ và s² là thống kê.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "3",
+        "What is descriptive statistics?",
+        "Methods that **summarize the observed data**, such as a median or histogram.",
+        "Chưa tự suy rộng ra toàn bộ quần thể.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "4",
+        "What is statistical inference?",
+        "Using sample data to estimate or test claims about a **population**, with quantified uncertainty.",
+        "Kết luận phải kèm độ bất định.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "5",
+        "Why randomly assign experimental treatments?",
+        "To balance potential **confounders** in expectation and support causal comparisons.",
+        "Chọn mẫu ngẫu nhiên và chia nhóm ngẫu nhiên có mục đích khác nhau.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "6",
+        "How do retrospective and designed studies differ?",
+        "A retrospective study uses existing records; a **designed experiment** deliberately changes factors.",
+        "Dữ liệu cũ có thể thiếu biến gây nhiễu.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "7",
+        "How many settings are in a full factorial design?",
+        "Multiply the numbers of levels across all factors; replication repeats those settings.",
+        "Ba yếu tố hai mức có 2³ = 8 tổ hợp.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "8",
+        "What distinguishes mechanistic and empirical models?",
+        "A **mechanistic** model follows physical principles; an **empirical** model is fitted to observations.",
+        "Mô hình khớp dữ liệu chưa chứng minh cơ chế nhân quả.",
+        "Lecture 1 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "An engineer reports the median of 40 measured batteries without generalizing. This is:",
+        [
+          "Descriptive statistics",
+          "Statistical inference",
+          "Random assignment",
+          "A census"
+        ],
+        0,
+        "Only the measured sample is summarized. Lưu ý: chưa kết luận cho mọi pin.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "Which is a population parameter?",
+        [
+          "The mean of five sampled readings",
+          "The true mean lifetime of all target batteries",
+          "The sample median",
+          "The largest sampled value"
+        ],
+        1,
+        "A parameter describes the target population. Lưu ý: tham số không đổi giữa các mẫu.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "Which design most directly supports a causal treatment comparison?",
+        [
+          "Compare volunteers with nonvolunteers",
+          "Regress old records without covariates",
+          "Randomly assign comparable units to treatments",
+          "Measure one unit repeatedly after treatment"
+        ],
+        2,
+        "Random assignment addresses confounding in expectation. Lưu ý: vẫn cần thực hiện thí nghiệm đúng.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "A full factorial experiment has factors with 2, 3 and 4 levels. How many settings are required before replication?",
+        [
+          "9",
+          "12",
+          "18",
+          "24"
+        ],
+        3,
+        "Multiply 2 × 3 × 4 = 24. Lưu ý: không cộng số mức.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "Why can a very large convenience sample remain misleading?",
+        [
+          "Selection bias is not removed merely by increasing sample size",
+          "The sample mean cannot be computed",
+          "Every large sample is a census",
+          "Random errors always increase with n"
+        ],
+        0,
+        "Representativeness matters as well as size. Lưu ý: nhiều dữ liệu không tự sửa thiên lệch chọn mẫu.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "A model derived from conservation of energy is primarily:",
+        [
+          "A retrospective sample",
+          "A mechanistic model",
+          "An empirical frequency table",
+          "A randomized block"
+        ],
+        1,
+        "Its structure comes from a physical law. Lưu ý: vẫn có thể cần ước lượng tham số.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "A numerical summary computed only from sample data is a ___ (English term).",
+        [
+          "statistic",
+          "sample statistic"
+        ],
+        null,
+        "A statistic varies across samples. Lưu ý: phân biệt với parameter.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "A 2-level full factorial with 4 factors has how many settings? Enter an integer.",
+        [
+          "16"
+        ],
+        null,
+        "2⁴ = 16 settings before replication. Lưu ý: số lần lặp tính riêng.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "A study using existing historical records is called a ___ study (English term).",
+        [
+          "retrospective"
+        ],
+        null,
+        "Retrospective studies look backward through records. Lưu ý: chú ý dữ liệu thiếu.",
+        "Lecture 1 · Original revision"
+      ],
+      [
+        "A full enumeration of the target population is a ___ (English term).",
+        [
+          "census"
+        ],
+        null,
+        "A census observes the entire target population. Lưu ý: mẫu lớn chưa chắc là census.",
+        "Lecture 1 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Design a battery experiment",
+        "prompt": "A factory wants to compare two charging algorithms. It can test 60 batteries from three production batches. Propose a design and explain the target of inference.",
+        "steps": [
+          "Define the target population as batteries from the production process of interest and the response as lifetime under a specified duty cycle. Sample batteries across the three batches rather than using only the easiest batch.",
+          "Within each batch, randomly assign half of the batteries to each algorithm. Keep temperature, equipment and the lifetime endpoint the same. Batch is a blocking factor; algorithm is the treatment factor.",
+          "Record the allocation, failures and missing outcomes. Compare algorithms while accounting for batch. Random assignment supports a causal comparison; representativeness determines how far the result generalizes.",
+          "Report the estimated lifetime difference with an uncertainty interval and practical effect size, rather than claiming certainty from a sample."
+        ],
+        "tip": "Đừng nhầm chia nhóm ngẫu nhiên với chọn mẫu đại diện."
+      },
+      {
+        "title": "Factorial settings and replication",
+        "prompt": "Temperature has 3 levels and pressure has 2 levels. A full factorial experiment uses 4 independent replicates per setting. Find the numbers of settings and runs, and explain why one-factor-at-a-time testing may miss an interaction.",
+        "steps": [
+          "The full factorial has 3 × 2 = 6 distinct temperature–pressure settings.",
+          "With 4 independent replicates at each setting, the total is 6 × 4 = 24 runs. Randomize their execution order when practical.",
+          "An interaction means the effect of temperature changes with pressure. Observing all combinations lets us compare temperature effects at both pressure levels; a one-factor-at-a-time path may omit those comparisons.",
+          "Replication provides information about random variation. Re-reading the same unchanged specimen is not automatically an independent replicate."
+        ],
+        "tip": "Số tổ hợp và tổng số lần chạy là hai đại lượng khác nhau."
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "Descriptive statistics",
+    "overview": "Use center, spread and a graph together. Compute sample variance with n − 1; grouped data use class midpoints and produce approximations. This revision uses medians of halves for quartiles, excluding the overall median when n is odd. Check box-plot fences, coefficient of variation (when the mean is positive and meaningful), histograms, time-order plots and scatterplots. Correlation measures linear association and is sensitive to outliers.",
+    "cards": [
+      [
+        "1",
+        "How are the sample mean and sample variance computed?",
+        "x̄ = Σxᵢ/n; **s² = Σ(xᵢ − x̄)²/(n − 1)**.",
+        "Mẫu dùng n − 1; độ lệch chuẩn là căn của phương sai.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "2",
+        "When is the median useful?",
+        "The **median** is resistant to extreme values and describes the middle ordered observation.",
+        "Với n chẵn, lấy trung bình hai giá trị giữa.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "3",
+        "Which quartile convention is used here?",
+        "Take medians of the lower and upper halves; **exclude the overall median** when n is odd.",
+        "Phần mềm có thể dùng quy ước khác; đọc đề trước.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "4",
+        "What are the box-plot outlier fences?",
+        "**Q₁ − 1.5 IQR** and **Q₃ + 1.5 IQR**, where IQR = Q₃ − Q₁.",
+        "Ngoài hàng rào là điểm cần kiểm tra, không tự động xóa.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "5",
+        "How do grouped-data estimates work?",
+        "Use class midpoints mᵢ: x̄ ≈ Σfᵢmᵢ/n; s² ≈ [Σfᵢmᵢ² − n x̄²]/(n − 1).",
+        "Khoảng lớp làm mất thông tin nên kết quả là xấp xỉ.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "6",
+        "What does the coefficient of variation measure?",
+        "**CV = 100s/x̄ percent**, for a meaningful positive ratio-scale mean.",
+        "Trung bình gần 0 khiến CV khó diễn giải.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "7",
+        "How is Pearson correlation computed?",
+        "**r = Sxy/√(Sxx Syy)**, between −1 and 1 when both variances are positive.",
+        "r bằng 0 không loại trừ quan hệ phi tuyến.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "8",
+        "Which plot preserves the time order of measurements?",
+        "A **time-sequence plot**; a histogram instead summarizes frequencies.",
+        "Biểu đồ tần số có thể che mất xu hướng theo thời gian.",
+        "Lecture 2 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "For data 2, 4, 6, 8, the sample variance is:",
+        [
+          "4",
+          "5",
+          "20/3",
+          "20"
+        ],
+        2,
+        "The mean is 5 and squared deviations sum to 20; divide by 3. Lưu ý: không chia 4.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "Which statistic is usually least affected by one extremely large observation?",
+        [
+          "Mean",
+          "Range",
+          "Sample standard deviation",
+          "Median"
+        ],
+        3,
+        "The median depends on rank rather than the outlier magnitude. Lưu ý: vẫn kiểm tra đồ thị.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "If Q₁ = 10 and Q₃ = 18, the upper outlier fence is:",
+        [
+          "30",
+          "26",
+          "22",
+          "42"
+        ],
+        0,
+        "IQR = 8; upper fence = 18 + 1.5 × 8 = 30. Lưu ý: cộng vào Q₃.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "Grouped observations at midpoints 5 and 15 have frequencies 3 and 1. The approximate mean is:",
+        [
+          "10",
+          "7.5",
+          "12.5",
+          "20"
+        ],
+        1,
+        "Weighted mean = (3 × 5 + 1 × 15)/4 = 7.5. Lưu ý: phải nhân tần số.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "Which plot best detects gradual drift in measurements collected hourly?",
+        [
+          "Pie chart",
+          "Unordered histogram",
+          "Time-sequence plot",
+          "Stem-and-leaf plot without timestamps"
+        ],
+        2,
+        "A time plot keeps collection order. Lưu ý: histogram bỏ mất trật tự thời gian.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "Pearson r = 0 implies:",
+        [
+          "The variables are independent",
+          "There is no possible relationship",
+          "The slope of every nonlinear curve is zero",
+          "No linear association is detected by r"
+        ],
+        3,
+        "Zero correlation does not imply independence in general. Lưu ý: xem scatterplot.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "For data 1, 2, 4, 8, 10, find Q₁ using the stated median-of-halves convention. Enter a decimal.",
+        [
+          "1.5",
+          "1.50"
+        ],
+        null,
+        "Exclude 4; the lower half is 1, 2 and its median is 1.5. Lưu ý: bỏ median chung.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "A sample has mean 20 and standard deviation 3. Enter the CV as a percentage number without the percent sign.",
+        [
+          "15",
+          "15.0",
+          "15.00"
+        ],
+        null,
+        "100 × 3/20 = 15 percent. Lưu ý: dùng s, không dùng s².",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "For data 3, 5, 7, 9, enter the sample mean.",
+        [
+          "6",
+          "6.0",
+          "6.00"
+        ],
+        null,
+        "The sum is 24 and n = 4, so x̄ = 6. Lưu ý: sắp xếp chỉ cần cho median.",
+        "Lecture 2 · Original revision"
+      ],
+      [
+        "If Sxy = 6, Sxx = 4 and Syy = 25, enter r to one decimal place.",
+        [
+          "0.6",
+          ".6",
+          "0.60"
+        ],
+        null,
+        "r = 6/√100 = 0.6. Lưu ý: mẫu số có căn.",
+        "Lecture 2 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Center, variation and quartiles",
+        "prompt": "For observations 2, 4, 4, 6, 9, compute the mean, median, sample variance, quartiles and outlier fences. Use medians of halves excluding the overall median.",
+        "steps": [
+          "The data are already sorted. The total is 25, so x̄ = 25/5 = 5; the median is the third value, 4.",
+          "Squared deviations from 5 are 9, 1, 1, 1, 16, totaling 28. Therefore s² = 28/4 = 7 and s = √7 ≈ 2.6458.",
+          "Exclude the median 4 in position 3. The lower half is 2, 4 and the upper half is 6, 9. Thus Q₁ = 3, Q₃ = 7.5 and IQR = 4.5.",
+          "The fences are 3 − 1.5(4.5) = −3.75 and 7.5 + 1.5(4.5) = 14.25. No observation lies outside them. Other quartile conventions may differ, so state the convention."
+        ],
+        "tip": "Đừng xóa cả hai giá trị 4 khi bỏ median; chỉ bỏ vị trí chính giữa."
+      },
+      {
+        "title": "Grouped-data approximation",
+        "prompt": "There are 4 observations in class [0,10) and 6 in [10,20). Estimate the mean, sample variance and CV from midpoints, and explain the limitation.",
+        "steps": [
+          "Use midpoints 5 and 15 with n = 10. The weighted sum is 4(5) + 6(15) = 110, so x̄ ≈ 11.",
+          "The weighted squared sum is 4(25) + 6(225) = 1450. The corrected sum of squares is 1450 − 10(11²) = 240.",
+          "Sample variance s² ≈ 240/9 = 26.6667; standard deviation s ≈ 5.1640. CV ≈ 100(5.1640)/11 = 46.9452 percent.",
+          "These are midpoint approximations. The exact locations within each class are unknown, so the raw-data mean and variance need not equal these values."
+        ],
+        "tip": "Nhân tần số ở cả tổng x và tổng x²; không bình phương tổng tần số."
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "Probability",
+    "overview": "Translate the event before choosing a rule. Use combinations for unordered samples and permutations for ordered selections. Distinguish disjoint events from independent events. Conditional probability changes the denominator to the conditioning event. A partition enables total probability and Bayes. Series and parallel reliability formulas require independent component states.",
+    "cards": [
+      [
+        "1",
+        "What is the addition rule for two events?",
+        "P(A ∪ B) = P(A) + P(B) − **P(A ∩ B)**.",
+        "Phần giao bị đếm hai lần nên phải trừ.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "2",
+        "What is conditional probability?",
+        "**P(A given B) = P(A ∩ B)/P(B)**, provided P(B) > 0.",
+        "Mẫu số là sự kiện đã biết B.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "3",
+        "What is the definition of event independence?",
+        "**P(A ∩ B) = P(A)P(B)**.",
+        "Hai sự kiện xung khắc có xác suất dương không độc lập.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "4",
+        "How does total probability use a partition?",
+        "P(B) = Σ P(B given Eᵢ)P(Eᵢ), for disjoint exhaustive Eᵢ.",
+        "Chia thành các trường hợp không chồng và bao hết.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "5",
+        "What is Bayes' rule for a partition?",
+        "P(Eⱼ given B) = P(B given Eⱼ)P(Eⱼ) / Σ P(B given Eᵢ)P(Eᵢ).",
+        "Đảo điều kiện phải giữ xác suất nền.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "6",
+        "When do combinations and permutations apply?",
+        "Unordered: **C(n,r) = n!/[r!(n−r)!]**; ordered: n!/(n−r)!.",
+        "Có xét thứ tự hay không là bước quyết định.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "7",
+        "What is series-system reliability?",
+        "For independent components, **R = ∏Rᵢ** because every component must work.",
+        "Không có độc lập thì không tự nhân xác suất.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "8",
+        "What is parallel-system reliability?",
+        "For independent components, **R = 1 − ∏(1 − Rᵢ)** when at least one must work.",
+        "Tính tất cả hỏng rồi lấy bù.",
+        "Lecture 3 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "If P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2, then P(A ∪ B) is:",
+        [
+          "0.9",
+          "0.2",
+          "0.45",
+          "0.7"
+        ],
+        3,
+        "0.4 + 0.5 − 0.2 = 0.7. Lưu ý: trừ giao.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "Disjoint events A and B both have positive probability. They are:",
+        [
+          "Dependent",
+          "Always independent",
+          "Identical",
+          "Exhaustive by definition"
+        ],
+        0,
+        "Their intersection is zero but P(A)P(B) is positive. Lưu ý: xung khắc khác độc lập.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "If P(A ∩ B) = 0.12 and P(B) = 0.3, then P(A given B) is:",
+        [
+          "0.036",
+          "0.4",
+          "0.18",
+          "2.5"
+        ],
+        1,
+        "0.12/0.3 = 0.4. Lưu ý: chia cho B.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "A committee of 3 is chosen from 8 people with no roles. How many committees exist?",
+        [
+          "336",
+          "24",
+          "56",
+          "512"
+        ],
+        2,
+        "C(8,3) = 56 because order is irrelevant. Lưu ý: không dùng chỉnh hợp.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "Two independent components each have reliability 0.9. Parallel reliability is:",
+        [
+          "0.81",
+          "0.90",
+          "0.18",
+          "0.99"
+        ],
+        3,
+        "1 − (0.1)² = 0.99. Lưu ý: song song chỉ cần ít nhất một hoạt động.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "A rare condition has prior probability 0.01. Why can a positive test still have a low predictive probability?",
+        [
+          "False positives among the large unaffected group can dominate",
+          "Sensitivity equals the posterior probability",
+          "The prior becomes irrelevant after testing",
+          "Bayes requires a prior of 0.5"
+        ],
+        0,
+        "Use both the base rate and false-positive rate. Lưu ý: không đảo P(+ given D) thành P(D given +).",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "How many ordered selections of 2 distinct objects can be made from 5? Enter an integer.",
+        [
+          "20"
+        ],
+        null,
+        "5 × 4 = 20. Lưu ý: chọn không hoàn lại và có thứ tự.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "Independent A and B have probabilities 0.2 and 0.3. Enter P(A ∩ B) to two decimal places.",
+        [
+          "0.06",
+          ".06"
+        ],
+        null,
+        "Independence gives 0.2 × 0.3 = 0.06. Lưu ý: chỉ nhân khi có độc lập.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "If P(A) = 0.35, enter the probability of its complement.",
+        [
+          "0.65",
+          ".65"
+        ],
+        null,
+        "1 − 0.35 = 0.65. Lưu ý: dùng bù cho ít nhất một thường nhanh hơn.",
+        "Lecture 3 · Original revision"
+      ],
+      [
+        "Independent series components have reliabilities 0.8 and 0.9. Enter system reliability.",
+        [
+          "0.72",
+          ".72"
+        ],
+        null,
+        "Both must work: 0.8 × 0.9 = 0.72. Lưu ý: chuỗi không dùng công thức song song.",
+        "Lecture 3 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Bayes in a manufacturing mix",
+        "prompt": "Supplier A provides 60% of parts with defect probability 0.02. Supplier B provides 40% with defect probability 0.05. A randomly chosen part is defective. Find the overall defect probability and the probability it came from B.",
+        "steps": [
+          "Let D mean defective. A and B partition the possible suppliers. P(D) = P(D given A)P(A) + P(D given B)P(B).",
+          "Substitute: P(D) = 0.02(0.60) + 0.05(0.40) = 0.012 + 0.020 = 0.032.",
+          "By Bayes, P(B given D) = 0.05(0.40)/0.032 = 0.625. Therefore 62.5% of defective parts are expected to come from B under this model.",
+          "Check using 10,000 parts: about 120 defective parts from A and 200 from B; 200/(120+200) = 0.625. This is not the same as B’s defect rate of 5%."
+        ],
+        "tip": "Mẫu số phải cộng mọi nguồn tạo ra sản phẩm lỗi."
+      },
+      {
+        "title": "A series system with parallel backup",
+        "prompt": "Two independent components A and B have reliabilities 0.90 and 0.80 and operate in parallel. Their subsystem is in series with component C of reliability 0.95. Assume all component states are mutually independent. Find system reliability.",
+        "steps": [
+          "The parallel subsystem fails only if both A and B fail. Its failure probability is (1−0.90)(1−0.80) = 0.02.",
+          "Thus parallel reliability is 1 − 0.02 = 0.98.",
+          "The overall system needs both the parallel subsystem and C. Independence gives reliability 0.98(0.95) = 0.931, or 93.1%.",
+          "If the components share a common failure cause, the independence assumption may fail and these products are no longer justified."
+        ],
+        "tip": "Vẽ cấu trúc chuỗi/song song trước khi chọn công thức."
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "Discrete distributions",
+    "overview": "A pmf is nonnegative and sums to one; the cdf sums mass up to x. Compute E(X) and E(X²), then subtract the squared mean. Binomial trials are independent with fixed n and p; hypergeometric sampling is without replacement from a finite population. Geometric and negative-binomial counts here include the successful trial. Poisson rates must be rescaled to the requested exposure.",
+    "cards": [
+      [
+        "1",
+        "What are the mean and variance of Binomial(n,p)?",
+        "**E(X) = np; Var(X) = np(1−p)** for n independent Bernoulli trials.",
+        "n cố định; xác suất thành công không đổi.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "2",
+        "What are the mean and variance of Poisson(λ)?",
+        "Both equal **λ**, the expected count over the specified exposure.",
+        "Đổi λ theo thời gian hoặc diện tích được hỏi.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "3",
+        "What is the geometric convention used here?",
+        "X counts trials through the first success: P(X=k) = (1−p)^(k−1)p; E(X)=1/p.",
+        "Có sách đếm số thất bại trước thành công; phải đọc định nghĩa.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "4",
+        "What is the negative-binomial convention used here?",
+        "X counts trials through success r; E(X)=r/p and Var(X)=r(1−p)/p².",
+        "Lần thử cuối phải là thành công thứ r.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "5",
+        "When is a hypergeometric model appropriate?",
+        "A fixed-size sample **without replacement** from N items containing K successes.",
+        "Không độc lập giữa các lượt rút.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "6",
+        "What is the hypergeometric variance?",
+        "np(1−p)(N−n)/(N−1), with p = K/N.",
+        "Hệ số hữu hạn giảm phương sai so với binomial.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "7",
+        "How are moments calculated from a pmf?",
+        "E(X)=Σx p(x); **Var(X)=Σx²p(x)−[E(X)]²**.",
+        "Bình phương giá trị x trước khi lấy kỳ vọng bậc hai.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "8",
+        "How are a discrete cdf and pmf connected?",
+        "F(x)=P(X≤x)=Σ over k≤x of p(k); jumps of F equal point masses.",
+        "Dấu ≤ quyết định có lấy khối xác suất ở biên.",
+        "Lecture 4 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "A fixed sample of 5 parts is drawn without replacement from 20 parts containing 4 defects. The exact defect-count model is:",
+        [
+          "Hypergeometric",
+          "Poisson",
+          "Geometric",
+          "Independent binomial"
+        ],
+        0,
+        "Finite sampling without replacement is hypergeometric. Lưu ý: binomial chỉ là xấp xỉ khi tỷ lệ lấy mẫu nhỏ.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "For X ~ Binomial(10,0.2), Var(X) is:",
+        [
+          "2",
+          "1.6",
+          "0.16",
+          "4"
+        ],
+        1,
+        "10 × 0.2 × 0.8 = 1.6. Lưu ý: np là trung bình.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "Arrivals follow a Poisson process at 3 per hour. The mean count in 20 minutes is:",
+        [
+          "60",
+          "3",
+          "1",
+          "0.05"
+        ],
+        2,
+        "20 minutes = 1/3 hour; λ = 3/3 = 1. Lưu ý: thống nhất đơn vị.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "With independent success probability 0.25, the expected trial number of the first success is:",
+        [
+          "0.25",
+          "3",
+          "0.75",
+          "4"
+        ],
+        3,
+        "The geometric mean is 1/p = 4. Lưu ý: đang đếm cả lần thành công.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "If X ~ Poisson(2), then P(X=0) is approximately:",
+        [
+          "0.1353",
+          "0.2707",
+          "0.8647",
+          "0.5"
+        ],
+        0,
+        "P(0)=exp(−2). Lưu ý: 0! = 1.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "Which is required for a binomial model?",
+        [
+          "Sampling without replacement from a small lot",
+          "Fixed trial count and independent trials with common p",
+          "A continuous response",
+          "A changing success probability on each trial"
+        ],
+        1,
+        "The binomial assumes fixed n, independence and constant p. Lưu ý: kiểm tra mô hình trước tính.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "For X ~ Binomial(12,0.25), enter E(X).",
+        [
+          "3",
+          "3.0"
+        ],
+        null,
+        "np = 12 × 0.25 = 3. Lưu ý: trung bình không phải xác suất.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "A geometric variable counts trials through the first success with p = 0.5. Enter P(X=3).",
+        [
+          "0.125",
+          ".125"
+        ],
+        null,
+        "Two failures then a success: 0.5² × 0.5 = 0.125. Lưu ý: số thất bại là k−1.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "For X ~ Poisson(4), enter Var(X).",
+        [
+          "4",
+          "4.0"
+        ],
+        null,
+        "Poisson mean and variance both equal 4. Lưu ý: độ lệch chuẩn bằng 2.",
+        "Lecture 4 · Original revision"
+      ],
+      [
+        "A negative-binomial variable counts trials through the third success with p = 0.5. Enter its mean.",
+        [
+          "6",
+          "6.0"
+        ],
+        null,
+        "r/p = 3/0.5 = 6. Lưu ý: không dùng r(1−p)/p nếu đếm cả thành công.",
+        "Lecture 4 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "At least two defective units",
+        "prompt": "Ten units are tested independently; each is defective with probability 0.1. Find the expected count, its variance and the probability of at least two defective units.",
+        "steps": [
+          "Let X count defective units. The fixed number of independent trials with constant p gives X ~ Binomial(10,0.1).",
+          "E(X)=10(0.1)=1 and Var(X)=10(0.1)(0.9)=0.9.",
+          "Use the complement: P(X≥2)=1−P(X=0)−P(X=1)=1−0.9¹⁰−10(0.1)0.9⁹.",
+          "P(X≥2)=1−0.3486784401−0.3874204890=0.2639010709 ≈ 0.2639. Keep full precision until the final answer."
+        ],
+        "tip": "Ít nhất hai phải trừ cả 0 lẫn 1, không chỉ trừ 0."
+      },
+      {
+        "title": "Finite-lot sampling",
+        "prompt": "A lot contains 12 parts, of which 3 are defective. Draw 4 without replacement. Find the probability of exactly one defect, the mean count and its variance.",
+        "steps": [
+          "Use X ~ Hypergeometric(N=12,K=3,n=4), since the sample is taken without replacement.",
+          "P(X=1)=C(3,1)C(9,3)/C(12,4)=3(84)/495=252/495 ≈ 0.5091.",
+          "With p=3/12=0.25, E(X)=np=4(0.25)=1.",
+          "Var(X)=4(0.25)(0.75)(12−4)/(12−1)=6/11 ≈ 0.5455. The finite-population correction matters because one third of the lot is sampled."
+        ],
+        "tip": "Không nhân xác suất độc lập khi rút không hoàn lại."
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "title": "Continuous distributions",
+    "overview": "A density integrates to one but can exceed one; interval probability is area and a single point has probability zero. Standardize normals using the standard deviation. For discrete-to-normal approximations, use a continuity correction and check adequacy. Exponential lifetimes are memoryless; Gamma/Erlang models waiting to several events, Weibull allows changing hazard, lognormal describes positive skew, and beta models quantities in (0,1).",
+    "cards": [
+      [
+        "1",
+        "How is a continuous interval probability found?",
+        "P(a<X<b) = **∫ from a to b f(x) dx** = F(b)−F(a).",
+        "Với biến liên tục, lấy hay bỏ hai đầu không đổi xác suất.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "2",
+        "How do you standardize a normal variable?",
+        "For X ~ N(μ,σ²), **Z=(X−μ)/σ**; Φ(z)=P(Z≤z).",
+        "Chia cho σ, không chia σ².",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "3",
+        "What is exponential survival with rate λ?",
+        "**P(X>t)=exp(−λt)**; E(X)=1/λ and Var(X)=1/λ².",
+        "Tham số ở đây là rate, không phải scale.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "4",
+        "What does exponential memorylessness mean?",
+        "P(X>s+t given X>s)=P(X>t), for s,t≥0.",
+        "Đã sống s không làm đổi phân phối thời gian còn lại trong mô hình này.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "5",
+        "What is the continuity correction for P(X≥k)?",
+        "For an integer-valued X approximated by normal Y, use **P(Y>k−0.5)**.",
+        "Vẽ cột tại k để nhớ dấu 0.5.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "6",
+        "What is the Gamma shape–rate convention?",
+        "Gamma(r,λ) has mean r/λ and variance r/λ²; integer r gives **Erlang** waiting times.",
+        "Phân biệt rate λ với scale 1/λ.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "7",
+        "How do Weibull and lognormal models differ?",
+        "Weibull survival is exp[−(t/δ)^β]; lognormal means **ln X ~ N(θ,ω²)**.",
+        "β=1 cho Weibull trở thành exponential.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "8",
+        "What is the mean of Beta(α,β)?",
+        "**α/(α+β)** on support 0<X<1.",
+        "Beta không phải phân phối đếm số thành công.",
+        "Lecture 5 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "For X ~ N(10,4), where 4 denotes variance, the z-score of X=14 is:",
+        [
+          "1",
+          "4",
+          "2",
+          "0.5"
+        ],
+        2,
+        "σ=√4=2, so z=(14−10)/2=2. Lưu ý: đọc đúng tham số thứ hai.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "A continuous density has f(0.5)=2. What is P(X=0.5)?",
+        [
+          "2",
+          "0.5",
+          "1",
+          "0"
+        ],
+        3,
+        "A point has zero width and hence zero probability. Lưu ý: mật độ không phải xác suất điểm.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "An exponential lifetime has mean 5 hours. Its rate per hour is:",
+        [
+          "0.2",
+          "5",
+          "25",
+          "0.04"
+        ],
+        0,
+        "Rate is reciprocal mean: λ=1/5. Lưu ý: ghi đơn vị 1/giờ.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "For a continuous uniform distribution on [2,8], the variance is:",
+        [
+          "6",
+          "3",
+          "5",
+          "36"
+        ],
+        1,
+        "(8−2)²/12=3. Lưu ý: độ dài khoảng mới được bình phương.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "A normal approximation to P(X≤10) for integer-valued X should use the boundary:",
+        [
+          "9.5",
+          "10",
+          "10.5",
+          "11"
+        ],
+        2,
+        "Include the full bar at 10 by moving to 10.5. Lưu ý: dấu ≤ đi về phía phải.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "Which distribution is memoryless on nonnegative continuous lifetimes?",
+        [
+          "Normal",
+          "Weibull with shape 2",
+          "Lognormal",
+          "Exponential"
+        ],
+        3,
+        "Exponential survival satisfies the memoryless identity. Lưu ý: geometric là trường hợp rời rạc.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "For a standard normal variable, enter P(Z≤0) to one decimal place.",
+        [
+          "0.5",
+          ".5",
+          "0.50"
+        ],
+        null,
+        "The standard normal is symmetric around zero. Lưu ý: Φ là diện tích bên trái.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "For Uniform(2,8), enter the mean.",
+        [
+          "5",
+          "5.0"
+        ],
+        null,
+        "(2+8)/2=5. Lưu ý: khác với độ dài khoảng là 6.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "For a Gamma distribution with shape 3 and rate 2, enter the mean.",
+        [
+          "1.5",
+          "1.50"
+        ],
+        null,
+        "Shape divided by rate: 3/2=1.5. Lưu ý: không nhân rate.",
+        "Lecture 5 · Original revision"
+      ],
+      [
+        "For Beta(2,3), enter the mean.",
+        [
+          "0.4",
+          ".4",
+          "0.40"
+        ],
+        null,
+        "2/(2+3)=0.4. Lưu ý: hai tham số đều là shape.",
+        "Lecture 5 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Normal specification limits",
+        "prompt": "A dimension is normal with mean 50 mm and standard deviation 2 mm. Find P(47≤X≤53) and the upper specification that only 1% of units exceed. Use z₀.₉₉=2.32635.",
+        "steps": [
+          "Standardize the two limits: (47−50)/2=−1.5 and (53−50)/2=1.5.",
+          "P(47≤X≤53)=Φ(1.5)−Φ(−1.5)=2Φ(1.5)−1≈0.8663856, or 86.64%.",
+          "For upper limit u, P(X>u)=0.01 means P(X≤u)=0.99. Therefore (u−50)/2=2.32635.",
+          "Solve u=50+2(2.32635)=54.6527 mm. This is a population percentile, not a confidence limit for the mean."
+        ],
+        "tip": "Đề hỏi 1% vượt quá thì tra phân vị bên trái 0.99."
+      },
+      {
+        "title": "A density and a memoryless lifetime",
+        "prompt": "Part A: f(x)=cx on 0<x<2 and zero elsewhere. Find c, E(X) and P(X>1). Part B: an exponential lifetime has mean 4 hours. Find P(T>6 given T>2).",
+        "steps": [
+          "Normalize Part A: ∫₀² cx dx=2c=1, so c=0.5. Its cdf on (0,2) is F(x)=x²/4.",
+          "E(X)=∫₀² x(0.5x) dx=4/3. P(X>1)=1−F(1)=1−1/4=3/4.",
+          "For Part B, rate λ=1/4 per hour. The extra required survival time is 6−2=4 hours.",
+          "Memorylessness gives P(T>6 given T>2)=P(T>4)=exp(−4/4)=exp(−1)≈0.3679. Direct division exp(−6/4)/exp(−2/4) gives the same result."
+        ],
+        "tip": "Điều kiện đã sống 2 giờ không có nghĩa tính lại P(T>6)."
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "title": "Joint distributions",
+    "overview": "Start with the support of the joint distribution, then normalize, marginalize and condition. For continuous pairs, draw the region before setting integral bounds. Independence requires factorization over the full support; zero covariance alone is insufficient except for jointly normal variables. Linear expectations always add; variance calculations include covariance terms. Multinomial components are negatively correlated, and MGFs of independent sums multiply.",
+    "cards": [
+      [
+        "1",
+        "How do you obtain a marginal distribution?",
+        "Sum or integrate the **joint distribution over the other variable**, respecting its support.",
+        "Đừng tích phân trên cả hình chữ nhật nếu miền là tam giác.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "2",
+        "How do you obtain a conditional pmf or density?",
+        "**Joint divided by the conditioning marginal**, where that marginal is positive.",
+        "Kiểm tra phân phối điều kiện có tổng hoặc tích phân bằng 1.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "3",
+        "What proves independence of two random variables?",
+        "The joint equals the **product of the marginals** everywhere for pmfs, almost everywhere for densities.",
+        "Một ô sai đủ bác bỏ độc lập.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "4",
+        "What are covariance and correlation?",
+        "Cov(X,Y)=E(XY)−E(X)E(Y); ρ=Cov(X,Y)/(σX σY).",
+        "Độc lập suy ra hiệp phương sai 0 khi các moment tồn tại; chiều ngược không luôn đúng.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "5",
+        "How do linear-combination means and variances work?",
+        "E(aX+bY)=aE(X)+bE(Y); Var(aX+bY)=a²Var(X)+b²Var(Y)+2ab Cov(X,Y).",
+        "Hệ số được bình phương trong phần phương sai.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "6",
+        "What happens to the variance of an independent difference?",
+        "**Var(X−Y)=Var(X)+Var(Y)** for independent X and Y.",
+        "Trừ biến nhưng cộng phương sai.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "7",
+        "How does common correlation affect an average?",
+        "For n readings with common variance σ² and pairwise correlation ρ, Var(X̄)=σ²[1+(n−1)ρ]/n.",
+        "Nhiễu chung không biến mất chỉ bằng lấy nhiều số đo.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "8",
+        "What are two useful joint-distribution identities?",
+        "Multinomial counts have Cov(Xᵢ,Xⱼ)=−npᵢpⱼ; independent sums have **Mₓ₊ᵧ(t)=Mₓ(t)Mᵧ(t)**.",
+        "MGF nhân chỉ khi độc lập; đạo hàm tại 0 cho moment nếu MGF tồn tại quanh 0.",
+        "Lecture 6 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "Independent X,Y have variances 4 and 9. Var(X−Y) is:",
+        [
+          "5",
+          "1",
+          "36",
+          "13"
+        ],
+        3,
+        "For independence, covariance is zero and variances add. Lưu ý: không trừ phương sai.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "If E(XY)=8, E(X)=2 and E(Y)=3, covariance is:",
+        [
+          "2",
+          "8",
+          "6",
+          "14"
+        ],
+        0,
+        "8−2×3=2. Lưu ý: lấy tích kỳ vọng riêng để trừ.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "Zero covariance in general proves:",
+        [
+          "Independence",
+          "Only absence of linear covariance",
+          "Identical marginals",
+          "Mutual exclusivity"
+        ],
+        1,
+        "Nonlinear dependence can remain. Lưu ý: jointly normal là điều kiện đặc biệt.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "For a joint pmf, pX(x) is obtained by:",
+        [
+          "Dividing by pY(y)",
+          "Multiplying all cells",
+          "Summing p(x,y) over y",
+          "Summing only diagonal cells"
+        ],
+        2,
+        "Marginalization removes the other variable. Lưu ý: cộng theo đúng chiều bảng.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "Independent X,Y have variances 1 and 4. Var(2X+3Y) is:",
+        [
+          "14",
+          "20",
+          "38",
+          "40"
+        ],
+        3,
+        "2²×1 + 3²×4 = 40. Lưu ý: bình phương hệ số.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "For multinomial counts from n trials with category probabilities pi,pj, the covariance is:",
+        [
+          "−n pi pj",
+          "0 always",
+          "n pi pj",
+          "n(pi+pj)"
+        ],
+        0,
+        "A fixed total produces negative cross-category covariance. Lưu ý: các số đếm không độc lập.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "If P(X=1,Y=1)=0.3 and P(X=1)=0.5, enter P(Y=1 given X=1).",
+        [
+          "0.6",
+          ".6",
+          "0.60"
+        ],
+        null,
+        "Joint divided by conditioning marginal: 0.3/0.5=0.6. Lưu ý: mẫu số theo X.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "For 9 independent readings with standard deviation 6 each, enter the standard deviation of the average.",
+        [
+          "2",
+          "2.0"
+        ],
+        null,
+        "6/√9=2. Lưu ý: đây là SD của trung bình.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "If covariance is 3 and standard deviations are 2 and 5, enter correlation.",
+        [
+          "0.3",
+          ".3",
+          "0.30"
+        ],
+        null,
+        "ρ=3/(2×5)=0.3. Lưu ý: dùng tích độ lệch chuẩn.",
+        "Lecture 6 · Original revision"
+      ],
+      [
+        "For independent X,Y with means 4 and 7, enter E(2X−Y).",
+        [
+          "1",
+          "1.0"
+        ],
+        null,
+        "2(4)−7=1. Linearity of expectation actually does not require independence. Lưu ý: đừng bình phương hệ số ở kỳ vọng.",
+        "Lecture 6 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Marginals and conditional dependence",
+        "prompt": "A joint pmf on X,Y in {0,1} has p(0,0)=0.30, p(0,1)=0.20, p(1,0)=0.10, p(1,1)=0.40. Find P(X=1), P(Y=1 given X=1), covariance and independence.",
+        "steps": [
+          "All four masses are nonnegative and total 1. The marginals are P(X=1)=0.10+0.40=0.50 and P(Y=1)=0.20+0.40=0.60.",
+          "Conditional probability P(Y=1 given X=1)=0.40/0.50=0.80.",
+          "Because X and Y are binary, E(X)=0.50, E(Y)=0.60 and E(XY)=0.40. Thus Cov(X,Y)=0.40−0.50(0.60)=0.10.",
+          "Independence would require p(1,1)=0.50(0.60)=0.30, but the actual mass is 0.40. Hence they are dependent. Correlation is 0.10/√(0.25×0.24)≈0.4082."
+        ],
+        "tip": "Tổng xác suất phải bằng 1 trước khi tính marginal."
+      },
+      {
+        "title": "A triangular density and correlated readings",
+        "prompt": "Part A: f(x,y)=c on 0<x<y<1. Find c and P(Y>2X). Part B: four readings have variance 9 and every distinct pair has correlation 0.2. Find the variance of their average.",
+        "steps": [
+          "The triangular support has area 1/2, so normalization requires c(1/2)=1 and c=2.",
+          "For 0<y<1, the event Y>2X restricts 0<x<y/2. Integrate ∫₀¹ ∫₀ʸ⁄² 2 dx dy = ∫₀¹ y dy = 1/2.",
+          "For Part B, each pair has covariance 0.2(3)(3)=1.8. There are C(4,2)=6 distinct pairs.",
+          "Var(X̄)=[4(9)+2(6)(1.8)]/4²=57.6/16=3.6. Equivalently 9[1+3(0.2)]/4=3.6; assuming independence would incorrectly give 2.25."
+        ],
+        "tip": "Miền xác suất là tam giác; với trung bình có tương quan phải giữ covariance."
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "title": "Point estimation and sampling distributions",
+    "overview": "Separate an estimator (random before sampling) from its observed estimate. Standard error is the standard deviation of an estimator. The iid finite-variance CLT is asymptotic; n=30 is a heuristic, not a guarantee for severe skew or heavy tails. Compare estimators by bias, variance and MSE. Method of moments matches sample and population moments; MLE maximizes likelihood over its allowed parameter space. Conjugate Bayesian updates combine likelihood and prior using an explicitly stated parameterization.",
+    "cards": [
+      [
+        "1",
+        "What is the standard error of an iid sample mean?",
+        "**SE(X̄)=σ/√n**; estimate it by s/√n when σ is unknown.",
+        "σ mô tả từng quan sát; SE mô tả trung bình mẫu.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "2",
+        "What does the central limit theorem say?",
+        "For iid data with finite variance, √n(X̄−μ)/σ approaches N(0,1) as n grows.",
+        "n=30 chỉ là quy tắc kinh nghiệm, không bảo đảm cho mọi phân phối.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "3",
+        "How are estimator bias and MSE related?",
+        "Bias=E(θ̂)−θ; **MSE=Var(θ̂)+Bias²**.",
+        "Ước lượng chệch vẫn có thể có MSE nhỏ hơn.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "4",
+        "What is the method of moments?",
+        "Match sample moments to **population moments** and solve for parameters.",
+        "Với Uniform(0,θ), x̄=θ/2 cho θ̂=2x̄.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "5",
+        "What are common maximum-likelihood estimates?",
+        "Bernoulli p̂=x/n; Poisson λ̂=x̄; exponential rate λ̂=1/x̄; Uniform(0,θ): θ̂=max xᵢ.",
+        "MLE phải thỏa miền tham số; phương sai normal MLE chia n.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "6",
+        "How are independent unbiased estimates optimally combined?",
+        "Use weights proportional to **inverse variance**, with weights summing to one.",
+        "Phương sai nhỏ hơn được trọng số lớn hơn; giả thiết độc lập quan trọng.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "7",
+        "What is the beta–binomial posterior update?",
+        "Beta(a,b) plus x successes in n trials gives **Beta(a+x,b+n−x)**.",
+        "Trung bình hậu nghiệm là (a+x)/(a+b+n).",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "8",
+        "How do conjugate gamma and normal updates work?",
+        "Gamma(shape a, rate b) plus n Poisson counts of total T gives Gamma(a+T,b+n). Normal precisions add: 1/τpost²=1/τprior²+n/σ².",
+        "Gamma dùng rate; normal cần σ² đã biết và quan sát độc lập.",
+        "Lecture 7 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "Population standard deviation is 12 and n=36 independent observations are averaged. The standard error is:",
+        [
+          "12",
+          "72",
+          "2",
+          "1/3"
+        ],
+        2,
+        "12/√36=2. Lưu ý: không dùng 12 làm SD của trung bình.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "An estimator has variance 4 and bias 2. Its MSE is:",
+        [
+          "4",
+          "6",
+          "16",
+          "8"
+        ],
+        3,
+        "MSE=4+2²=8. Lưu ý: bias phải bình phương.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "To halve SE of an iid sample mean, the sample size must be multiplied by:",
+        [
+          "4",
+          "2",
+          "1/2",
+          "16"
+        ],
+        0,
+        "SE is proportional to n^(−1/2). Lưu ý: tăng gấp đôi mẫu chưa giảm SE còn nửa.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "Exponential observations have sample mean 5. The MLE of the rate is:",
+        [
+          "5",
+          "0.2",
+          "25",
+          "0.04"
+        ],
+        1,
+        "Rate MLE=1/x̄=0.2. Lưu ý: rate khác mean.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "Which CLT statement is sound?",
+        [
+          "Any population becomes normal at n=30",
+          "The observations themselves converge to normal",
+          "The standardized mean converges for iid finite-variance data",
+          "A sample mean has variance σ² regardless of n"
+        ],
+        2,
+        "The CLT concerns the standardized sum or mean. Lưu ý: không đổi phân phối của từng quan sát.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "For iid Uniform(0,θ) observations, the MLE of θ is:",
+        [
+          "The minimum",
+          "Twice the minimum",
+          "The sample mean",
+          "The sample maximum"
+        ],
+        3,
+        "The likelihood is θ^(−n) for θ at least the sample maximum. Lưu ý: điểm tối ưu nằm ở biên.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "A Beta(2,2) prior is updated with 6 successes in 10 trials. Enter the posterior mean to four decimals.",
+        [
+          "0.5714",
+          ".5714"
+        ],
+        null,
+        "Posterior Beta(8,6) has mean 8/14≈0.5714. Lưu ý: cộng cả thành công lẫn thất bại.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "Poisson data are 1, 2, 3, 6. Enter the MLE of λ.",
+        [
+          "3",
+          "3.0"
+        ],
+        null,
+        "The Poisson MLE is the sample mean 12/4=3. Lưu ý: không dùng tổng nếu mỗi quan sát có exposure 1.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "An estimator has variance 5 and bias −1. Enter its MSE.",
+        [
+          "6",
+          "6.0"
+        ],
+        null,
+        "5+(−1)²=6. Lưu ý: MSE không thể giảm vì bias âm.",
+        "Lecture 7 · Original revision"
+      ],
+      [
+        "If σ=8 and n=16 iid observations, enter Var(X̄).",
+        [
+          "4",
+          "4.0"
+        ],
+        null,
+        "σ²/n=64/16=4. Lưu ý: SE là 2.",
+        "Lecture 7 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Sampling probability and precision",
+        "prompt": "Independent measurements have population mean 100 and standard deviation 15. For n=25, estimate P(X̄>106). State when the answer is exact and find n needed to reduce the standard error to 1.5.",
+        "steps": [
+          "The sampling mean is E(X̄)=100 and its standard error is 15/√25=3.",
+          "Standardize the threshold: z=(106−100)/3=2. A normal calculation gives P(X̄>106)=1−Φ(2)≈0.02275.",
+          "The normal probability is exact if the measurement population is normal. Otherwise it is a CLT approximation whose accuracy depends on the population shape; n=25 alone does not establish accuracy.",
+          "For SE≤1.5, solve 15/√n≤1.5, so √n≥10 and n≥100. This is four times the initial sample size."
+        ],
+        "tip": "Nêu rõ normal chính xác hay xấp xỉ; không viện n≥30 như định luật."
+      },
+      {
+        "title": "Combining estimates and updating a prior",
+        "prompt": "Part A: two independent unbiased estimates of θ are 10 and 14, with known variances 4 and 9. Find the minimum-variance weighted estimate and its variance. Part B: update Beta(2,3) with 4 successes in 6 trials.",
+        "steps": [
+          "For Part A, inverse-variance weights are w₁=(1/4)/(1/4+1/9)=9/13 and w₂=4/13.",
+          "The combined estimate is (9/13)10+(4/13)14=146/13≈11.2308. Its variance is 1/(1/4+1/9)=36/13≈2.7692.",
+          "For Part B, the binomial likelihood contributes p⁴(1−p)². Multiplying by the Beta(2,3) prior gives posterior Beta(6,5).",
+          "The posterior mean is 6/11≈0.5455; the likelihood-only MLE is 4/6≈0.6667. Their difference reflects the prior information, rather than an arithmetic inconsistency."
+        ],
+        "tip": "Trọng số tỉ lệ nghịch phương sai, không phải nghịch độ lệch chuẩn."
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "title": "Statistical intervals",
+    "overview": "An interval estimates a parameter with a repeated-sampling coverage procedure. Choose z for a mean with known σ and t for unknown σ under suitable assumptions. Variance intervals use asymmetric chi-square quantiles and require normal data. Large-sample proportion intervals need adequate counts; adjusted or exact methods are preferable with sparse counts. Prediction intervals concern a future observation and are wider than mean-response intervals. Tolerance intervals target a specified population fraction at a stated confidence. Bootstrap percentile intervals use resampling quantiles but do not cure sampling bias.",
+    "cards": [
+      [
+        "1",
+        "What is the general confidence-interval pattern?",
+        "**Estimate ± critical value × standard error**, when a symmetric pivot is appropriate.",
+        "Không áp công thức đối xứng cho CI phương sai.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "2",
+        "When is a one-mean t interval used?",
+        "Unknown σ with independent normal observations: x̄ ± tcrit s/√n, **df=n−1**; large-sample robustness needs care.",
+        "Mẫu nhỏ lệch mạnh hoặc có outlier cần thận trọng.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "3",
+        "How is a normal-population variance interval formed?",
+        "Using lower-tail quantiles q: **[(n−1)s²/q₁₋α/₂, (n−1)s²/qα/₂]**, df=n−1.",
+        "Mẫu số lớn cho cận dưới; ký hiệu q ở đây là phân vị bên trái.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "4",
+        "How is a large-sample proportion CI formed?",
+        "p̂ ± zcrit √[p̂(1−p̂)/n], with adequate successes and failures.",
+        "SE của CI dùng p̂; kiểm định dùng p₀.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "5",
+        "How do you plan a mean-estimation sample size?",
+        "For known planning σ, **n=ceiling[(zcrit σ/E)²]** for margin E.",
+        "Luôn làm tròn lên để đạt sai số yêu cầu.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "6",
+        "How does a future-observation interval differ?",
+        "Normal-data PI: x̄ ± tcrit s√(1+1/n); a mean CI lacks the **1+** term.",
+        "Một quan sát tương lai biến động nhiều hơn trung bình.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "7",
+        "When is finite-population correction relevant?",
+        "For simple random sampling without replacement, multiply the usual SE by √[(N−n)/(N−1)] under the population-variance convention using N.",
+        "Chỉ dùng khi mô hình lấy mẫu hữu hạn phù hợp.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "8",
+        "What distinguishes bootstrap and tolerance intervals?",
+        "A percentile bootstrap CI uses quantiles of resampled estimates; a **tolerance interval** covers a specified fraction of the population with stated confidence.",
+        "CI cho tham số, PI cho quan sát mới, tolerance cho tỷ lệ quần thể.",
+        "Lecture 8 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "Unknown σ, n=16 independent normal observations: a mean CI should use:",
+        [
+          "t with 15 df",
+          "z with 16 df",
+          "Chi-square with 16 df",
+          "F with 15,15 df"
+        ],
+        0,
+        "A one-mean t pivot has n−1 degrees of freedom. Lưu ý: không chọn z chỉ vì mức tin cậy 95%.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "For fixed n and observed s, changing confidence from 95% to 99% makes a t interval:",
+        [
+          "Narrower",
+          "Wider",
+          "Unchanged",
+          "Exactly twice as wide"
+        ],
+        1,
+        "Higher confidence uses a larger critical value. Lưu ý: không đồng nghĩa mẫu tốt hơn.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "For x̄=20, known σ=4, n=64 and zcrit=1.96, the 95% CI is:",
+        [
+          "(16.08,23.92)",
+          "(19.51,20.49)",
+          "(19.02,20.98)",
+          "(18.04,21.96)"
+        ],
+        2,
+        "SE=4/8=0.5; margin=0.98. Lưu ý: chia √n.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "A frequentist 95% confidence procedure means:",
+        [
+          "95% of observations lie inside every interval",
+          "The fixed μ is random with probability 0.95",
+          "Every sample has 95% representativeness",
+          "About 95% of intervals from repeated valid sampling cover μ"
+        ],
+        3,
+        "Coverage describes the method over repeated samples. Lưu ý: không phải tỷ lệ dữ liệu nằm trong CI.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "For the same normal sample and confidence level, which is wider?",
+        [
+          "A future-observation prediction interval",
+          "The mean CI",
+          "They are always equal",
+          "Neither can be compared"
+        ],
+        0,
+        "The prediction SE includes future-observation variation. Lưu ý: PI có 1+ trong căn.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "With known planning σ=10, 95% confidence and margin 2, the minimum n is:",
+        [
+          "96",
+          "97",
+          "25",
+          "100"
+        ],
+        1,
+        "(1.96×10/2)²=96.04; round up to 97. Lưu ý: không làm tròn gần nhất.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "For a two-sided 95% normal CI, enter the usual z critical value to two decimals.",
+        [
+          "1.96"
+        ],
+        null,
+        "The standard value is 1.96. Lưu ý: 1.645 dành cho 90% hai phía hoặc 95% một phía.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "A one-mean t interval uses n=21 observations. Enter its degrees of freedom.",
+        [
+          "20"
+        ],
+        null,
+        "df=n−1=20. Lưu ý: hồi quy mới dùng n−2.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "If σ=6 and n=36, enter the 95% z margin of error using 1.96.",
+        [
+          "1.96"
+        ],
+        null,
+        "1.96×6/√36=1.96. Lưu ý: margin là nửa chiều rộng.",
+        "Lecture 8 · Original revision"
+      ],
+      [
+        "Forty successes occur in 100 trials. Enter p̂.",
+        [
+          "0.4",
+          ".4",
+          "0.40"
+        ],
+        null,
+        "p̂=40/100=0.4. Lưu ý: dùng tỷ lệ chứ không dùng số 40 trong SE.",
+        "Lecture 8 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Mean CI and prediction interval",
+        "prompt": "A normal sample has n=16, x̄=12 and s=2. Use tcrit=2.13145 for 95% confidence. Construct a CI for the population mean and a PI for one independent future observation.",
+        "steps": [
+          "σ is unknown, so use t with 15 degrees of freedom. The standard error of the mean is 2/√16=0.5.",
+          "Mean CI: 12 ± 2.13145(0.5)=12 ± 1.065725, giving (10.9343,13.0657).",
+          "For a future observation, estimated prediction SD is s√(1+1/n)=2√(17/16)≈2.061553. The margin is 2.13145(2.061553)≈4.3941.",
+          "The 95% PI is approximately (7.6059,16.3941). It is wider because it includes the new observation’s variation as well as uncertainty about the mean."
+        ],
+        "tip": "Đọc “mean” hay “one future observation” để chọn đúng khoảng."
+      },
+      {
+        "title": "Variance interval and sample-size plan",
+        "prompt": "Part A: n=10 independent normal observations yield s²=4. Lower-tail chi-square quantiles for df=9 are q0.025=2.70039 and q0.975=19.02277. Find a 95% CI for σ². Part B: plan a 95% CI for p with margin at most 0.05 and no prior estimate of p.",
+        "steps": [
+          "For Part A, (n−1)s²=9(4)=36. A variance interval reverses the chi-square quantiles when solving the pivot inequality.",
+          "Lower endpoint=36/19.02277≈1.8925; upper endpoint=36/2.70039≈13.3314. The interval is (1.8925,13.3314) in squared measurement units.",
+          "For Part B, the worst-case binomial variance factor p(1−p) is 0.25 at p=0.5. Use n≥1.96²(0.25)/0.05²=384.16.",
+          "Round up to n=385. This is the usual large-sample planning calculation under independent sampling; it does not correct nonresponse or selection bias."
+        ],
+        "tip": "Chi-square không đối xứng; cận dưới dùng phân vị lớn."
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "title": "One-sample hypothesis tests",
+    "overview": "State H₀ and a directionally appropriate H₁ before examining significance. Choose α, verify assumptions, compute the statistic and p-value, then conclude in context. Type I error rejects a true H₀; Type II error misses a specific alternative and power is 1−β. A p-value is a probability of results at least as extreme under H₀, not the probability H₀ is true. One-mean z/t, one-proportion z and one-variance chi-square tests use different standard errors and pivots. Goodness-of-fit and contingency-table tests compare observed and expected counts; sign tests can avoid normality assumptions.",
+    "cards": [
+      [
+        "1",
+        "What is a p-value?",
+        "Under H₀, the probability of a test statistic **at least as extreme** in the specified alternative direction.",
+        "Không phải P(H₀ đúng) và không đo độ lớn hiệu ứng.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "2",
+        "What are Type I error, Type II error and power?",
+        "Type I: reject true H₀ (α). Type II: fail to reject at a specified false H₀ (β). **Power=1−β**.",
+        "β phụ thuộc giá trị thay thế cụ thể.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "3",
+        "What is the one-mean t statistic?",
+        "**t=(x̄−μ₀)/(s/√n)**, with n−1 df under iid normal data.",
+        "H₀ nằm trong tử số; mẫu số là SE.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "4",
+        "What is the one-proportion z-test SE?",
+        "**√[p₀(1−p₀)/n]** under H₀, with adequate expected counts.",
+        "Đừng thay p̂ vào SE kiểm định.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "5",
+        "What is the normal two-sided p-value?",
+        "**2[1−Φ(abs(z))]** for a symmetric standard-normal null pivot.",
+        "Một phía thì chỉ lấy đuôi theo H₁.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "6",
+        "How do chi-square count tests work?",
+        "χ²=Σ(O−E)²/E; GOF df=k−1−m after estimating m parameters; independence df=(r−1)(c−1).",
+        "Expected counts phải đủ lớn và các quan sát độc lập.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "7",
+        "What does failure to reject H₀ mean?",
+        "The data provide **insufficient evidence against H₀** at the chosen α; they do not establish equality.",
+        "Không viết “accept H₀” như chứng minh chắc chắn.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "8",
+        "How is a sign test performed?",
+        "Remove zero differences; under a continuous zero-median null, the positive count is **Binomial(n,0.5)**.",
+        "Không dùng độ lớn chênh lệch; xử lý ties và số mẫu hữu hiệu.",
+        "Lecture 9 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "At α=0.05, a valid p-value of 0.03 leads to:",
+        [
+          "Reject H₀",
+          "Prove H₁ with probability 0.97",
+          "Accept H₀",
+          "Increase α after seeing the result"
+        ],
+        0,
+        "0.03<0.05, so reject at the prespecified level. Lưu ý: không đổi α sau khi xem dữ liệu.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "A Type II error is:",
+        [
+          "Rejecting a true null",
+          "Failing to reject a false null",
+          "Choosing a two-sided alternative",
+          "Using a confidence interval"
+        ],
+        1,
+        "β is evaluated at a specified alternative. Lưu ý: power=1−β.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "For a two-sided z test with z=2, the p-value is approximately:",
+        [
+          "0.9772",
+          "0.0228",
+          "0.0455",
+          "0.9545"
+        ],
+        2,
+        "Double the upper tail: 2(1−Φ(2))≈0.0455. Lưu ý: nhớ nhân 2.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "For testing H₀:p=0.2 with n=100, the null standard error is:",
+        [
+          "0.2",
+          "0.16",
+          "0.02",
+          "0.04"
+        ],
+        3,
+        "√(0.2×0.8/100)=0.04. Lưu ý: SE lấy theo H₀.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "A chi-square independence test uses a 3×4 table. Degrees of freedom are:",
+        [
+          "6",
+          "12",
+          "11",
+          "7"
+        ],
+        0,
+        "(3−1)(4−1)=6. Lưu ý: không dùng tổng số ô trừ 1.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "A statistically significant effect can still be practically unimportant because:",
+        [
+          "Significance proves a large effect",
+          "Very precise data can detect a tiny effect",
+          "P-values measure engineering importance",
+          "Large n invalidates all tests"
+        ],
+        1,
+        "Report effect size and context as well as significance. Lưu ý: ý nghĩa thống kê khác ý nghĩa thực tế.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "If β=0.2 at a stated alternative, enter the power.",
+        [
+          "0.8",
+          ".8",
+          "0.80"
+        ],
+        null,
+        "Power=1−β=0.8. Lưu ý: không dùng 1−α.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "A goodness-of-fit test has 6 categories and estimates 2 model parameters from the data. Enter df.",
+        [
+          "3"
+        ],
+        null,
+        "6−1−2=3. Lưu ý: trừ số tham số đã ước lượng.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "For x̄=52, μ₀=50, s=4 and n=16, enter the one-mean t statistic.",
+        [
+          "2",
+          "2.0"
+        ],
+        null,
+        "(52−50)/(4/4)=2. Lưu ý: mẫu số không phải s.",
+        "Lecture 9 · Original revision"
+      ],
+      [
+        "Under H₀ in a continuous sign test, enter the probability that a nonzero difference is positive.",
+        [
+          "0.5",
+          ".5",
+          "0.50"
+        ],
+        null,
+        "A zero median gives equal positive and negative probabilities. Lưu ý: bỏ chênh lệch bằng 0.",
+        "Lecture 9 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "A one-sided mean test",
+        "prompt": "A process is claimed to have mean output 50. A random sample of n=25 from a normal population has x̄=52 and s=5. Test for an increase at α=0.05. Use the one-sided critical value t0.95,24=1.71088.",
+        "steps": [
+          "State H₀:μ=50 and H₁:μ>50. The data are independent and normal by the problem assumptions, with σ unknown, so use a one-sample t test with 24 df.",
+          "Compute SE=5/√25=1 and t=(52−50)/1=2.",
+          "The statistic 2 exceeds 1.71088; equivalently the upper-tail p-value is approximately 0.0285. Reject H₀ at 0.05.",
+          "There is evidence that the population mean exceeds 50. The estimated increase is 2 units; whether this matters operationally requires a practical threshold."
+        ],
+        "tip": "H₁ là tăng nên dùng một đuôi phải, không nhân đôi p-value."
+      },
+      {
+        "title": "Goodness of fit and a sign test",
+        "prompt": "Part A: 100 independent outcomes have counts 30, 20, 25, 25 in four categories hypothesized equally likely. No parameters are estimated. Test at 5%, using χ²0.95,3=7.8147. Part B: in 10 independent continuous paired differences, 9 are positive and 1 negative; perform a two-sided sign test of median zero.",
+        "steps": [
+          "For Part A, each expected count is 25. χ²=(30−25)²/25+(20−25)²/25+0+0=2. Degrees of freedom are 4−1=3.",
+          "Since 2<7.8147 (p≈0.5724), fail to reject equal category probabilities. This does not prove the four probabilities are identical.",
+          "For Part B there are no zeros; under H₀, S+ ~ Binomial(10,0.5). The symmetric two-sided p-value is 2P(S+≥9).",
+          "Compute 2[C(10,9)+C(10,10)]/2¹⁰=22/1024=0.021484375. Reject at 5%; the signs support a nonzero median. This test uses signs, not a claim about the population mean."
+        ],
+        "tip": "Sign test kiểm định median; không tự kết luận về mean."
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "title": "Two-sample inference",
+    "overview": "First decide whether the observations are paired or independent. For independent means with unknown variances, Welch is a useful default; use the pooled t method only when a common population variance is defensible. Paired inference is one-sample inference on within-pair differences. Tests of equal proportions pool under H₀ while intervals use separate estimates. F tests of variances are sensitive to nonnormality. Wilcoxon rank-sum compares distributions; a pure location or median interpretation needs additional shape assumptions.",
+    "cards": [
+      [
+        "1",
+        "What is Welch’s independent-means test statistic?",
+        "**t=(x̄₁−x̄₂−Δ₀)/√(s₁²/n₁+s₂²/n₂)** with Welch–Satterthwaite df.",
+        "Không cần giả sử hai phương sai bằng nhau.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "2",
+        "When is a pooled t test appropriate?",
+        "Independent normal samples with a defensible **common population variance**; df=n₁+n₂−2.",
+        "Không chọn pooled chỉ vì cỡ mẫu bằng nhau.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "3",
+        "What is the pooled variance?",
+        "sₚ²=[(n₁−1)s₁²+(n₂−1)s₂²]/(n₁+n₂−2).",
+        "Đó là trung bình có trọng số theo bậc tự do.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "4",
+        "How is paired inference performed?",
+        "Define a consistent difference D per pair, then use **t=(d̄−Δ₀)/(sD/√n)** with n−1 df.",
+        "n là số cặp, không phải tổng số phép đo.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "5",
+        "How does a two-proportion test differ from its CI?",
+        "Under H₀:p₁=p₂, use pooled p̂=(x₁+x₂)/(n₁+n₂) for test SE; a CI uses separate p̂₁,p̂₂.",
+        "Chỉ pool trong kiểm định có giả thiết hai tỷ lệ bằng nhau.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "6",
+        "How is equality of two normal variances tested?",
+        "**F=s₁²/s₂²** with numerator df=n₁−1 and denominator df=n₂−1; choose tails from H₁.",
+        "Đổi tử và mẫu thì đổi cả df và điểm tới hạn.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "7",
+        "What does Wilcoxon rank-sum compare?",
+        "Ranks of two independent samples under an equal-distribution null; a location-shift interpretation needs comparable shapes.",
+        "Không mặc định là kiểm định median với mọi phân phối.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "8",
+        "What is Welch’s degrees-of-freedom formula?",
+        "Let a=s₁²/n₁ and b=s₂²/n₂; **ν=(a+b)²/[a²/(n₁−1)+b²/(n₂−1)]**.",
+        "Phần mềm dùng ν lẻ; tra bảng thủ công có thể làm tròn xuống bảo thủ.",
+        "Lecture 10 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "The same 12 patients are measured before and after treatment. The natural analysis is:",
+        [
+          "Two independent-sample z tests",
+          "Pooled t on 24 unrelated values",
+          "A paired t test on 12 differences",
+          "An F test only"
+        ],
+        2,
+        "Pairing preserves within-person information. Lưu ý: df=11 nếu dùng paired t.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "Independent means with unknown unequal variances are commonly compared using:",
+        [
+          "A sign test on arbitrary pairs",
+          "A pooled test regardless of variance",
+          "A chi-square mean test",
+          "Welch’s t test"
+        ],
+        3,
+        "Welch handles separate variance estimates. Lưu ý: không ghép cặp tùy ý.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "A pooled t test uses n₁=8 and n₂=12. Degrees of freedom are:",
+        [
+          "18",
+          "19",
+          "20",
+          "10"
+        ],
+        0,
+        "8+12−2=18. Lưu ý: đây không phải paired df.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "For testing equal proportions, the pooled estimate is:",
+        [
+          "(p̂₁+p̂₂)/2 for every sample size",
+          "(x₁+x₂)/(n₁+n₂)",
+          "(x₁−x₂)/(n₁−n₂)",
+          "p̂₁p̂₂"
+        ],
+        1,
+        "Pooling weights by sample size. Lưu ý: chỉ bằng trung bình đơn khi n bằng nhau.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "If all paired differences are defined as before−after, reversing them changes:",
+        [
+          "The two-sided p-value",
+          "The standard deviation magnitude",
+          "The sign of t but not its two-sided p-value",
+          "The number of pairs"
+        ],
+        2,
+        "Both d̄ and t change sign; abs(t) is unchanged. Lưu ý: kết luận một phía phải đổi theo định nghĩa.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "A classic F test for two variances assumes:",
+        [
+          "Only equal sample sizes",
+          "Any two arbitrarily dependent datasets",
+          "Binary outcomes",
+          "Independent normal populations"
+        ],
+        3,
+        "Variance F tests are sensitive to nonnormality. Lưu ý: kiểm tra giả thiết trước.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "Paired data contain 15 nonmissing pairs. Enter paired t degrees of freedom.",
+        [
+          "14"
+        ],
+        null,
+        "15−1=14. Lưu ý: không dùng 28.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "If d̄=3, sD=6 and n=16 pairs, enter t for H₀:μD=0.",
+        [
+          "2",
+          "2.0"
+        ],
+        null,
+        "3/(6/4)=2. Lưu ý: sD là SD của chênh lệch.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "Independent samples have variances 4 and 9 and sizes 16 and 36. Enter the squared SE of their mean difference.",
+        [
+          "0.5",
+          ".5",
+          "0.50"
+        ],
+        null,
+        "4/16+9/36=0.5. Lưu ý: SE là √0.5.",
+        "Lecture 10 · Original revision"
+      ],
+      [
+        "Two samples have 20/100 and 30/100 successes. Enter the pooled proportion for testing equality.",
+        [
+          "0.25",
+          ".25"
+        ],
+        null,
+        "50/200=0.25. Lưu ý: CI dùng hai tỷ lệ riêng.",
+        "Lecture 10 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Welch comparison of independent means",
+        "prompt": "Two independent normal samples have n₁=10, x̄₁=15, s₁=4 and n₂=15, x̄₂=12, s₂=3. Test H₀:μ₁−μ₂=0 against a two-sided alternative at 5% without assuming equal variances.",
+        "steps": [
+          "Use Welch’s test. The estimated difference is 15−12=3. Let a=16/10=1.6 and b=9/15=0.6.",
+          "SE=√(a+b)=√2.2≈1.48324, so t=3/√2.2≈2.0226.",
+          "Welch df=(2.2)²/[1.6²/9+0.6²/14]≈15.6049. The two-sided p-value is approximately 0.0606.",
+          "Since p>0.05, fail to reject equality at 5%. The observed difference is 3 units, but the uncertainty remains too large for rejection under this test. Do not substitute pooled df=23."
+        ],
+        "tip": "Welch df phụ thuộc phương sai và cỡ mẫu; giữ số lẻ khi dùng phần mềm."
+      },
+      {
+        "title": "Paired improvement and two proportions",
+        "prompt": "Part A: nine independent normal paired differences, defined as after−before, have d̄=2 and sD=1.5. Test for a positive mean at 5% using t0.95,8=1.85955. Part B: independent groups have 30/100 and 15/100 successes. Test equal proportions against a two-sided alternative.",
+        "steps": [
+          "For Part A, H₀:μD=0 versus H₁:μD>0. SE=1.5/√9=0.5 and t=2/0.5=4 with 8 df.",
+          "Since 4>1.85955 (one-sided p≈0.0020), reject H₀. There is evidence of a positive mean after−before difference under the stated assumptions.",
+          "For Part B, pooled p̂=(30+15)/(100+100)=0.225. Null SE=√[0.225(0.775)(1/100+1/100)]≈0.05906.",
+          "z=(0.30−0.15)/0.05906≈2.5400, giving two-sided p≈0.0111. Reject equality at 5%. Both groups have adequate expected success and failure counts under H₀."
+        ],
+        "tip": "Paired dùng SD của chênh lệch; proportion test dùng p̂ gộp."
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "title": "Simple linear regression and correlation",
+    "overview": "Fit a straight conditional-mean model Y=β₀+β₁x+ε. Least squares minimizes squared residuals. Slope inference assumes independent, equal-variance normal errors around a suitable linear mean; inspect residuals for curvature, changing spread and time dependence. A mean-response CI is narrower than a PI for a new observation. R² summarizes explained sample variation but does not establish causality or justify extrapolation. In simple regression with an intercept, the one-slope F test equals the squared slope t test.",
+    "cards": [
+      [
+        "1",
+        "What are the least-squares slope and intercept?",
+        "**b₁=Sxy/Sxx; b₀=ȳ−b₁x̄** for Sxx>0.",
+        "Sxx là tổng bình phương độ lệch của x, không phải của y.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "2",
+        "How is residual variance estimated?",
+        "**s²=SSE/(n−2)** in simple regression with intercept and slope.",
+        "Đã ước lượng hai tham số nên mất hai df.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "3",
+        "What is the slope standard error?",
+        "**SE(b₁)=√(s²/Sxx)**; t=(b₁−β₁,₀)/SE(b₁), df=n−2.",
+        "Kiểm định slope không dùng SE của trung bình y.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "4",
+        "How are R² and correlation connected?",
+        "With an intercept, **R²=1−SSE/SST=r²** in simple linear regression.",
+        "R² không mang dấu; slope và r có cùng dấu.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "5",
+        "What is the mean-response standard error at x₀?",
+        "s√[1/n+(x₀−x̄)²/Sxx].",
+        "Xa x̄ hơn thì khoảng cho trung bình rộng hơn.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "6",
+        "What is the prediction standard error for a new response?",
+        "**s√[1+1/n+(x₀−x̄)²/Sxx]**.",
+        "Số 1 thêm vào là biến thiên của quan sát mới.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "7",
+        "What residual patterns challenge model assumptions?",
+        "Curvature, a funnel-shaped spread, time dependence or unusual influential points.",
+        "Không chỉ nhìn R² để quyết định mô hình hợp lý.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "8",
+        "How are the simple-regression t and F tests related?",
+        "For the same two-sided test of one slope, **F=t²** with df (1,n−2).",
+        "Đẳng thức này cần cùng mô hình và cùng giả thiết slope.",
+        "Lecture 11 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "If Sxy=24 and Sxx=12, the fitted slope is:",
+        [
+          "0.5",
+          "12",
+          "36",
+          "2"
+        ],
+        3,
+        "b₁=24/12=2. Lưu ý: không đảo tử mẫu.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "Simple regression fits intercept and slope to n=20 observations. Error degrees of freedom are:",
+        [
+          "18",
+          "19",
+          "20",
+          "2"
+        ],
+        0,
+        "n−2=18. Lưu ý: không dùng n−1.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "For the same x₀ and confidence level, which interval is wider?",
+        [
+          "Mean-response CI",
+          "New-observation PI",
+          "Always identical",
+          "Whichever has smaller residual variance"
+        ],
+        1,
+        "A PI includes the additional future error. Lưu ý: có số 1 thêm trong căn.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "If r=−0.8 in simple regression with an intercept, R² is:",
+        [
+          "−0.64",
+          "0.8",
+          "0.64",
+          "−0.8"
+        ],
+        2,
+        "R²=r²=0.64. Lưu ý: R² không giữ dấu của r.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "A funnel pattern in residuals most directly suggests:",
+        [
+          "A perfect linear fit",
+          "Guaranteed causality",
+          "Zero slope",
+          "Nonconstant error variance"
+        ],
+        3,
+        "Changing spread challenges homoscedasticity. Lưu ý: xem residual theo fitted values.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "If a slope test has t=−3, the corresponding one-slope F statistic is:",
+        [
+          "9",
+          "−9",
+          "3",
+          "6"
+        ],
+        0,
+        "F=t²=9. Lưu ý: F luôn không âm.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "If x̄=3, ȳ=10 and b₁=2, enter b₀.",
+        [
+          "4",
+          "4.0"
+        ],
+        null,
+        "10−2×3=4. Lưu ý: đường fitted đi qua (x̄,ȳ).",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "If SSE=40 and n=12 in simple regression, enter the estimated residual variance.",
+        [
+          "4",
+          "4.0"
+        ],
+        null,
+        "40/(12−2)=4. Lưu ý: đây là s², không phải s.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "If s²=9 and Sxx=36, enter SE(b₁).",
+        [
+          "0.5",
+          ".5",
+          "0.50"
+        ],
+        null,
+        "√(9/36)=0.5. Lưu ý: phải lấy căn.",
+        "Lecture 11 · Original revision"
+      ],
+      [
+        "If SST=100 and SSE=25, enter R².",
+        [
+          "0.75",
+          ".75"
+        ],
+        null,
+        "1−25/100=0.75. Lưu ý: không lấy SSE/SST làm R².",
+        "Lecture 11 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Fit and test a regression slope",
+        "prompt": "For n=8 independent observations, x̄=3, ȳ=10, Sxx=20, Sxy=30 and Syy=50. Fit the line, compute SSE, residual variance and R², and test slope zero at 5%. Assume independent normal equal-variance errors and a suitable linear mean.",
+        "steps": [
+          "Slope b₁=30/20=1.5; intercept b₀=10−1.5(3)=5.5. The fitted line is ŷ=5.5+1.5x.",
+          "SSE=Syy−b₁Sxy=50−1.5(30)=5. With n−2=6 df, s²=5/6≈0.8333.",
+          "SE(b₁)=√[(5/6)/20]=√(1/24)≈0.204124. For H₀:β₁=0 versus β₁≠0, t=1.5/0.204124≈7.3485.",
+          "The two-sided p-value is about 0.00032; reject at 5%. R²=1−5/50=0.90. This strong sample linear association does not itself prove a causal relationship."
+        ],
+        "tip": "SSE phải không âm; mẫu số của s² là n−2."
+      },
+      {
+        "title": "Mean response versus a new unit",
+        "prompt": "A fitted regression has n=10, x̄=5, Sxx=40, s=2 and ŷ=3+2x. At x₀=7, find the fitted response, 95% mean CI and 95% new-observation PI. Use tcrit=2.3060 with 8 df.",
+        "steps": [
+          "The fitted response is ŷ₀=3+2(7)=17. The leverage term is h₀=1/10+(7−5)²/40=0.1+0.1=0.2.",
+          "Mean-response SE=2√0.2≈0.894427; margin=2.3060(0.894427)≈2.0625. The mean CI is approximately (14.9375,19.0625).",
+          "New-observation prediction SE=2√1.2≈2.190890; margin=2.3060(2.190890)≈5.0522. The PI is approximately (11.9478,22.0522).",
+          "Both depend on the model assumptions. If x₀ is outside the observed x range, extrapolation adds model uncertainty that these formulas do not quantify."
+        ],
+        "tip": "Không đưa CI cho mean khi đề hỏi dự đoán một sản phẩm mới."
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "title": "One-way ANOVA",
+    "overview": "One-way ANOVA compares several population means through a ratio of between-group and within-group mean squares. The null says all means are equal; rejection says at least one differs. The classic fixed-effects F test assumes independent normal errors with common variance. Check residuals and experimental randomization. Fisher’s protected LSD follows a significant omnibus test but does not provide general strong family-wise error control for many comparisons. Random-effects models estimate variation among randomly sampled levels. Blocking removes nuisance variation through a second design factor.",
+    "cards": [
+      [
+        "1",
+        "What does the one-way ANOVA null state?",
+        "**H₀:μ₁=…=μa**; H₁: at least one mean differs.",
+        "Bác bỏ không có nghĩa mọi cặp đều khác nhau.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "2",
+        "How are the ANOVA sums of squares related?",
+        "**SST=SSbetween+SSE**; SSbetween=Σnᵢ(ȳᵢ−ȳgrand)².",
+        "Within tính quanh trung bình nhóm, không phải grand mean.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "3",
+        "What are the ANOVA degrees of freedom?",
+        "Between: **a−1**; error: **N−a**; total: N−1.",
+        "Tổng df của between và error bằng total.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "4",
+        "What is the ANOVA F statistic?",
+        "**F=[SSbetween/(a−1)]/[SSE/(N−a)]**.",
+        "Chia mỗi SS cho df trước khi lấy tỉ số.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "5",
+        "What assumptions support the classic F test?",
+        "Independent observations, normal within-group errors and **common variance**.",
+        "Xem residual và thiết kế thí nghiệm; đừng chỉ nhìn số trung bình.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "6",
+        "What is Fisher’s protected LSD?",
+        "After a significant omnibus F, compare gaps with tcrit√[MSE(1/nᵢ+1/nⱼ)]; many comparisons need caution.",
+        "LSD không bảo đảm kiểm soát mạnh mọi sai số họ khi có nhiều nhóm.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "7",
+        "How is a balanced random-effects variance component estimated?",
+        "For n replicates per random level, **σ̂level²=(MSbetween−MSE)/n** by moments.",
+        "Ước lượng moment có thể âm; cần giải thích hoặc phương pháp có ràng buộc.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "8",
+        "What are RCBD degrees of freedom with a treatments and b blocks?",
+        "Treatment a−1; block b−1; error **(a−1)(b−1)**; total ab−1 for one observation per cell.",
+        "Mô hình cộng giả sử không có tương tác treatment–block.",
+        "Lecture 12 · Original revision"
+      ]
+    ],
+    "quiz": [
+      [
+        "One-way ANOVA rejection establishes:",
+        [
+          "At least one population mean differs",
+          "All pairs differ",
+          "All variances differ",
+          "The largest mean is always practically best"
+        ],
+        0,
+        "The omnibus alternative is not a list of significant pairs. Lưu ý: cần phân tích tiếp có kiểm soát.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "For a=4 groups and N=20 observations, error df are:",
+        [
+          "3",
+          "16",
+          "19",
+          "20"
+        ],
+        1,
+        "N−a=16. Lưu ý: between df=3.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "SSbetween=30, SSE=40, a=3 and N=15. F equals:",
+        [
+          "0.75",
+          "3",
+          "4.5",
+          "9"
+        ],
+        2,
+        "MSbetween=15; MSE=40/12; F=4.5. Lưu ý: không lấy trực tiếp 30/40.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "For two groups under the same equal-variance model, ANOVA F is related to pooled t by:",
+        [
+          "F=t",
+          "F=abs(t)",
+          "F=2t",
+          "F=t²"
+        ],
+        3,
+        "The tests agree for a two-sided mean comparison. Lưu ý: F không giữ dấu.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "Which finding most directly challenges classic ANOVA assumptions?",
+        [
+          "A strong funnel pattern in residuals",
+          "Unequal observed group means",
+          "A nonzero grand mean",
+          "More than two groups"
+        ],
+        0,
+        "The funnel suggests changing error variance. Lưu ý: unequal group means chính là điều cần kiểm định.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "A randomized complete block design is intended primarily to:",
+        [
+          "Eliminate the need for replication assumptions",
+          "Account for a nuisance source of variation",
+          "Prove all interactions vanish",
+          "Replace random assignment with convenience sampling"
+        ],
+        1,
+        "Blocking groups comparable experimental units. Lưu ý: mô hình cộng vẫn cần giả thiết phù hợp.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "For 5 groups, enter the between-group degrees of freedom.",
+        [
+          "4"
+        ],
+        null,
+        "a−1=4. Lưu ý: tổng quan sát không dùng ở đây.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "If SST=90 and SSbetween=50, enter SSE.",
+        [
+          "40"
+        ],
+        null,
+        "SSE=SST−SSbetween=40. Lưu ý: kiểm tra SS cộng lại đúng.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "If SSE=60 and error df=15, enter MSE.",
+        [
+          "4",
+          "4.0"
+        ],
+        null,
+        "MSE=60/15=4. Lưu ý: MSE ước lượng phương sai lỗi.",
+        "Lecture 12 · Original revision"
+      ],
+      [
+        "An RCBD has 4 treatments and 3 blocks, one observation per cell. Enter error df.",
+        [
+          "6"
+        ],
+        null,
+        "(4−1)(3−1)=6. Lưu ý: không dùng N−a của one-way.",
+        "Lecture 12 · Original revision"
+      ]
+    ],
+    "problems": [
+      {
+        "title": "Complete an ANOVA table",
+        "prompt": "Three independent normal groups each contain 5 observations. Their means are 8, 10 and 12, and the within-group sum of squares is 30. Assume equal population variances. Complete the ANOVA and test at 5%; use F0.95,2,12=3.8853.",
+        "steps": [
+          "N=15 and grand mean=(8+10+12)/3=10 because group sizes are equal. SSbetween=5[(8−10)²+(10−10)²+(12−10)²]=40.",
+          "The total sum of squares is SST=40+30=70. Degrees of freedom: between 2, error 12 and total 14.",
+          "Mean squares are MSbetween=40/2=20 and MSE=30/12=2.5. Thus F=20/2.5=8 with df (2,12).",
+          "Since 8>3.8853 (p≈0.0062), reject H₀ that all three means are equal. There is evidence of at least one difference, without yet identifying every differing pair."
+        ],
+        "tip": "ANOVA cần ghi đủ SS, df, MS và F; kết luận ít nhất một mean khác."
+      },
+      {
+        "title": "Protected LSD and a random-effects estimate",
+        "prompt": "Following the significant ANOVA above, use MSE=2.5, n=5 per group and tcrit=2.17881 with 12 error df to compute Fisher’s LSD for means 8,10,12. Separately, a balanced random-effects study has MSbetween=14, MSE=4 and n=5 replicates; estimate the level variance component.",
+        "steps": [
+          "LSD=2.17881√[2.5(1/5+1/5)]=2.17881. Compare absolute gaps with this threshold.",
+          "The gaps are 2, 4 and 2. Only the 8-versus-12 gap exceeds 2.17881; the adjacent mean pairs do not exceed it.",
+          "These are protected LSD comparisons after the significant omnibus test, with per-comparison inference. For broad simultaneous claims with many groups, use an appropriate multiplicity procedure such as Tukey rather than assuming general family-wise protection.",
+          "In the separate random-effects study, the moment estimate of level variance is (14−4)/5=2; the within-level variance estimate is 4. Random effects describe variation among a population of levels, not only the particular fixed treatments."
+        ],
+        "tip": "F có ý nghĩa không làm mọi cặp có ý nghĩa; LSD vẫn có giới hạn về nhiều so sánh."
+      }
+    ]
+  }
+]

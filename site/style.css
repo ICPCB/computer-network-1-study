@@ -138,6 +138,13 @@ progress::-webkit-progress-value { background: var(--accent); }
 .essay summary { min-height: 44px; padding-block: .45rem; color: var(--accent); font-weight: 740; }
 .essay ol { padding-left: 1.55rem; margin: .35rem 0; }
 .essay li + li { margin-top: .45rem; }
+.statistics .lecture-list { display: grid; gap: .65rem; }
+.statistics .lecture-note { padding: .75rem 1rem; overflow-wrap: anywhere; }
+.statistics .lecture-note summary { min-height: 44px; padding-block: .5rem; font-weight: 740; color: var(--accent); }
+.statistics .lecture-note p { margin-top: .4rem; color: var(--muted); }
+.statistics .lecture-note li + li { margin-top: .45rem; }
+.statistics .filter select { flex: 1 1 19rem; }
+.statistics .filter > div { flex: 1 1 24rem; }
 .empty, .legend { padding: 1rem; color: var(--muted); }
 .legend { margin-top: 1.3rem; font-size: .86rem; padding-inline: 0; }
 .footer { margin-top: 2.5rem; padding-block: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }

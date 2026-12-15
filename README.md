@@ -5,6 +5,7 @@ Trang ôn tập VGU CSE: [study-hub-opal-mu.vercel.app](https://study-hub-opal-m
 ## Môn học
 
 - [Computer Network 1](subjects/computer-network-1/README.md): tài liệu, slide, flashcard, trắc nghiệm và tự luận.
+- [Statistics](subjects/statistics/README.md): 12 lectures, an original revision PDF, 96 flashcards, 120 questions and 24 worked problems.
 
 ## Cấu trúc
 

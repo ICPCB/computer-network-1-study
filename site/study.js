@@ -2,7 +2,8 @@ const $ = (id) => document.getElementById(id);
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const rich = (value) => escape(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
 const plain = (value) => value.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
-const source = (ref) => `<small class="source">${escape(ref.split(', ').map((page) => page === '†' ? '†' : `Slide ${page}`).join(' · '))}</small>`;
+const source = (ref) => `<small class="source">${escape(ref.startsWith('Lecture ') ? ref : ref.split(', ').map((page) => page === '†' ? '†' : `Slide ${page}`).join(' · '))}</small>`;
+const chapterLabel = document.body.dataset.chapterLabel || 'Chapter';
 const empty = (text) => `<p class="empty">${text}</p>`;
 
 const preview = $('pdf-preview');
@@ -64,7 +65,7 @@ function renderDeck(focus) {
   const known = deckItems.filter(({ id }) => progress[id] === 'known').length;
   const unknown = deckItems.filter(({ id }) => progress[id] === 'unknown').length;
   deck.innerHTML = `
-    <div class="practice-top"><span class="tag">Chapter ${card.chapter} · Card ${position + 1}/${deckItems.length}</span><button type="button" class="quiet" data-deck="shuffle" ${deckItems.length < 2 ? 'disabled' : ''}>Shuffle ⤨</button></div>
+    <div class="practice-top"><span class="tag">${chapterLabel} ${card.chapter} · Card ${position + 1}/${deckItems.length}</span><button type="button" class="quiet" data-deck="shuffle" ${deckItems.length < 2 ? 'disabled' : ''}>Shuffle ⤨</button></div>
     <p class="deck-progress">Known <strong>${known}</strong> <span>·</span> Still learning <strong>${unknown}</strong> <span>·</span> Unmarked <strong>${deckItems.length - known - unknown}</strong></p>
     <button type="button" class="flashcard${flipped ? ' flipped' : ''}" data-deck="flip">
       <span class="card-kicker">${flipped ? 'Answer' : 'Question'}</span>
@@ -105,6 +106,13 @@ deck.addEventListener('click', (event) => {
 });
 
 const normalize = (value) => value.normalize('NFC').trim().toLocaleLowerCase('vi').replace(/\s+/g, ' ');
+function matchesAnswer(answer, given) {
+  if (normalize(answer) === normalize(given)) return true;
+  if (document.body.dataset.numericAnswers !== 'true') return false;
+  const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  if (!decimal.test(answer.trim()) || !decimal.test(given.trim())) return false;
+  return Math.abs(Number(answer) - Number(given)) <= 1e-9 * Math.max(1, Math.abs(Number(answer)));
+}
 const correctLabel = ({ answers, correct }) => answers[correct ?? 0];
 const wrongResults = () => results.filter(({ ok }) => !ok);
 function startQuiz(items, retry = false) {
@@ -128,13 +136,13 @@ function renderQuiz(focus) {
     quiz.innerHTML = `
       <div class="quiz-result"><p class="eyebrow">${retrying ? 'RETRY ROUND RESULT' : 'QUIZ ROUND RESULT'}</p><h3 tabindex="-1" data-focus>Score: ${score}/${answered}${partial}</h3><p>${wrong.length ? `${wrong.length} missed question${wrong.length === 1 ? '' : 's'}. Review answers or retry only the missed ones.` : 'You answered every question in this round correctly!'}</p></div>
       <div class="actions"><button type="button" class="primary" data-quiz="restart">Restart set</button>${wrong.length ? `<button type="button" class="quiet" data-quiz="review" aria-expanded="${reviewing}" aria-controls="wrong-review">${reviewing ? 'Hide missed' : `Review missed (${wrong.length})`}</button><button type="button" class="quiet" data-quiz="retry">Retry missed (${wrong.length})</button>` : ''}</div>
-      ${wrong.length ? `<div id="wrong-review" ${reviewing ? '' : 'hidden'}>${wrong.map(({ item, given }) => `<article class="wrong-item"><span class="tag">Chapter ${item.chapter}</span><h4>${rich(item.prompt)}</h4><p>Your answer: ${rich(given)}</p><p>Correct answer: <strong>${rich(correctLabel(item))}</strong></p><p>${rich(item.note)}</p>${source(item.ref)}</article>`).join('')}</div>` : ''}`;
+      ${wrong.length ? `<div id="wrong-review" ${reviewing ? '' : 'hidden'}>${wrong.map(({ item, given }) => `<article class="wrong-item"><span class="tag">${chapterLabel} ${item.chapter}</span><h4>${rich(item.prompt)}</h4><p>Your answer: ${rich(given)}</p><p>Correct answer: <strong>${rich(correctLabel(item))}</strong></p><p>${rich(item.note)}</p>${source(item.ref)}</article>`).join('')}</div>` : ''}`;
   } else {
     const item = activeQuiz[cursor];
     const result = results[cursor];
     const fill = item.correct === null;
     quiz.innerHTML = `
-      <div class="practice-top"><span class="tag">Chapter ${item.chapter} · ${fill ? 'Fill in the blank' : 'Multiple choice'}${retrying ? ' · Retry' : ''}</span><span class="quiz-count">Question ${cursor + 1}/${activeQuiz.length} · Correct ${score}${wrong.length ? ` · Missed ${wrong.length}` : ''}</span></div>
+      <div class="practice-top"><span class="tag">${chapterLabel} ${item.chapter} · ${fill ? 'Fill in the blank' : 'Multiple choice'}${retrying ? ' · Retry' : ''}</span><span class="quiz-count">Question ${cursor + 1}/${activeQuiz.length} · Correct ${score}${wrong.length ? ` · Missed ${wrong.length}` : ''}</span></div>
       <progress aria-label="Questions answered" value="${results.length}" max="${activeQuiz.length}"></progress>
       <h3 class="quiz-question" tabindex="-1" data-focus>${rich(item.prompt)}</h3>
       ${fill ? `<form id="fill-answer" class="fill-form"><label for="answer">Your answer</label><div class="actions"><input id="answer" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="160" required ${result ? `disabled value="${escape(result.given)}"` : ''}><button type="submit" class="primary" ${result ? 'disabled' : ''}>Check</button></div></form>` :
@@ -155,7 +163,7 @@ quiz.addEventListener('submit', (event) => {
     return;
   }
   const item = activeQuiz[cursor];
-  const ok = item.answers.some((answer) => normalize(plain(answer)) === normalize(given));
+  const ok = item.answers.some((answer) => matchesAnswer(plain(answer), given));
   results.push({ item, ok, given });
   renderQuiz('.feedback');
 });
