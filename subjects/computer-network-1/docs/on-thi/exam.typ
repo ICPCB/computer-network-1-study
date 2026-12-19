@@ -7,7 +7,7 @@
 #let grey = luma(95)
 
 // Keep worked equations together in prose and in table cells.
-#let work(eq) = block(above: 0.8pt, below: 0.8pt, breakable: false, {
+#let work(eq) = block(above: 1pt, below: 1pt, breakable: false, {
   set align(left)
   show math.equation.where(block: true): set block(spacing: 0pt)
   math.equation(block: true, eq.body)
@@ -64,12 +64,12 @@
   "6.1": 34, "6.2": 34, "6.3": 34, "6.4": 35, "6.5": 35, "6.6": 36, "6.7": 36, "6.8": 35, "6.9": 36,
 )
 
-#let tab(cols, size: .945em, pad: 2.25pt, al: left + horizon, ..cells) = block(above: 4pt, below: 4pt, breakable: false, {
+#let tab(cols, size: .945em, pad: 2.45pt, al: left + horizon, ..cells) = block(above: 4pt, below: 4pt, breakable: false, {
   set text(size)
-  set par(leading: .42em, spacing: 3pt)
+  set par(leading: .5em, spacing: 3.5pt)
   table(columns: cols, align: al, inset: (x: 5pt, y: pad),
     stroke: (_, y) => (bottom: if y == 0 { .9pt + blue } else { .4pt + luma(185) }),
-    fill: (_, y) => if y == 0 { pale }, ..cells)
+    fill: (_, y) => if y == 0 { pale } else if calc.even(y) { luma(248) }, ..cells)
 })
 
 #let guide-page-count = plan.len() + 1

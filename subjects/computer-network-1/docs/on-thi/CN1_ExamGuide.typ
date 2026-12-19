@@ -1,19 +1,20 @@
 #import "exam.typ": *
 #set document(title: "Computer Network 1: Exam Guide")
-#set text(font: "Arial", size: 10.8pt, fill: ink, lang: "en")
-#set par(leading: .5em, spacing: 3.3pt)
+#set text(font: "Arial", size: 11pt, fill: ink, lang: "en")
+#set par(leading: .55em, spacing: 3.8pt)
 #set list(indent: 2pt, body-indent: 5pt, spacing: 5pt)
 #show math.equation: set text(font: "New Computer Modern Math", size: 12pt)
 
 #let info(n) = plan.find(r => r.at(0) == n)
 #let tabmark(c, on: true) = box(width: 25pt, height: 92pt, fill: if on { blue } else { pale }, align(center + horizon, text(15pt, weight: "bold", fill: if on { white } else { blue }, str(c))))
-#set page(width: 595.28pt, height: if "draft" in sys.inputs { 1600pt } else { 841.89pt }, margin: (x: 39pt, top: 20pt, bottom: 27pt),
+#set page(width: 595.28pt, height: if "draft" in sys.inputs { 1600pt } else { 841.89pt }, margin: (x: 36pt, top: 20pt, bottom: 27pt),
   background: context {
     let n = here().page()
     let side = if calc.odd(n) { right } else { left }
-    if n == 1 { for c in range(1, 7) { place(top + right, dy: 112pt + (c - 1) * 104pt, tabmark(c)) } } else {
+    let dx = if side == right { -6pt } else { 6pt }
+    if n == 1 { for c in range(1, 7) { place(top + side, dx: dx, dy: 112pt + (c - 1) * 104pt, tabmark(c)) } } else {
       let c = info(n).at(1)
-      place(top + side, dy: 112pt + (c - 1) * 104pt, tabmark(c))
+      place(top + side, dx: dx, dy: 112pt + (c - 1) * 104pt, tabmark(c))
     }
   },
   footer: context {
@@ -30,40 +31,40 @@
   if first.get() { first.update(false) }
   else if not draft { v(1fr) }
 }
-#let dense-text(body) = { set text(10.3pt); body }
+#let dense-text(body) = { set text(10.5pt); body }
 #let pg(n, dense: false, body) = {
   let page = n
   pagebreak()
   first.update(true)
   context assert.eq(here().page(), page, message: "guide page " + str(page) + " moved")
   let (_, c, kind, title, _) = info(n)
-  [#block(width: 100%, below: 6pt, inset: (bottom: 4pt), stroke: (bottom: 1.4pt + blue), grid(columns: (1fr, auto), align: (left + bottom, right + bottom), gutter: 8pt,
-    [#box(inset: (x: 6pt, y: 3pt), fill: if kind == "E" { blue } else { white }, stroke: 1pt + blue, text(8.6pt, weight: "bold", fill: if kind == "E" { white } else { blue }, if kind == "E" { "EXERCISES" } else if kind == "M" { "MIXED" } else { "THEORY" }))
-      #h(5pt) #text(9.4pt, fill: grey)[Chapter #c · #chapters.at(c - 1)] #v(1pt) #text(16pt, weight: "bold", title)],
+  [#block(width: 100%, below: 7pt, inset: (bottom: 4pt), stroke: (bottom: 1.4pt + blue), grid(columns: (1fr, auto), align: (left + bottom, right + bottom), gutter: 8pt,
+    [#box(inset: (x: 6pt, y: 3pt), fill: if kind == "E" { blue } else { white }, stroke: 1pt + blue, text(9.2pt, weight: "bold", fill: if kind == "E" { white } else { blue }, if kind == "E" { "EXERCISES" } else if kind == "M" { "MIXED" } else { "THEORY" }))
+      #h(5pt) #text(9.6pt, fill: grey)[Chapter #c · #chapters.at(c - 1)] #v(2pt) #text(17pt, weight: "bold", title)],
     text(25pt, weight: "bold", fill: blue, str(page)))) #label("p" + str(n))]
   if dense { dense-text(body) } else { body }
   context assert.eq(here().page(), page, message: "guide page " + str(page) + " is too long")
-  if not draft { v(1fr) }
+  if not draft { v(1.5fr) }
 }
-#let hd(t, ref: none) = spread + block(width: 100%, above: 5pt, below: 2pt, sticky: true, grid(columns: (1fr, auto), align: bottom, text(11.6pt, weight: "bold", fill: blue, t), if ref != none { text(8.4pt, fill: grey)[Slide #ref] }))
-#let bx(name, col, x, fill: none, stroke: none) = block(width: 100%, above: 3pt, below: 3pt, breakable: false, inset: (x: 7pt, y: 3pt), fill: fill, stroke: stroke, [#text(8.6pt, weight: "bold", fill: col, name) #h(4pt) #x])
+#let hd(t, ref: none) = spread + block(width: 100%, above: 5pt, below: 4pt, sticky: true, grid(columns: (1fr, auto), align: bottom, text(12.4pt, weight: "bold", fill: blue, t), if ref != none { text(8.8pt, fill: grey)[Slide #ref] }))
+#let bx(name, col, x, fill: none, stroke: none) = block(width: 100%, above: 3pt, below: 3pt, breakable: false, inset: (x: 7pt, y: 3.5pt), fill: fill, stroke: stroke, [#text(9pt, weight: "bold", fill: col, name) #h(4pt) #x])
 #let say(q, x) = bx("WRITE THIS", blue, [*#q* #x], fill: pale)
 #let trap(x) = bx("WATCH OUT", amber, x, stroke: (left: 2.6pt + amber))
 #let ans(x) = bx("ANSWER", blue, x, stroke: 1.1pt + blue)
 #let vary(x) = bx("NEW NUMBERS", grey, x, stroke: (left: 2.6pt + luma(170)))
-#let figure-credit(body) = block(above: 2pt, below: 4pt, text(8.5pt, fill: grey, body))
-#let slide-figure(file, slide, width: 100%) = block(above: 4pt, below: 4pt, breakable: false)[
+#let figure-credit(body) = block(above: 4pt, below: 5pt, text(9.2pt, fill: grey, body))
+#let slide-figure(file, slide, width: 100%) = block(above: 5pt, below: 5pt, breakable: false)[
   #align(center, image("figures/" + file, width: width))
   #figure-credit([Original diagram, cropped for print: #link("https://gaia.cs.umass.edu/kurose_ross/ppt.php")[Kurose & Ross, 8e slide #slide]; © 1996–2025 J. F. Kurose and K. W. Ross.])
 ]
 #let ex(id, title, src: none, kind: "Adapted", q) = {
   context assert.eq(here().page(), exercise-page(id), message: "exercise " + id + " moved")
   spread
-  [#block(width: 100%, above: 4pt, below: 0pt, sticky: true, fill: blue, inset: (x: 7pt, y: 3pt), grid(columns: (auto, 1fr, auto), gutter: 8pt, align: horizon, text(11.4pt, weight: "bold", fill: white, id), text(11pt, weight: "bold", fill: white, title), text(8.4pt, fill: white, kind + if src == none { "" } else { " · " + src }))) #label("ex" + id)]
-  block(width: 100%, above: 0pt, below: 2.5pt, sticky: true, fill: luma(243), inset: (x: 7pt, y: 4pt), [*Question.* #q])
+  [#block(width: 100%, above: 5pt, below: 0pt, sticky: true, fill: blue, inset: (x: 7pt, y: 3.4pt), grid(columns: (auto, 1fr, auto), gutter: 8pt, align: horizon, text(12pt, weight: "bold", fill: white, id), text(11.6pt, weight: "bold", fill: white, title), text(8.8pt, fill: white, kind + if src == none { "" } else { " · " + src }))) #label("ex" + id)]
+  block(width: 100%, above: 0pt, below: 4pt, sticky: true, fill: luma(243), inset: (x: 7pt, y: 4.5pt), [*Question.* #q])
 }
-#let step-math(clue, eq) = grid(columns: (112pt, 1fr), gutter: 8pt, align: top, clue, work(eq))
-#let steps(..s) = block(above: 3pt, below: 3pt, grid(columns: (15pt, 1fr), align: top, row-gutter: 2.5pt, ..s.pos().enumerate().map(((i, x)) => (text(weight: "bold", fill: blue, str(i + 1) + "."), x)).flatten()))
+#let step-math(clue, eq) = grid(columns: (142pt, 1fr), gutter: 8pt, align: top, clue, work(eq))
+#let steps(..s) = block(above: 4pt, below: 4pt, grid(columns: (15pt, 1fr), align: top, row-gutter: 3pt, ..s.pos().enumerate().map(((i, x)) => (text(weight: "bold", fill: blue, str(i + 1) + "."), x)).flatten()))
 #let see(id) = link(label("ex" + id))[Ex #id, p. #exercise-page(id)]
 
 // time diagram: arrows (y1, y2, "r" | "l", label, position 0-1, arrives?)
@@ -89,13 +90,13 @@
 })
 
 // ---------- page 1: contents ----------
-#block(below: 5pt)[#text(20pt, weight: "bold")[Computer Network 1] #h(6pt) #text(13pt, fill: blue, weight: "bold")[Exam Guide] #h(1fr) #text(9.4pt, fill: grey)[90 minutes · open book, printed] #h(8pt) <contents>]
-#block(above: 12pt, below: 6pt, width: 100% - 8pt, text(9.6pt)[*How to find a page.* Find your key word in the right column, then turn to that page. The numbers on the page edge are chapters. *T* = theory; *E* = worked exercises. *Course* = source-matched data in our own words; *Adapted* = changed inputs or tasks; *Practice* = self-authored. These are practice materials, not authenticated exam papers. Exercise 3.4 is the fourth exercise of Chapter 3. *Slide 3-45* means Chapter 3 slides, PDF page 45 (3c = Congestion Control, 4a = Data Plane, 4b = IP addressing).])
+#block(below: 5pt)[#text(22pt, weight: "bold")[Computer Network 1] #h(6pt) #text(14pt, fill: blue, weight: "bold")[Exam Guide] #h(1fr) #text(9.6pt, fill: grey)[90 minutes · open book, printed] #h(8pt) <contents>]
+#block(above: 12pt, below: 6pt, width: 100% - 8pt, text(10pt)[*How to find a page.* Find your key word in the right column, then turn to that page. The numbers on the page edge are chapters. *T* = theory; *E* = worked exercises. *Course* = source-matched data in our own words; *Adapted* = changed inputs or tasks; *Practice* = self-authored. These are practice materials, not authenticated exam papers. Exercise 3.4 is the fourth exercise of Chapter 3. *Slide 3-45* means Chapter 3 slides, PDF page 45 (3c = Congestion Control, 4a = Data Plane, 4b = IP addressing).])
 #for (c, name) in chapters.enumerate(start: 1) {
   block(width: 100% - 8pt, above: 5pt, below: 1pt, inset: (x: 5pt, y: 2.8pt), fill: blue, text(10.2pt, weight: "bold", fill: white)[Chapter #c · #name])
   for (n, _, kind, title, words) in plan.filter(r => r.at(1) == c) {
-    link(label("p" + str(n)), block(width: 100% - 8pt, above: 0pt, below: 0pt, inset: (x: 5pt, y: 3.1pt), stroke: (bottom: .35pt + luma(200)), grid(columns: (24pt, 14pt, 213pt, 1fr), gutter: 4pt, align: horizon,
-      text(11.4pt, weight: "bold", fill: blue, str(n)), text(9.2pt, weight: "bold", fill: if kind == "E" { blue } else { grey }, kind), text(9.8pt, weight: "bold", title), text(8.7pt, words))))
+    link(label("p" + str(n)), block(width: 100% - 8pt, above: 0pt, below: 0pt, inset: (x: 5pt, y: 3.3pt), stroke: (bottom: .35pt + luma(200)), grid(columns: (24pt, 14pt, 218pt, 1fr), gutter: 4pt, align: horizon,
+      text(11.4pt, weight: "bold", fill: blue, str(n)), text(9.2pt, weight: "bold", fill: if kind == "E" { blue } else { grey }, kind), text(10pt, weight: "bold", title), text(9pt, words))))
   }
 }
 
@@ -810,8 +811,9 @@ Only the *destination host* reassembles the fragments. Example: #see("4.10").
 #vary[With the *same* mask: 172.16.5.100/22 and 172.16.6.200/22 are both in 172.16.4.0/22, so *yes*. 192.168.1.130/25 and 192.168.1.120/25 are in .128 and .0, so *no*.]
 
 #ex("4.13", "Share of a link with WFQ", src: "4a-17")[Three classes always have packets waiting. Their weights are 1, 2 and 3. The link rate is 12 Mb/s. What rate does each class get?]
-#steps([#step-math([Sum of weights:], $1 + 2 + 3 &= 6$)], [Share of class $i$: #work($12 times w_i / 6$)])
-#ans[*2, 4 and 6 Mb/s*. With round robin and equal packet sizes, each class gets 4 Mb/s.]
+#grid(columns: (1.3fr, 1fr), gutter: 12pt, align: top,
+  steps([#grid(columns: (85pt, 1fr), gutter: 8pt, align: top, [Sum of weights:], work($1 + 2 + 3 &= 6$))], [Share of class $i$: #work($12 times w_i / 6$)]),
+  ans[*2, 4 and 6 Mb/s*. With round robin and equal packet sizes, each class gets 4 Mb/s.])
 
 
 ]
@@ -835,8 +837,9 @@ Only the *destination host* reassembles the fragments. Example: #see("4.10").
 [WAN R3–R4], [2], [/30 (2)], [172.16.3.196], [172.16.3.197 – 172.16.3.198], [172.16.3.199],
 [WAN R4–R2], [2], [/30 (2)], [172.16.3.200], [172.16.3.201 – 172.16.3.202], [172.16.3.203],
 [WAN R2–R1], [2], [/30 (2)], [172.16.3.204], [172.16.3.205 – 172.16.3.206], [172.16.3.207])
-#ans[One correct plan. It uses #work($512 + 256 + 128 + 64 + 4 times 4 &= 976$) addresses. Next free: 172.16.3.208.]
-#trap[LAN A uses *two* values of the 3rd number: 172.16.0.x and 172.16.1.x. LAN B cannot start at 172.16.1.0.]
+#grid(columns: (1.15fr, 1fr), gutter: 12pt, align: top,
+  ans[One correct plan. It uses #work($512 + 256 + 128 + 64 + 4 times 4 &= 976$) addresses. Next free: 172.16.3.208.],
+  trap[LAN A uses *two* values of the 3rd number: 172.16.0.x and 172.16.1.x. LAN B cannot start at 172.16.1.0.])
 
 #ex("4.6", "One center router and three branch routers", kind: "Course", src: "IP Addressing p. 28")[From 192.168.10.0/24, allocate LANs for Perth (60 hosts), Kuala Lumpur (28), Sydney (12) and Singapore (12). Perth, Sydney and Singapore each have one point-to-point WAN link to Kuala Lumpur. Use /30 for each WAN link. Give prefix, network, usable range and broadcast for every LAN and WAN.]
 #net(((254, 13, "Kuala Lumpur"), (86, 49, "Perth"), (254, 49, "Sydney"), (422, 49, "Singapore")), ((0, 1, "WAN"), (0, 2, "WAN"), (0, 3, "WAN")), 60pt, nw: 96pt)
@@ -1018,13 +1021,14 @@ BGP is the “glue that holds the Internet together”. A route = *prefix + attr
 
 #ex("5.2", "Dijkstra from node A", kind: "Practice")[#grid(columns: (1.8fr, 1fr), gutter: 9pt, align: horizon, [The six undirected links are A–B (7), A–E (1), B–E (8), B–C (1), C–D (2) and D–E (2). Run Dijkstra from A. For each destination, give the minimum cost and first hop; also trace the full path to B.], net(((20, 40, "A"), (80, 12, "B"), (150, 12, "C"), (150, 76, "D"), (80, 76, "E")), ((0, 1, "7"), (0, 4, "1"), (1, 4, "8"), (1, 2, "1"), (2, 3, "2"), (3, 4, "2")), 90pt))
 #figure-credit[Practice topology drawn for exercises 5.2 and 5.3.]]
-#tab((.5fr, 1.1fr, .9fr, .9fr, .9fr, .9fr), [*Step*], [$N'$], [*B*], [*C*], [*D*], [*E*],
-[0], [A], [7, A], [∞], [∞], [*1, A*],
-[1], [AE], [7, A], [∞], [*3, E*], [],
-[2], [AED], [7, A], [*5, D*], [], [],
-[3], [AEDC], [*6, C*], [], [], [],
-[4], [AEDCB], [], [], [], [])
-#ans[Costs from A: B *6*, C *5*, D *3*, E *1*. All paths start with link A–E. Path to B: A → E → D → C → B. The direct link A–B costs 7, so it is not used.]
+#grid(columns: (1.55fr, 1fr), gutter: 12pt, align: top,
+  tab((.6fr, 1.1fr, .9fr, .9fr, .9fr, .9fr), [*Step*], [$N'$], [*B*], [*C*], [*D*], [*E*],
+  [0], [A], [7, A], [∞], [∞], [*1, A*],
+  [1], [AE], [7, A], [∞], [*3, E*], [],
+  [2], [AED], [7, A], [*5, D*], [], [],
+  [3], [AEDC], [*6, C*], [], [], [],
+  [4], [AEDCB], [], [], [], []),
+  ans[Costs from A: B *6*, C *5*, D *3*, E *1*. All paths start with link A–E. Path to B: A → E → D → C → B. The direct link A–B costs 7, so it is not used.])
 ]
 
 #pg(30)[
@@ -1060,10 +1064,11 @@ dv("Round 3 (final values)", [*A*], [0], b[6 (E)], [5 (E)], [3 (E)], [1 (E)], [*
 
 #pg(31, dense: true)[
 #ex("5.4", "Use the Bellman-Ford equation once", src: "5-16")[Node u has neighbors v, x and w with link costs $c_(u,v) = 2$, $c_(u,x) = 1$ and $c_(u,w) = 5$. For destination z they advertise $D_v (z) = 5$, $D_x (z) = 3$ and $D_w (z) = 3$. Find $D_u (z)$ and the next hop.]
-#tab((1.2fr, 1.5fr, 1.8fr, 2fr), [*Neighbor*], [*Link cost*], [*Its cost to z*], [*Total*],
-[v], [2], [5], [#work($2 + 5 &= 7$)], [x], [1], [3], [#work($1 + 3 &= 4$)], [w], [5], [3], [#work($5 + 3 &= 8$)])
-#ans[#work($D_u (z) &= min(7, 4, 8) \ &= 4$) The next hop is *x*.]
-#trap[x and w advertise the same cost (3). Always add the cost of your own link before you compare.]
+#grid(columns: (1.45fr, 1fr), gutter: 12pt, align: top,
+  tab((1.2fr, 1.3fr, 1.6fr, 1.6fr), [*Neighbor*], [*Link cost*], [*Its cost to z*], [*Total*],
+  [v], [2], [5], [#work($2 + 5 &= 7$)], [x], [1], [3], [#work($1 + 3 &= 4$)], [w], [5], [3], [#work($5 + 3 &= 8$)]),
+  [#ans[#work($D_u (z) &= min(7, 4, 8) \ &= 4$) The next hop is *x*.]
+   #trap[x and w advertise the same cost (3). Always add the cost of your own link before you compare.]])
 
 #ex("5.5", "Count-to-infinity", src: "Control Plane p. 25; KR8 slide 5-51")[Undirected costs are x–y 4, y–z 1 and x–z 50. The network has converged, then x–y becomes 60. Use ordinary distance vector without poison reverse, and alternate updates starting with y using z’s old advertisement. List the first four costs to x and the final cost and next hop for y and z.]
 #grid(columns: (1fr, 1.9fr), gutter: 10pt, align: horizon,
@@ -1083,8 +1088,9 @@ steps([Before the change: y reaches x directly (4). z reaches x via y: #work($1 
 #steps([Local preference: B and C have 120. A is out, even with the shortest AS-PATH.],
 [AS-PATH length: B and C both have 3. This is a tie.],
 [Hot potato: the intra-AS cost to C (4) is smaller than to B (8).])
-#ans[The router chooses exit *C*.]
-#trap[If B had an AS-PATH with 2 ASes, B would win at rule 2. The cost 8 would not matter. Slide 5-36 shows *hot potato only*: there the router chooses the near exit even with more AS hops.]
+#grid(columns: (1fr, 2.7fr), gutter: 12pt, align: top,
+  ans[The router chooses exit *C*.],
+  trap[If B had an AS-PATH with 2 ASes, B would win at rule 2. The cost 8 would not matter. Slide 5-36 shows *hot potato only*: there the router chooses the near exit even with more AS hops.])
 
 #ex("5.7", "Traceroute over three routers", src: "5-39")[A UDP traceroute crosses three responding routers to a reachable host with no listener on the high UDP destination port. Three probes at each TTL return replies. For TTL 1 through 4, identify the ICMP sender, type and code, and say when probing stops.]
 #tab((1fr, 2.4fr, 3.4fr), [*TTL*], [*Where the datagram stops*], [*ICMP message to the source*],

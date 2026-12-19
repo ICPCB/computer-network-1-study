@@ -1,7 +1,7 @@
 #import "exam.typ": *
 #set document(title: "Computer Network 1: Quick Reference")
 #set text(font: "Arial", size: 9.5pt, fill: ink, lang: "en")
-#set par(leading: .4em, spacing: 1.8pt)
+#set par(leading: .47em, spacing: 2.5pt)
 #show math.equation: set text(font: "New Computer Modern Math", size: 10.6pt)
 #let draft = "draft" in sys.inputs
 
@@ -11,7 +11,7 @@
   ("TCP numbers", "Seq, ACK, lost, SYN"),
   ("TCP windows", "GBN, SR, Reno, RTT"),
   ("IP addresses", "subnet, MTU, NAT"),
-  ("Routing", "Dijkstra, DV, BGP"),
+  ("Routing", "Dijkstra, DV, BGP, P2P"),
   ("Link layer", "CRC, ARP, switch"),
 )
 #set page(width: 595.28pt, height: if draft { 1600pt } else { 841.89pt }, margin: (x: 20pt, top: 17pt, bottom: 22pt),
@@ -19,29 +19,29 @@
 
 #let guide(n, t) = link("CN1_ExamGuide.pdf#page=" + str(n), t)
 // where: exercise number ("3.1") or theory page (4)
-#let r(where, q, do, eg) = (strong(q), do, eg, if type(where) == str { guide(exercise-page(where))[#text(8.6pt)[Ex #where]\ #text(fill: blue, weight: "bold")[p. #exercise-page(where)]] } else {
+#let r(where, q, do, eg) = (strong(q), do, eg, if type(where) == str { guide(exercise-page(where))[#box(text(8.8pt)[Ex #where])\ #text(fill: blue, weight: "bold")[p. #exercise-page(where)]] } else {
   assert(plan.find(x => x.at(0) == where).at(2) != "E", message: "page has no theory")
   guide(where, text(fill: blue, weight: "bold")[p. #where])
 })
 #let w(x) = text(fill: white, weight: "bold", x)
-#let rows(title, pad: 3.1pt, cols: (1.05fr, 1.85fr, 1.7fr, 36pt), ..rs) = {
-  block(above: 3pt, below: 0pt, breakable: false, table(columns: cols, align: left + horizon, inset: (x: 4pt, y: calc.min(pad, 1.8pt)),
+#let rows(title, pad: 2.6pt, cols: (1.05fr, 2.05fr, 1.5fr, 38pt), ..rs) = {
+  block(above: 4pt, below: 0pt, breakable: false, table(columns: cols, align: left + horizon, inset: (x, y) => (x: 3pt, y: if y == 0 { pad } else { 2.05pt }),
     stroke: (x, y) => (bottom: .4pt + luma(170), left: if x > 0 and y > 0 { .4pt + luma(215) }),
-    fill: (x, y) => if y == 0 { blue } else if x == 3 { pale },
-    w(text(10.2pt, title)), w[Do this], w[Example], w[Guide], ..rs.pos().flatten()))
+    fill: (x, y) => if y == 0 { blue } else if x == 3 { pale } else if calc.even(y) { luma(248) },
+    w(text(10.8pt, title)), w[Do this], w[Example], w[Guide], ..rs.pos().flatten()))
 }
 #let trap(x) = block(width: 100%, above: 5pt, below: 0pt, inset: (x: 7pt, y: 3.5pt), stroke: (left: 2.6pt + amber), [#text(8.4pt, weight: "bold", fill: amber)[WATCH OUT] #h(3pt) #x])
 #let pg(n, body) = {
   let page = n
   if page > 1 { pagebreak() }
   context assert.eq(here().page(), page, message: "quick page " + str(page) + " moved")
-  [#block(width: 100%, below: 4pt, grid(columns: (1fr,) * 6, column-gutter: 3pt, ..tabs.enumerate(start: 1).map(((i, t)) => link(label("q" + str(i)), block(width: 100%, height: 25pt, inset: (x: 4pt, y: 4pt), fill: if i == n { blue } else { pale }, {
+  [#block(width: 100%, below: 5pt, grid(columns: (1.12fr, 1fr, 1fr, 1fr, 1.08fr, 1fr), column-gutter: 3pt, ..tabs.enumerate(start: 1).map(((i, t)) => link(label("q" + str(i)), block(width: 100%, height: 29pt, inset: (x: 4pt, y: 4pt), fill: if i == n { blue } else { pale }, {
     set text(fill: if i == n { white } else { ink })
-    text(9pt, weight: "bold")[#i #h(1pt) #t.at(0)]
+    text(9.6pt, weight: "bold")[#i #h(1pt) #t.at(0)]
     linebreak()
-    text(7.2pt, t.at(1))
+    text(8pt, t.at(1))
   }))))) #label("q" + str(n))]
-  if page == 1 { block(below: 4pt)[*Computer Network 1 · Quick Reference.* Find the words of the question on the left. Read the row from left to right. For all steps, open the Exam Guide at the page on the right.] }
+  if page == 1 { block(below: 5pt)[#text(10.6pt, weight: "bold")[Computer Network 1 · Quick Reference.] Find the words of the question on the left. Read the row from left to right. For all steps, open the Exam Guide at the page on the right.] }
   body
   context assert.eq(here().page(), page, message: "quick page " + str(page) + " is too long")
 }
@@ -67,10 +67,9 @@ r(5)[remember a user; stateless][Cookie: Set-cookie in the response, cookie in l
 #rows("Caching", pad: 3pt,
 r("2.4")[why / where / how, two protocols][*HTTP:* proxy or browser; Conditional GET. *DNS:* local DNS server; delete after TTL.][Why: less delay, less traffic, less load on servers.],
 r("2.5")[hit rate h, access link][#work($"Utilization" &= frac((1 - h) a L, R) \ "Avg. delay" &= h T_"hit" + (1 - h) T_"miss"$)][h = 0.4: #work($0.6 times 1.5/1.54 &= 0.58$); #work($0.004 + 1.206 &= 1.21 thin "s"$)])
-#rows("DNS, P2P, ports", pad: 3pt,
+#rows([DNS, ports #h(.8em) #link(<q5>)[P2P → 5]], pad: 3pt,
 r("2.3")[iterated query: messages, time][Host asks local DNS. Local asks root, TLD, authoritative. Count query + reply. Add all RTTs.][#work($4 thin "pairs" &= 8 thin "messages"$) #work($2 + 30 + 20 + 15 &= 67 thin "ms"$)],
 r(6)[which record type?][A: name → IP. NS: domain → name server. CNAME: alias → real name. MX: mail server.][“Which server gets the mail?” *MX*],
-r("2.6")[time for N peers][#work($"Client-server:" thin max(N F/u_s, F/d_"min") \ "P2P:" thin max(F/u_s, F/d_"min", N F/(u_s + sum u_i))$)][$F$ = 1 Gb, N = 10: #work($max(500, 200) &= 500 thin "s"$); #work($max(50, 200, 333.3) &= 333.3 thin "s"$)],
 r(6)[which port?][HTTP 80, HTTPS 443, SMTP 25, DNS 53, DHCP 67 and 68, BGP 179][DNS and DHCP use *UDP*. The others use TCP.])
 #trap[“5 images” means n = 5. “6 objects *including* the HTML file” also means n = 5.]
 ]
@@ -203,6 +202,8 @@ r(28)[ping][Echo request (8, 0), echo reply (0, 0). ICMP is carried in IP datagr
 #trap[In DV, do not use a value that changed in the *same* round. Two equal costs are a tie: both next hops are correct.]
 #tab((1fr, 1fr, 1.25fr, 1.9fr, .9fr), size: 1em, pad: 2.8pt, [*ARP table*], [*Switch table*], [*Forwarding table*], [*NAT table*], [*DNS cache*],
 [IP → MAC], [MAC → interface], [IP prefix → interface], [public IP, port → private IP, port], [name → IP])
+#rows("P2P",
+r("2.6")[time for N peers][#work($"Client-server:" thin max(N F/u_s, F/d_"min") \ "P2P:" thin max(F/u_s, F/d_"min", N F/(u_s + sum u_i))$)][$F$ = 1 Gb, N = 10: #work($max(500, 200) &= 500 thin "s"$); #work($max(50, 200, 333.3) &= 333.3 thin "s"$)])
 ]
 
 #pg(6)[
