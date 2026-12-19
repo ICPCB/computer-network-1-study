@@ -15,49 +15,53 @@
 
 #let chapters = ("Network basics", "Application layer", "Transport layer", "Network layer: data plane", "Network layer: control plane", "Link layer and LANs")
 
-// page, chapter, kind (T = theory, E = exercises, M = mixed), title, words to look for in the question
+// page, chapter, kind (T = theory, E = exercises), title, words to look for in the question
 #let plan = (
-  (2, 1, "T", "Layers, delay, throughput, byte conversion", "protocol, encapsulation, packet switching, kB, MB"),
+  (2, 1, "T", "Layers, delays, bytes and security", "protocol, encapsulation, delay, kB, switching"),
   (3, 1, "E", "Packet timing and total delay", "store-and-forward, propagation, how long"),
-  (4, 1, "M", "Throughput, circuit switching and security", "bottleneck, user count, security defenses"),
-  (5, 2, "M", "HTTP, cookies, Web cache, email", "status codes, Conditional GET, HTTP versions, SMTP, IMAP"),
-  (6, 2, "M", "DNS, file distribution and caching", "NS, CNAME, P2P, proxy, TTL"),
-  (7, 2, "E", "Count connections, RTTs and DNS time", "HTML objects, parallel, iterated query"),
-  (8, 2, "M", "Application ports, cache and distribution calculations", "ports, hit rate, access link, N peers"),
-  (9, 3, "M", "TCP and UDP, sockets, headers, checksum", "compare TCP and UDP, demultiplexing, 4-tuple"),
-  (10, 3, "M", "Reliable transfer, GBN, SR and TCP data size", "rdt, ACK, timer, pipelining, window N"),
-  (11, 3, "M", "TCP sequence numbers and handshake", "next byte expected, duplicate ACK, timeout, SYN, FIN"),
-  (12, 3, "T", "TCP timeout, flow and congestion control", "EstimatedRTT, rwnd, cwnd, ssthresh, slow start"),
-  (13, 3, "E", "TCP segment timing and Go-Back-N", "lost ACK, timing diagram, N = 4, lost packet"),
-  (14, 3, "E", "Selective Repeat, Reno and RTO", "sender window, transmission round, SampleRTT"),
-  (15, 3, "E", "TCP two-way exchange and send window", "out of order, buffers, Seq, ACK, more bytes"),
-  (16, 3, "E", "Fast retransmit and sender utilization", "three duplicate ACKs, stop-and-wait, pipelining"),
-  (17, 4, "M", "Router, queues, scheduling, longest prefix", "forwarding, routing, HOL blocking, priority, WFQ"),
-  (18, 4, "T", "IPv4 addresses, masks and subnets", "prefix, mask, broadcast, usable hosts, VLSM, CIDR"),
-  (19, 4, "T", "DHCP, NAT, IPv6, fragmentation", "lease, discover, private address, tunneling, MTU"),
-  (20, 4, "E", "Find network, broadcast and hosts", "given IP / prefix, first usable host, same subnet?"),
-  (21, 4, "E", "IP planning with VLSM and WAN links", "A has 500 hosts, assign IP addresses, topology"),
-  (22, 4, "E", "Equal subnets, longest prefix, aggregation", "20 subnets, outgoing interface, one route"),
-  (23, 4, "E", "Fragmentation, NAT and tunneling", "4000-byte datagram, MTU 1500, translation"),
-  (24, 5, "T", "Link state and distance vector", "Dijkstra, Bellman-Ford, compare LS and DV, oscillation"),
-  (25, 5, "T", "AS, OSPF, RIP, BGP, ICMP", "intra-AS, inter-AS, eBGP, iBGP, policy, traceroute"),
-  (26, 5, "E", "Dijkstra and the forwarding table", "least-cost path from u, predecessor, next hop"),
-  (27, 5, "E", "Distance vector, round by round", "synchronous, knows only its neighbors, convergence"),
-  (28, 5, "E", "Count-to-infinity, BGP choice, traceroute", "link cost changes, local preference, hot potato"),
-  (29, 6, "T", "Link services, error detection, ARP and switches", "parity, CRC, MAC addresses, switch learning, flood"),
-  (30, 6, "T", "Shared media, Ethernet and VLANs", "ALOHA, CSMA/CD, collision, token, trunk"),
-  (31, 6, "E", "CRC, parity and CSMA/CD", "generator G, remainder R, backoff, bit times"),
-  (32, 6, "E", "ALOHA, ARP, switch tables and VLANs", "probability p, MAC, flooding, Web request"),
+  (4, 1, "E", "Shared throughput and circuit capacity", "bottleneck, packet switching, active users"),
+  (5, 2, "T", "HTTP, cookies, Web cache and email", "status codes, cookies, Conditional GET, SMTP"),
+  (6, 2, "T", "DNS, file distribution and ports", "NS, CNAME, P2P, protocol and port"),
+  (7, 2, "E", "Count HTTP connections and RTTs", "HTML objects, parallel requests, DNS delay"),
+  (8, 2, "E", "Iterated DNS and Web caching", "DNS messages, cache hit rate, access link"),
+  (9, 2, "E", "File distribution and HTTP short answers", "client–server, P2P, stateless, HTTP/2"),
+  (10, 3, "T", "TCP and UDP, sockets, headers, checksum", "compare TCP and UDP, 4-tuple, checksums"),
+  (11, 3, "T", "Reliable transfer, GBN and Selective Repeat", "rdt, ACK, timer, pipelining, window N"),
+  (12, 3, "T", "TCP sequences, ACKs and handshake", "missing bytes, duplicate ACK, SYN, FIN"),
+  (13, 3, "T", "TCP timeout, flow and congestion control", "EstimatedRTT, rwnd, cwnd, ssthresh"),
+  (14, 3, "E", "TCP segment timing and loss", "Seq/ACK, ports, lost ACK, timing diagram"),
+  (15, 3, "E", "Go-Back-N and Internet checksum", "sender window N = 4, lost packet, end-around carry"),
+  (16, 3, "E", "Selective Repeat and sender utilization", "buffered packets, retransmission, stop-and-wait"),
+  (17, 3, "E", "TCP sequencing, handshake and flow control", "out-of-order data, SYN, FIN, rwnd"),
+  (18, 3, "E", "TCP bursts and loss recovery", "lost A5, last ACK, repeated ACKs"),
+  (19, 3, "E", "TCP Reno graph and timeout", "round, ssthresh, SampleRTT, DevRTT"),
+  (20, 4, "T", "Router, queues, scheduling and longest prefix", "forwarding, routing, HOL blocking, WFQ"),
+  (21, 4, "T", "IPv4 addresses, masks and subnets", "prefix, mask, usable hosts, VLSM, CIDR"),
+  (22, 4, "T", "DHCP, NAT, IPv6 and fragmentation", "lease, discover, private address, MTU"),
+  (23, 4, "E", "Find subnets and divide link capacity", "network, broadcast, usable hosts, WFQ"),
+  (24, 4, "E", "IP planning with VLSM and WAN links", "A has 500 hosts, city branches, topology"),
+  (25, 4, "E", "Equal subnets, longest prefix and aggregation", "prefix, interface, one route"),
+  (26, 4, "E", "Fragmentation, NAT and IPv6 tunnels", "MTU, fragment offset, address translation"),
+  (27, 5, "T", "Link state and distance vector", "Dijkstra, Bellman-Ford, LS vs DV, oscillation"),
+  (28, 5, "T", "AS, OSPF, RIP, BGP and ICMP", "intra-AS, inter-AS, BGP policy, traceroute"),
+  (29, 5, "E", "Dijkstra and the forwarding table", "least-cost path, predecessor, next hop"),
+  (30, 5, "E", "Distance vector, round by round", "synchronous updates, convergence"),
+  (31, 5, "E", "Count-to-infinity, BGP and traceroute", "Bellman-Ford, hot potato, link cost changes"),
+  (32, 6, "T", "Link services, error detection, ARP and switches", "parity, CRC, MAC, switch learning, flooding"),
+  (33, 6, "T", "Shared media, Ethernet and VLANs", "ALOHA, collision, CSMA/CD, 802.1Q"),
+  (34, 6, "E", "CRC and parity", "generator G, remainder R, XOR, column parity"),
+  (35, 6, "E", "ALOHA, CSMA/CD and VLANs", "probability, backoff, bit times, broadcast, trunk"),
+  (36, 6, "E", "ARP, switch learning and Web startup", "MAC addresses, switch table, DHCP, DNS"),
 )
 
 // Exercise number -> printed guide page.
 #let exercise-pages = (
   "1.1": 3, "1.2": 3, "1.3": 4, "1.4": 4,
-  "2.1": 7, "2.2": 7, "2.3": 7, "2.4": 6, "2.5": 8, "2.6": 8, "2.7": 5,
-  "3.1": 13, "3.2": 10, "3.3": 15, "3.4": 15, "3.5": 16, "3.6": 11, "3.7": 13, "3.8": 14, "3.9": 16, "3.10": 9, "3.11": 14, "3.12": 14, "3.13": 15,
-  "4.1": 20, "4.2": 20, "4.3": 20, "4.4": 20, "4.5": 21, "4.6": 21, "4.7": 22, "4.8": 22, "4.9": 22, "4.10": 23, "4.11": 23, "4.12": 23, "4.13": 17,
-  "5.1": 26, "5.2": 26, "5.3": 27, "5.4": 28, "5.5": 28, "5.6": 28, "5.7": 28,
-  "6.1": 31, "6.2": 31, "6.3": 31, "6.4": 32, "6.5": 31, "6.6": 32, "6.7": 32, "6.8": 32, "6.9": 32,
+  "2.1": 7, "2.2": 7, "2.3": 8, "2.4": 8, "2.5": 8, "2.6": 9, "2.7": 9,
+  "3.1": 14, "3.2": 14, "3.3": 17, "3.4": 18, "3.5": 18, "3.6": 17, "3.7": 15, "3.8": 16, "3.9": 16, "3.10": 15, "3.11": 19, "3.12": 19, "3.13": 17,
+  "4.1": 23, "4.2": 23, "4.3": 23, "4.4": 23, "4.5": 24, "4.6": 24, "4.7": 25, "4.8": 25, "4.9": 25, "4.10": 26, "4.11": 26, "4.12": 26, "4.13": 23,
+  "5.1": 29, "5.2": 29, "5.3": 30, "5.4": 31, "5.5": 31, "5.6": 31, "5.7": 31,
+  "6.1": 34, "6.2": 34, "6.3": 34, "6.4": 35, "6.5": 35, "6.6": 36, "6.7": 36, "6.8": 35, "6.9": 36,
 )
 
 #let tab(cols, size: .945em, pad: 2.25pt, al: left + horizon, ..cells) = block(above: 4pt, below: 4pt, breakable: false, {
@@ -76,10 +80,10 @@
   for (i, j, v) in edges {
     let (x, y, _) = nodes.at(i)
     let (a, b, _) = nodes.at(j)
-    place(line(start: (x * 1pt, y * 1pt), end: (a * 1pt, b * 1pt), stroke: 1.1pt + blue))
+    place(line(start: (x * 1pt, y * 1pt), end: (a * 1pt, b * 1pt), stroke: 1.1pt + ink))
     if v != "" { place(dx: (x + a) / 2 * 1pt - 12pt, dy: (y + b) / 2 * 1pt - 7pt, box(width: 24pt, align(center, box(fill: white, inset: 2pt, text(9.5pt, weight: "bold", v))))) }
   }
   for (x, y, v) in nodes {
-    place(dx: x * 1pt - nw / 2, dy: y * 1pt - 9.5pt, box(width: nw, height: 19pt, radius: 4pt, fill: pale, stroke: .8pt + blue, align(center + horizon, text(9.5pt, weight: "bold", v))))
+    place(dx: x * 1pt - nw / 2, dy: y * 1pt - 9.5pt, box(width: nw, height: 19pt, radius: 4pt, fill: luma(244), stroke: .8pt + ink, align(center + horizon, text(9.5pt, weight: "bold", v))))
   }
 })
