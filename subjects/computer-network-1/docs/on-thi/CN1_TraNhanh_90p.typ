@@ -1,168 +1,239 @@
-#import "style.typ": blue
-#set document(title: "Computer Network 1: 90-Minute Quick Reference")
-#set page(paper: "a4", margin: (x: 37pt, top: 34pt, bottom: 39pt), footer: context [
-  #text(9pt, fill: blue)[Computer Network 1 · 90-Minute Quick Reference #h(1fr) #counter(page).display() / 6]
-])
-#set text(font: "Arial", size: 11.4pt, lang: "en")
-#set par(leading: .51em, spacing: 7pt)
-#show math.equation: set text(font: "New Computer Modern Math", size: 12.2pt)
-#show math.equation.where(block: true): set block(above: 5pt, below: 5pt)
-#let top(n, title, guide, study) = {
-  if n > 1 { pagebreak() }
-  block(width: 100%, below: 8pt)[
-    #text(10pt, weight: "bold", fill: blue)[FIND BY QUESTION]
-    #v(3pt)
-    #grid(columns: (1fr,) * 6, gutter: 2pt, ..("1  TCP", "2  IP", "3  Reno / RDT", "4  HTTP / units", "5  Routing", "6  LAN").enumerate().map(((i, item)) => link(
-      label("q" + str(i + 1)),
-      block(width: 100%, inset: (y: 6pt), fill: if i + 1 == n { blue } else { rgb("#e6eef8") }, align(center, text(9.5pt, weight: "bold", fill: if i + 1 == n { white } else { black }, item))),
-    )))
-  ]
-  [#block(width: 100%, below: 5pt)[#text(17.5pt, weight: "bold", title)]#label("q" + str(n))]
-  text(9.5pt, fill: blue)[Exam Guide pp. #guide #h(1fr) Full Study Guide pp. #study]
+#import "exam.typ": *
+#set document(title: "Computer Network 1: Quick Reference")
+#set text(font: "Arial", size: 9.5pt, fill: ink, lang: "en")
+#set par(leading: .48em, spacing: 4.5pt)
+#show math.equation: set text(font: "New Computer Modern Math", size: 10.6pt)
+#let draft = "draft" in sys.inputs
+
+// page title, clue words
+#let tabs = (
+  ("Delay, HTTP", "bytes, RTT, DNS, cache"),
+  ("TCP numbers", "Seq, ACK, lost, SYN"),
+  ("TCP windows", "GBN, SR, Reno, RTT"),
+  ("IP addresses", "subnet, MTU, NAT"),
+  ("Routing", "Dijkstra, DV, BGP"),
+  ("Link layer", "CRC, ARP, switch"),
+)
+#set page(width: 595.28pt, height: if draft { 1600pt } else { 841.89pt }, margin: (x: 30pt, top: 22pt, bottom: 26pt),
+  footer: context { set text(8.4pt, fill: grey); grid(columns: (1fr, auto), [“Ex 3.1, p. 12” = exercise 3.1 on page 12 of the Exam Guide. “p. 4” = theory on page 4.], [Quick Reference · #here().page() / 6]) })
+
+#let guide(n, t) = link("CN1_ExamGuide.pdf#page=" + str(n), t)
+// where: exercise number ("3.1") or theory page (4)
+#let r(where, q, do, eg) = (strong(q), do, eg, if type(where) == str { guide(expage.at(where))[#text(8.6pt)[Ex #where]\ #text(fill: blue, weight: "bold")[p. #expage.at(where)]] } else {
+  assert.eq(plan.find(x => x.at(0) == where).at(2), "T", message: "not a theory page"); guide(where, text(fill: blue, weight: "bold")[p. #where]) })
+#let w(x) = text(fill: white, weight: "bold", x)
+#let rows(title, pad: 3.1pt, cols: (1.2fr, 1.85fr, 1.7fr, 43pt), ..rs) = {
+  if not draft { v(1fr) }
+  block(above: 5pt, below: 0pt, breakable: false, table(columns: cols, align: left + horizon, inset: (x: 5pt, y: pad),
+    stroke: (x, y) => (bottom: .4pt + luma(170), left: if x > 0 and y > 0 { .4pt + luma(215) }),
+    fill: (x, y) => if y == 0 { blue } else if x == 3 { pale },
+    w(text(10.2pt, title)), w[Do this], w[Example], w[Guide], ..rs.pos().flatten()))
 }
-#let sub(t) = block(width: 100%, above: 9pt, below: 5pt, fill: rgb("#e6eef8"), inset: (x: 6pt, y: 4pt), text(11.6pt, weight: "bold", t))
-#let tip(t) = block(above: 5pt, below: 6pt, stroke: (left: 1.5pt + blue), inset: (left: 6pt), text(10.8pt, fill: blue, t))
-#let tb(columns, ..cells) = table(columns: columns, inset: (x: 4pt, y: 3.5pt), stroke: (bottom: .4pt + luma(180)), fill: (_, y) => if y == 0 { luma(94%) }, ..cells)
+#let trap(x) = { if not draft { v(1fr) }; block(width: 100%, above: 5pt, below: 0pt, inset: (x: 7pt, y: 3.5pt), stroke: (left: 2.6pt + amber), [#text(8.4pt, weight: "bold", fill: amber)[WATCH OUT] #h(3pt) #x]) }
+#let pg(n, body) = {
+  if n > 1 { pagebreak() }
+  context assert.eq(here().page(), n, message: "quick page " + str(n) + " moved")
+  [#block(width: 100%, below: 6pt, grid(columns: (1fr,) * 6, column-gutter: 3pt, ..tabs.enumerate(start: 1).map(((i, t)) => link(label("q" + str(i)), block(width: 100%, height: 25pt, inset: (x: 4pt, y: 4pt), fill: if i == n { blue } else { pale }, {
+    set text(fill: if i == n { white } else { ink })
+    text(9pt, weight: "bold")[#i #h(1pt) #t.at(0)]
+    linebreak()
+    text(7.2pt, t.at(1))
+  }))))) #label("q" + str(n))]
+  if n == 1 { block(below: 4pt)[*Computer Network 1 · Quick Reference.* Find the words of the question on the left. Read the row from left to right. For all steps, open the Exam Guide at the page on the right.] }
+  body
+  context assert.eq(here().page(), n, message: "quick page " + str(n) + " is too long")
+}
 
-#top(1, "TCP: trace sequence numbers, ACKs and loss", "9, 12–13", "34–39, 45–50, 54–55")
-#sub[01  Start two columns: what each side will send next and what it still needs]
-*Seq* names the first data byte in this segment. At Seq S with L data bytes, the range is S through S + L − 1. *ACK* names the next byte expected from the other side. Process arrivals in arrival order.
-#tb((1.1fr, 1.15fr, 1.9fr), [*Event*], [*Sender’s next Seq*], [*Receiver’s ACK*],
-  [New data], [S + L], [Advance through contiguous bytes.],
-  [Loss or late arrival], [The first send still used L bytes.], [Stay at the first gap.],
-  [Pure ACK], [Unchanged.], [Do not ACK an ACK.],
-  [Retransmission], [Reuse the original Seq.], [Fill the gap, then check buffered bytes.],
-  [SYN or FIN], [Add one per flag.], [Acknowledge the flag as one position.])
-#tip[If the question gives an initial SYN number, add one for the first data byte. If it gives the first data Seq, use it directly. Headers do not count toward L.]
-#sub[02  Out-of-order example: B expects 600 and buffers arrivals after a gap]
-#tb((1.45fr, 1.05fr, .9fr, 1.6fr), [*B receives*], [*Bytes*], [*B sends*], [*Why*],
-  [A3: Seq 660, Len 80], [660–739], [*ACK 600*], [600–659 are missing.],
-  [A2: Seq 600, Len 60], [600–659], [*ACK 740*], [All bytes through 739 are present.],
-  [A4: Seq 740, Len 20], [740–759], [*ACK 760*], [760 is next.])
-If B’s next Seq is 1250, a pure ACK leaves it at 1250. A reply carrying 40 new bytes takes it to 1290. If B discards A3 instead of buffering it, A2 alone advances the ACK only to 660.
-#sub[03  Fast retransmit, timeout and delayed ACK]
-ACK 100 → 100 → 100 → 100: the first is the original and the next three are duplicates in the slide model. On duplicate 3, retransmit the lowest unacknowledged Seq. With fewer repeats, that rule does not fire; a timer can still expire.
+#pg(1)[
+#tab((1fr, 1.35fr, 1fr, 1.5fr, 1.75fr), size: 1em, pad: 2.7pt, [*Decimal*], [*Bits*], [*Binary*], [*Bytes*], [*Rate and time*],
+[1 kB = 10#super[3] B], [8 × 10#super[3] b = 8,000 b], [1 KiB = 2#super[10] B], [1,024 B], [1 Mb/s = 10#super[6] b/s],
+[1 MB = 10#super[6] B], [8 × 10#super[6] b = 8 Mb], [1 MiB = 2#super[20] B], [1,048,576 B], [1 MB/s = 8 Mb/s],
+[1 GB = 10#super[9] B], [8 × 10#super[9] b = 8 Gb], [1 GiB = 2#super[30] B], [1,073,741,824 B], [1 s = 10#super[3] ms = 10#super[6] µs])
+#rows("Delay and throughput", pad: 4.3pt,
+r("1.2")[packet size, link rate][$d_"trans" = L\/R$. First multiply bytes by 8.][1,500 B at 10 Mb/s: $12000\/10^7$ = *1.2~ms*],
+r("1.2")[cable length, total delay][$d_"prop" = d\/s$. Total = processing + queueing + transmission + propagation.][200 km, $2 times 10^8$ m/s: 1 ms. $0.1 + 2 + 1.2 + 1$ = *4.3 ms*],
+r("1.1")[P packets over K links, store-and-forward][Same rate: $(K + P - 1) L\/R$ + propagation. Different rates: draw a time table.][3 packets, 2 links, $L\/R$ = 4 ms: $4 times 4$ = *16 ms*],
+r("1.3")[n connections share a link; bottleneck][Throughput = $min(R_s, R_c, R\/n)$. Time = file bits ÷ throughput.][$min(20, 12, 60\/10)$ = *6 Mb/s*. 15 MB: $120\/6$ = *20 s*],
+r("1.4")[how many users?][Circuit switching: link rate ÷ rate of one user. Packet switching supports more.][1 Gb/s, 100 Mb/s each: *10 users*])
+#rows("HTTP: HTML + n files", pad: 4.3pt,
+r("2.1")[non-persistent, one by one][$1 + n$ connections, $2(1 + n)$ RTTs][n = 5: 6 connections, *12 RTTs*],
+r("2.1")[non-persistent, k parallel][$1 + n$ connections, $2 + 2 ceil(n\/k)$ RTTs][n = 5, k = 3: $2 + 2 times 2$ = *6 RTTs*],
+r("2.1")[persistent (HTTP/1.1)][1 connection, $2 + n$ RTTs. With pipelining: 3 RTTs.][n = 5: *7 RTTs*; pipelining *3 RTTs*],
+r("2.2")[DNS lookup, then HTTP][Add DNS RTTs once + HTTP RTTs. Add $L\/R$ if the size is given.][$10 + 20 + 30 + 2 times 40$ = *140 ms* for the HTML file],
+r(4)[which status code?][200 OK, 301 moved, 304 not modified, 400 bad request, 404 not found][The cached copy is still good: *304*],
+r(4)[remember a user; stateless][Cookie: Set-cookie in the response, cookie in later requests, database at the site.][Shopping cart: the ID is in the cookie, the cart is in the database.])
+#rows("Caching", pad: 4.3pt,
+r("2.4")[why / where / how, two protocols][*HTTP:* proxy or browser; Conditional GET. *DNS:* local DNS server; delete after TTL.][Why: less delay, less traffic, less load on servers.],
+r("2.5")[hit rate h, access link][Utilization = $(1 - h) a L\/R$. Average delay = $h T_"hit" + (1 - h) T_"miss"$.][h = 0.4: $0.6 times 1.5\/1.54$ = *0.58*; $0.004 + 1.206$ = *1.21 s*])
+#rows("DNS, P2P, ports", pad: 4.3pt,
+r("2.3")[iterated query: messages, time][Host asks local DNS. Local asks root, TLD, authoritative. Count query + reply. Add all RTTs.][4 pairs = *8 messages*. $2 + 30 + 20 + 15$ = *67 ms*],
+r(5)[which record type?][A: name → IP. NS: domain → name server. CNAME: alias → real name. MX: mail server.][“Which server gets the mail?” *MX*],
+r("2.6")[time for N peers][Client-server: $max(N F\/u_s, F\/d_"min")$. P2P: $max(F\/u_s, F\/d_"min", N F\/(u_s + sum u_i))$.][$F$ = 1 Gb, N = 10: $max(500, 200)$ = *500 s*; $max(50, 200, 333.3)$ = *333.3 s*],
+r(5)[which port?][HTTP 80, HTTPS 443, SMTP 25, DNS 53, DHCP 67 and 68, BGP 179][DNS and DHCP use *UDP*. The others use TCP.])
+#trap[“5 images” means n = 5. “6 objects *including* the HTML file” also means n = 5.]
+]
 
-In the slide model, an in-order segment can wait up to 500 ms for an ACK. If the next in-order segment arrives first, ACK both. A gap or a segment filling the start of a gap calls for an immediate ACK.
-#sub[04  Connection setup and closing]
-A → B: SYN x. B → A: SYN y, ACK x + 1. A → B: ACK y + 1, Seq x + 1. Each side closes its own send direction with a FIN; a FIN can share a segment with an ACK.
-#tip[Short answer: “B ACKs 600 because bytes 600–659 are missing. A cumulative ACK advances only after the gap is filled.” State whether the receiver buffers later bytes.]
+#pg(2)[
+#tab((1fr, 1fr, 1fr, 1fr), size: 1em, pad: 3.4pt, [*Seq*], [*Next Seq*], [*ACK*], [*Ports*],
+[number of the *first* data byte in this segment], [Seq + data length.\ SYN or FIN: + 1.\ ACK without data: + 0.], [number of the *next byte expected* = first missing byte], [same direction: same ports. Reply: *swap* source and destination.])
+#rows("Two segments",
+r("3.1")[back to back: Seq of the second segment][Seq 2 = Seq 1 + data 1][Seq 127, 80 B: $127 + 80$ = *207*],
+r("3.2")[find the data size][Data 1 = Seq 2 − Seq 1][Seq 90, then Seq 110: *20 B*],
+r("3.1")[both arrive in order][ACK after each segment = last byte + 1][80 B and 40 B: *ACK 207*, then *ACK 247*],
+r("3.1")[second segment arrives first; or the first is lost][There is a gap. ACK = first missing byte = Seq 1. Buffer the second segment.][Seq 207 arrives first: *ACK 127*],
+r(10)[first ACK is lost, second ACK comes before the timeout][ACKs are cumulative. Resend nothing.][ACK 247 also covers bytes 127–206.],
+r("3.1")[first ACK is lost, second ACK comes after the timeout][Resend only the *oldest* unACKed segment, with the old Seq.][Resend *Seq 127, 80 B*. Do not resend Seq 207. B sends ACK 247 again.])
+#rows("Two-way exchange",
+r("3.3")[A and B both send data][One row for each segment. For each host keep *next Seq* and *next byte expected*.][A: Seq 500, 100 B. B answers Seq 1200, *ACK 600*.],
+r("3.3")[A3 arrives before A2][B repeats the ACK of the gap. When A2 fills the gap, the ACK jumps over A3.][*ACK 600*, then *ACK 740*],
+r("3.3")[B discards out-of-order data][The ACK does not jump. The sender must send A3 again.][After A2 (600–659): *ACK 660*],
+r("3.4")[one ACK for several segments][ACK = last in-order byte + 1][A2, A3, A4 carry 140–339: *ACK 340*],
+r("3.4")[a lost segment is sent again][Same old Seq and same data. Use the newest ACK number.][A5 again: *Seq 340*. B had A6, so *ACK 500*.],
+r("3.5")[three duplicate ACKs; “immediately sends”][1 original + 3 equal ACKs → fast retransmit: send the unACKed segment with the smallest Seq.][ACK 30 four times: *Seq 30, ACK 180, 20 B*])
+#rows("Connection and theory",
+r("3.6")[SYN, initial sequence number][SYN uses 1 number. SYNACK: ACK = client Seq + 1. First data byte = initial Seq + 1.][500 and 1200: SYNACK *Seq 1200, ACK 501*; data starts at *501*],
+r("3.6")[FIN, close][FIN uses 1 number. ACK = FIN Seq + 1.][FIN Seq 601: *ACK 602*],
+r(10)[why 3-way, not 2-way?][Both sides must know that the other side is live and learn its initial Seq.][2-way can leave a *half-open connection*.],
+r(10)[when does B send an ACK?][In order: wait up to 500 ms. Second in-order segment, a gap, or a filled gap: immediately.][Gap: send a *duplicate ACK* now.],
+r(8)[compare TCP and UDP][TCP: connection, reliable, in order, flow and congestion control, 20 B header. UDP: none of these, 8 B header.][Web page: TCP. DNS query: UDP.],
+r(8)[which socket?][UDP: destination IP and port. TCP: 4-tuple (source IP, source port, destination IP, destination port).][Two clients to port 80: UDP *same* socket, TCP *different* sockets])
+#if not draft { v(1fr) }
+#block(above: 7pt, below: 2pt, text(10.2pt, weight: "bold", fill: blue)[Complete example: A3 arrives before A2 #h(1fr) #guide(13)[Ex 3.3, p. 13]])
+#tab((1.1fr, .6fr, .6fr, .6fr, 1.8fr, 5pt, 1.1fr, .6fr, .6fr, .6fr, 1.8fr), size: .95em, pad: 2.6pt, [*Segment*], [*Seq*], [*ACK*], [*Data*], [*Why?*], [], [*Segment*], [*Seq*], [*ACK*], [*Data*], [*Why?*],
+[A1], [500], [1200], [100], [bytes 500–599], [], [B, no data], [1250], [*600*], [0], [gap 600–659],
+[B1], [1200], [600], [50], [has up to 599], [], [B2], [1250], [*740*], [40], [gap is filled],
+[A2, slow], [600], [1250], [60], [bytes 600–659], [], [A4], [740], [1290], [120], [bytes 740–859],
+[A3, first], [660], [1250], [80], [bytes 660–739], [], [B3], [1290], [860], [60], [has up to 859])
+#trap[The original ACK is not a duplicate. Count three *more*. An ACK without data does not change the next Seq.]
+]
 
-#top(2, "IP: find the subnet, assign VLSM, split a packet", "16–22", "62–63, 67–74, 100–101")
-#sub[01  Pick the smallest block with enough usable addresses]
-#tb((.7fr, 1.25fr, .9fr, .85fr, .7fr, 1.25fr, .9fr, .85fr), [*CIDR*], [*Mask end*], [*Block*], [*Usable*], [*CIDR*], [*Mask end*], [*Block*], [*Usable*],
-  [/30], [255.252], [4], [2], [/25], [255.128], [128], [126],
-  [/29], [255.248], [8], [6], [/24], [255.0], [256], [254],
-  [/28], [255.240], [16], [14], [/23], [254.0], [512], [510],
-  [/27], [255.224], [32], [30], [/22], [252.0], [1024], [1022],
-  [/26], [255.192], [64], [62], [/21], [248.0], [2048], [2046])
-#tip[Add 255.255. before each mask end. With h = 32 − prefix, the block has $2^h$ addresses and normally $2^h-2$ usable. A /30 fits two WAN interfaces. Borrow b bits for $2^b$ equal-size subnets.]
-#sub[02  Find network, broadcast and host range]
-Find the first mask octet below 255. Its step is 256 minus that octet. Round the corresponding IP octet down to a multiple of the step and zero the later octets. The broadcast is one address before the next network. Usable addresses fall between network and broadcast.
+#pg(3)[
+#rows("GBN and SR", pad: 4.6pt,
+r("3.7")[packet 2 is lost, Go-Back-N (GBN)][N = 4. Receiver discards 3, 4, 5 and repeats ACK 1. After the timeout, resend 2 and all later packets in the window.][Window stays [2, 3, 4, 5]. Resend *2, 3, 4, 5*.],
+r("3.8")[packet 2 is lost, Selective Repeat (SR)][Receiver buffers 3, 4, 5 and ACKs each one. After the timeout, resend only packet 2.][Resend *2*. ACK 2 arrives: window = *[6, 7, 8, 9]*.],
+r("3.7")[sender window after an ACK][Window = base to base + N − 1. Base = oldest unACKed packet.][GBN, N = 4, ACK 1 arrives: *[2, 3, 4, 5]*],
+r(9)[an ACK is lost, a later ACK arrives][GBN: the later ACK covers it. SR: each packet needs its own ACK.][Window 2–5, ACK 3 arrives, ACK 2 is missing: GBN *4–7*; SR *stays 2–5*],
+r(9)[largest window, k-bit numbers][GBN: $N <= 2^k - 1$. SR: $N <= 2^(k-1)$.][k = 3: GBN *7*, SR *4*],
+r(9)[rdt 2.0, 2.1, 2.2, 3.0][2.0 checksum, ACK, NAK. 2.1 sequence number. 2.2 no NAK. 3.0 timer.][Packet loss needs a *timer* (3.0).])
+#rows("Pipelining, checksum", pad: 4.6pt,
+r("3.9")[stop-and-wait, pipelining, utilization][$U = (N times L\/R) \/ ("RTT" + L\/R)$. Stop-and-wait: N = 1. Maximum is 1.][8,000 b, 1 Gb/s, RTT 30 ms: $0.008\/30.008$ = *0.00027*],
+r("3.9")[which N gives utilization U?][$N >= U times ("RTT" + L\/R) \/ (L\/R)$. Round *up*.][80%: $0.8 times 30.008\/0.008 = 3000.8$ → *3001*],
+r("3.10")[checksum of 16-bit words][Add the words. Add the carry on the right. Flip all bits.][Sum 1011 1011 1011 1100 → *0100 0100 0100 0011*])
+#rows("Timeout, window", pad: 4.6pt,
+r("3.12")[SampleRTT, new timeout][(1) Est = 7/8 Est + 1/8 Sample\ (2) Dev = 3/4 Dev + 1/4 |Sample − new Est|\ (3) Timeout = Est + 4 Dev][Est 100, Dev 10, Sample 140:\ 105 → 16.25 → $105 + 65$ = *170 ms*],
+r("3.13")[RcvBuffer, LastByteRead][rwnd = RcvBuffer − (LastByteRcvd − LastByteRead)][$9000 - (8500 - 3000)$ = *3,500 B*],
+r("3.13")[how many more bytes?][min(cwnd, rwnd) − (LastByteSent − LastByteAcked). cwnd in bytes = MSS count × MSS.][$min(4000, 3500) - 2500$ = *1,000 B*],
+r(11)[compare flow control and congestion control][Flow control: *rwnd* protects the receiver. Congestion control: *cwnd* protects the network.][In flight ≤ *min(cwnd, rwnd)*])
+#rows("TCP Reno graph", pad: 4.6pt,
+r("3.11")[cwnd doubles each round][Slow start: until cwnd ≥ ssthresh or a loss][1, 2, 4, 8, 16, 32: rounds *1–6*],
+r("3.11")[cwnd grows by 1 each round][Congestion avoidance][32, 33, …, 42: rounds *6–16*],
+r("3.11")[cwnd falls to about half][3 duplicate ACKs: ssthresh = cwnd / 2, cwnd = ssthresh + 3][42: ssthresh *21*, cwnd *24*],
+r("3.11")[cwnd falls to 1][Timeout: ssthresh = cwnd / 2, cwnd = 1 → slow start][29: ssthresh *14*, cwnd *1*],
+r("3.11")[in which round is segment x sent?][Add cwnd of all rounds until the sum is ≥ x.][Segment 70: 63 after round 6 → *round 7*],
+r(11)[Tahoe][Every loss: ssthresh = cwnd / 2, cwnd = 1][3 duplicate ACKs at 12: ssthresh *6*, cwnd *1*])
+#trap[GBN has no fast retransmit: it waits for the timeout. The window moves when an ACK reaches the *sender*. Write the unit (MSS, segments or bytes) of every window.]
+]
 
-*172.16.20.45/28:* step 16, network .32, hosts .33–.46, broadcast .47. *172.16.37.211/20:* step 16 in octet three, network 172.16.32.0, broadcast 172.16.47.255. To test locality, AND each IP with the checking host’s mask; repeat at the other host if masks differ.
-#sub[03  VLSM: sort requirements largest first, including router links]
-#tb((.85fr, 1.35fr, 1.55fr, 1fr), [*Hosts*], [*Network after 172.16*], [*Usable range*], [*Broadcast*],
-  [500], [0.0/23], [0.1–1.254], [1.255], [200], [2.0/24], [2.1–2.254], [2.255],
-  [100], [3.0/25], [3.1–3.126], [3.127], [50], [3.128/26], [3.129–3.190], [3.191],
-  [4 WANs], [3.192, .196, .200, .204 /30], [Network + 1 and + 2], [Network + 3])
-#tip[Keep every block aligned, inside its parent, and disjoint. For forwarding, choose the longest matching prefix. /0 is the fallback.]
-#sub[04  IPv4 fragmentation: compute offset from payload only]
-$ P = "original total" - H quad M = 8 floor(("MTU"-H)/8) quad "offset" = ("prior payload bytes")/8 $
-For 4,000 B total, MTU 1,500 B and H = 20 B: payloads 1480 / 1480 / 1020, lengths 1500 / 1500 / 1040, offsets 0 / 185 / 370, MF 1 / 1 / 0. Fragments share an ID and are reassembled at the destination. Only the last payload may be a nonmultiple of 8.
-#tip[Do not divide the MTU or the total length by 8 to get an offset. IPv6 routers do not fragment; the addresses are 128 bits and the base header is 40 B.]
+#pg(4)[
+#tab((auto,) + (1fr,) * 14, size: .9em, pad: 2.6pt, al: center + horizon, [*Prefix*], ..range(30, 16, step: -1).map(p => [*\/#p*]),
+[Last mask no.], ..(252, 248, 240, 224, 192, 128, 0, 254, 252, 248, 240, 224, 192, 128).map(x => [#x]),
+[Block], ..(4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128).map(x => [#x]),
+[Usable], ..range(30, 16, step: -1).map(p => [#(calc.pow(2, 32 - p) - 2)]))
+#block(above: 3pt, below: 3pt)[/25 to /30: the mask number and block are in the *4th* number. /17 to /24: they are in the *3rd* number (4th mask number = 0).]
+#rows("Find addresses", pad: 4.3pt,
+r("4.1")[given IP / prefix; network, broadcast, hosts][Round down to a multiple of the block = network. Next network − 1 = broadcast. Hosts are between.][172.16.20.45/28, block 16: *.32*, hosts *.33 – .46*, broadcast *.47*],
+r("4.3")[prefix from /17 to /23][Round down in the *3rd* number. Set the 4th to 0. Broadcast ends in .255.][132.239.47.87/20: *132.239.32.0*, broadcast *132.239.47.255*],
+r("4.2")[mask, binary, AND][Network = IP AND mask. Broadcast = all host bits 1.][160 AND 192 = *128*; broadcast *191*],
+r("4.4")[same subnet?][Find the network address of each host with its own mask. Compare.][10.0.0.5/24 → .0; 10.0.0.250/25 → .128: *no*])
+#rows("Plan addresses", pad: 4.3pt,
+r("4.5")[LANs with different sizes (VLSM)][(1) Count LANs and router–router links. (2) Sort from largest. (3) Smallest block with $2^h - 2 >=$ hosts. (4) WAN link = /30.][172.16.0.0: 500 → *0.0/23*, 200 → *2.0/24*, 100 → *3.0/25*, 50 → *3.128/26*, WAN → *3.192/30*],
+r("4.6")[center router and branches][Each branch has 1 LAN and 1 WAN link. The center LAN also counts.][4 LANs + 3 WAN links = *7 subnets*],
+r("4.7")[n equal subnets][Borrow b bits: $2^b >= n$. New prefix = p + b. Subnet number i starts at block × (i − 1).][/24 into 20: b = 5, *\/29*, 6 hosts. 20th: $8 times 19$ = *.152*],
+r("4.9")[one route for several networks][Write the numbers in binary. Count the common bits. The group must start at a multiple of its size.][200.10.4.0/24 to 200.10.7.0/24 = *200.10.4.0/22*])
+#rows("Forwarding", pad: 4.3pt,
+r("4.8")[which outgoing interface?][Find all entries that match. Choose the *longest* prefix. No match: default route.][128.143.137.144 matches /4, /9, /17: use *\/17*],
+r("4.13")[WFQ, weights, link rate][Rate of class i = $R times w_i \/ sum w$][12 Mb/s, weights 1, 2, 3: *2, 4, 6 Mb/s*],
+r(17)[priority, round robin, FCFS][Priority: highest class first. Round robin: one from each class. FCFS: order of arrival.][1, 2, 3 arrive, 2 has priority: *2, 1, 3*])
+#rows("MTU, NAT, IPv6", pad: 4.3pt,
+r("4.10")[datagram larger than MTU][Data = length − 20. Maximum per fragment = 8 × ⌊(MTU − 20)/8⌋. Offset = data before ÷ 8. Flag = 1 except the last.][4,000 B, MTU 1,500: lengths *1500, 1500, 1040*; offsets *0, 185, 370*; flags *1, 1, 0*],
+r("4.11")[NAT, private address][Outgoing: change the *source* IP and port. Incoming: change the *destination* IP and port.][10.0.0.1:3345 ↔ *138.76.29.7:5001*],
+r(18)[is this address private?][10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16][172.31.5.1 *yes*; 172.32.5.1 *no*],
+r(19)[how does a host get an IP address?][DHCP: discover → offer → request → ACK. UDP ports 68 and 67.][It gives IP, mask, first-hop router, DNS server.],
+r("4.12")[IPv6 over IPv4, tunnel][The IPv6 datagram is the payload. IPv4 addresses = the two ends of the tunnel.][1,200 B payload: $1200 + 40 + 20$ = *1,260 B*],
+r(19)[compare IPv4 and IPv6][IPv6: 128 bits, 40 B header, no header checksum, no fragmentation by routers.][TTL is called *hop limit* in IPv6.])
+#trap[A /23 uses two values of the 3rd number: after 172.16.0.0/23 the next network is 172.16.*2*.0. Does the host count include the router interface? If not, add 1.]
+]
 
-#top(3, "Reno and RDT: read windows and calculate a timeout", "8, 10–11, 14–15", "25–33, 36–44, 51–53")
-#sub[01  Read a congestion window graph in MSS]
-#tb((1.2fr, 1.6fr, 1.65fr), [*Pattern or event*], [*Window change*], [*Phase*],
-  [1, 2, 4, 8], [+1 MSS per new ACK], [Slow start: about ×2 per RTT],
-  [8, 9, 10], [+MSS²/cwnd per ACK], [Avoidance: about +1 MSS per RTT],
-  [Timeout], [cwnd = 1 MSS], [Slow start],
-  [Reno: third duplicate ACK], [cwnd = ssthresh + 3 MSS], [Fast recovery],
-  [More duplicates], [+1 MSS each], [Stay in fast recovery],
-  [New ACK covers the gap], [cwnd = ssthresh], [Congestion avoidance])
-#tip[In the slide model, set ssthresh to half of cwnd just before loss. Reno at 12 MSS goes to 9 on duplicate 3, to 10 on another duplicate, then to 6 when the gap is acknowledged. Tahoe returns to 1 MSS on either loss signal.]
-#sub[02  Receive window, congestion window and flight size]
-$ "rwnd" = "RcvBuffer" - ("LastByteRcvd" - "LastByteRead") $
-$ "Flight" = "LastByteSent" - "LastByteAcked" quad "new bytes" = max(0,min("rwnd","cwnd") - "Flight") $
-Example: rwnd 6,000 B, cwnd 4 MSS of 1,000 B, flight 2,500 B. Send at most 1,500 more bytes. If cwnd limits the rate, use roughly cwnd / RTT with RTT in seconds.
-#sub[03  Timeout from a sample: estimate E, deviation D and sample S]
-$ E' = (7 E+S)/8 quad D' = (3 D + abs(S - E'))/4 quad T = E' + 4 D' $
-E = 100 ms, D = 10 ms, S = 140 ms gives E′ = 105 ms, D′ = 16.25 ms, T = 170 ms. Use the updated E for this model and skip samples from retransmissions.
-#sub[04  Go-Back-N, Selective Repeat and utilization]
-Sender window: base through base + N − 1. If packet 2 is lost and 3–5 arrive, *GBN* discards 3–5, repeats ACK 1, and resends 2–5 on timeout. *SR* buffers and ACKs 3–5 individually; only 2 is resent. After ACK 2, SR base moves to 6. SR needs a sequence space of at least 2N.
-$ U = min(1,(N L/R)/("RTT"+L/R)) quad "stop-and-wait:" N=1 $
-#sub[05  Reliable transfer and checksum]
-rdt1.0 assumes a perfect channel. rdt2.0 uses checksum and ACK/NAK; rdt2.1 adds Seq 0/1; rdt2.2 repeats the last ACK in place of NAK; rdt3.0 adds a timer. If the wrong ACK arrives, rdt2.2 resends; rdt3.0 waits for timeout.
+#pg(5)[
+#rows("Dijkstra (link state)",
+r("5.1")[least-cost paths from one node][Start: write direct costs. Each step: finish the node with the smallest cost. Then update its neighbors: $D(b) = min(D(b), D(a) + c_(a,b))$.][u, with x finished (cost 1): w = $min(5, 1 + 3)$ = *4, x*],
+r("5.1")[path to z][Read the predecessors backwards.][z ← y ← x ← u: *u x y z*, cost *4*],
+r("5.1")[forwarding table of u][Write the *first* link of each path, not the predecessor.][Destination z: link *(u, x)*])
+#if not draft { v(1fr) }
+#grid(columns: (128pt, 1fr), column-gutter: 14pt, align: horizon,
+[#net(((16, 45, "A"), (66, 14, "B"), (112, 14, "C"), (112, 76, "D"), (66, 76, "E")), ((0, 1, "7"), (0, 4, "1"), (1, 4, "8"), (1, 2, "1"), (2, 3, "2"), (3, 4, "2")), 88pt, nw: 22pt)],
+[#block(above: 5pt, below: 2pt, text(weight: "bold", fill: blue)[Dijkstra from A #h(1fr) #guide(26)[Ex 5.2, p. 26]])
+#tab((.6fr, 1fr, 1fr, 1fr, 1fr, 1fr), size: 1em, pad: 2.6pt, [*Step*], [*Finished*], [*B*], [*C*], [*D*], [*E*],
+[0], [A], [7, A], [∞], [∞], [*1, A*],
+[1], [AE], [7, A], [∞], [*3, E*], [],
+[2], [AED], [7, A], [*5, D*], [], [],
+[3], [AEDC], [*6, C*], [], [], [])])
+#rows("Distance vector (DV)",
+r("5.3")[each node knows only its neighbors; same time][Round 0: direct costs, others ∞. Each round: $D_x (y) = min_v {c_(x,v) + D_v (y)}$ with values of the *previous* round. Stop when nothing changes.][A to C: round 1 = $7 + 1$ = *8 via B*; round 2 = $1 + 4$ = *5 via E*],
+r("5.4")[one Bellman-Ford step][For each neighbor: link cost + its advertised cost. Take the minimum. That neighbor is the next hop.][$min(2 + 5, 1 + 3, 5 + 3)$ = *4 via x*],
+r(24)[link cost decreases][Good news travels fast.][Few rounds until convergence],
+r("5.5")[link cost increases; count-to-infinity][Two routers use each other’s old estimate: routing loop. Costs grow slowly.][x–y from 4 to 60: 6, 7, 8, …, *z = 50, y = 51*])
+#if not draft { v(1fr) }
+#block(above: 7pt, below: 2pt, text(10.2pt, weight: "bold", fill: blue)[Same network with DV: costs that change in each round #h(1fr) #guide(27)[Ex 5.3, p. 27]])
+#tab((.8fr, .8fr, .8fr, .8fr, .8fr, .8fr, .8fr, 2.5fr), size: 1em, pad: 2.6pt, [*Round*], [*A–B*], [*A–C*], [*A–D*], [*B–D*], [*B–E*], [*C–E*], [*Why?*],
+[0], [7], [∞], [∞], [∞], [8], [∞], [direct links only],
+[1], [7], [*8*], [*3*], [*3*], [8], [*4*], [paths with at most 2 links],
+[2], [7], [*5*], [3], [3], [*5*], [4], [A–E–D–C; B–C–D–E],
+[3], [*6*], [5], [3], [3], [5], [4], [A–E–D–C–B],
+[4], [6], [5], [3], [3], [5], [4], [no change: *converged*])
+#rows("Compare protocols",
+r(24)[link state or distance vector?][LS: complete topology, messages to all, Dijkstra. DV: only neighbors, Bellman-Ford, count-to-infinity.][LS: *OSPF*. DV: *RIP*.],
+r(24)[route oscillation][Link state with costs that depend on traffic: all traffic moves to the cheap path, then back.][Two paths become cheap and expensive in turn.],
+r(25)[RIP, OSPF, BGP][RIP: distance vector, intra-AS. OSPF: link state, intra-AS. BGP: path vector + policy, inter-AS.][BGP runs over *TCP*. OSPF runs directly over *IP*.],
+r(25)[eBGP or iBGP?][eBGP: between neighboring ASes. iBGP: inside one AS.][Gateway tells internal routers: *iBGP*])
+#rows("BGP and ICMP",
+r("5.6")[which BGP route?][(1) highest local preference, (2) shortest AS-PATH, (3) closest NEXT-HOP (hot potato)][B and C: 120, 3 ASes. Intra-AS cost 8 and 4: *choose C*],
+r(25)[BGP policy][An AS does not advertise a route if it does not want the traffic.][Customer x does not tell B about C.],
+r("5.7")[traceroute][UDP with TTL = 1, 2, 3, … Router: TTL expired (11, 0). Destination: port unreachable (3, 3).][3 routers: TTL 1–3 → *11, 0*; TTL 4 → *3, 3*],
+r(25)[ping][Echo request (8, 0), echo reply (0, 0). ICMP is carried in IP datagrams.][No TCP or UDP port])
+#trap[In DV, do not use a value that changed in the *same* round. Two equal costs are a tie: both next hops are correct.]
+]
 
-In the slide model, UDP demultiplexes by destination port and has an 8 B header. TCP selects a connected socket by two IPs and two ports. For checksum, add 16-bit words, wrap the carry, then flip the bits.
-
-#top(4, "HTTP, DNS and delay: count RTTs and convert units", "2–7, 32", "2–21, 96–99")
-#sub[01  Byte and rate conversions]
-#tb((1.08fr, 1.1fr, 1.1fr), [*Decimal size*], [*Binary size*], [*Decimal link rate*],
-  [1 kB = 10³ B], [1 KiB = 2¹⁰ B], [1 kb/s = 10³ bit/s],
-  [1 MB = 10⁶ B], [1 MiB = 2²⁰ B], [1 Mb/s = 10⁶ bit/s],
-  [1 GB = 10⁹ B], [1 GiB = 2³⁰ B], [1 Gb/s = 10⁹ bit/s])
-#tip[1 B = 8 bits. 1 Mb is already in bits. 1 MB = 8 Mb, so 15 MB over 6 Mb/s takes 20 s. 1 s = 1,000 ms; 1 ms = 1,000 µs.]
-#sub[02  Delay, throughput and packet overlap]
-$ d_"nodal" = d_"proc" + d_"queue" + L/R + d/s quad rho = (L a)/R $
-L in bits, R in bit/s, d in meters, s in m/s, a in packets/s. The bottleneck limits throughput. For P equal packets across K equal-rate links, use $(K+P-1)L/R$ if all other delays are ignored. A full buffer can drop packets.
-#sub[03  HTTP: one HTML page, then n objects from the same server]
-#tb((1.85fr, .68fr, 1fr, 1.1fr), [*Cold TCP; omit DNS, TLS, L/R*], [*TCPs*], [*RTTs*], [*n = 5, 40 ms*],
-  [Non-persistent, serial], [1 + n], [2(1 + n)], [480 ms],
-  [Persistent, serial], [1], [2 + n], [280 ms],
-  [Persistent, pipelined (n > 0)], [1], [2 + 1], [120 ms],
-  [Non-persistent, k in parallel], [1 + n], [2 + 2⌈n/k⌉], [k = 3: 240 ms])
-#tip[Count connections, then round trips, then time. The HTML takes 2 RTT on fresh TCP. For one object with DNS and transmission included, use DNS + 2 RTT + L/R (no TLS). HTTP/2 mixes streams but TCP loss can stall them; HTTP/3 uses QUIC over UDP.]
-#sub[04  Cache, DNS, email and file sharing]
-For hit ratio h and fully local hits, access-link load is $(1-h)a L/R$. Mean delay is $h T_"hit"+(1-h)T_"miss"$. With If-Modified-Since, 304 means reuse the cached body. 200 OK, 301 moved, 400 bad request, 404 not found, 505 version. Set-Cookie is in the response; Cookie is in later requests.
-
-Resolver → root → TLD → authoritative. An iterative reply can point to the next server; recursive service finds the answer for the caller. A = IPv4, NS = authoritative name, CNAME = alias target, MX = mail server name. DNS 53; SMTP TCP 25 pushes mail, IMAP reads the mailbox.
-
-For F bits and N peers, rarest first chooses chunks; tit-for-tat chooses peers. File distribution bounds (server upload $u_s$, peer upload $u_i$, slowest download $d_"min"$):
-$ D_"CS" >= max((N F)/u_s,F/d_"min") quad D_"P2P" >= max(F/u_s,F/d_"min",(N F)/(u_s+sum_i u_i)) $
-#tip[Encapsulation order: message → segment → datagram → frame → bits. Transport serves processes, the network layer serves hosts, and one link serves adjacent nodes.]
-
-#top(5, "Routing: run Dijkstra, update DV or choose a BGP exit", "17–18, 23–25", "59–66, 75–83, 102–103")
-#sub[01  Link state: Dijkstra]
-Start with the source as the finalized set N′. Record direct link costs and infinity for other nodes. Pick the unfinalized node a with the lowest tentative cost; add it to N′ and relax each unfinalized neighbor b. Record a as predecessor if the cost improves.
-$ D(b) <- min(D(b),D(a)+c(a,b)) $
-Example: A–B 6, A–C 2, C–B 1, B–D 2, C–D 7. Each entry is cost and predecessor.
-#tb((1fr, 1fr, 1fr, 1fr), [*N′*], [*B*], [*C*], [*D*], [A], [6,A], [2,A], [∞], [AC], [3,C], [—], [9,C], [ACB], [—], [—], [5,B])
-#tip[Trace D ← B ← C ← A, then reverse it. The next hop from A is C and the total cost is 5.]
-#sub[02  Distance vector: Bellman–Ford]
-$ D_x(y) = min_(v in N(x)) { c(x,v)+D_v(y) } $
-Add each direct neighbor cost to that neighbor’s advertised cost. Round 0 uses 0 to self, direct cost to neighbors and infinity elsewhere. For *synchronous* rounds, use only the previous round’s vectors and stop when no vector changes.
-
-A–B = 2, B–C = 3, A–C = 8: A’s cost to C is 8 in round 0, then 5 via B in round 1, and remains 5 in round 2. A cost increase can make outdated vectors feed each other and cause count-to-infinity.
-#sub[03  OSPF, BGP and hot potato routing]
-*OSPF* is link state inside an AS. It runs directly over IP and organizes areas around a backbone. *BGP* uses TCP; eBGP learns routes from other ASes, and iBGP distributes them within the AS. Messages: OPEN, UPDATE, KEEPALIVE and NOTIFICATION.
-#tip[Use higher local preference, then shorter AS-PATH, then lower internal cost to NEXT-HOP in the slide model. Move on only if candidates tie. Hot potato chooses the nearest eligible exit.]
-#sub[04  Forwarding, router queues, DHCP, NAT and ICMP]
-Forwarding chooses an output locally; routing computes paths. A blocked first packet can hold up another packet behind it (HOL blocking). FCFS uses arrival order; priority uses class; RR takes turns; WFQ shares capacity by weight. In the slide model, buffer size is about RTT × C or RTT × C / $sqrt(N)$ for N flows.
-
-*DHCP:* Discover → Offer → Request → ACK, UDP client 68 and server 67. It supplies IP, mask, gateway and DNS. *NAT:* rewrite source IP and port on the way out; restore the destination using the saved binding on the way back.
-
-*ICMP:* ping uses Echo Request type 8 and Echo Reply type 0. UDP traceroute increases TTL. Transit routers return 11/0 on expiry; a closed port at the destination returns 3/3. Measurements are RTTs.
-
-#top(6, "LAN: divide CRC, compute backoff or trace a frame", "26–31", "84–95, 104–105")
-#sub[01  CRC: divide with XOR and keep leading zeros]
-For generator G of r + 1 bits, append r zeros to D. Align G’s leading 1 with the dividend’s leading 1, then XOR until fewer than r + 1 significant bits remain. Keep an r-bit remainder and append it to the original D.
-
-*Example: D = 1010101, G = 10111, r = 4.*
-#tb((1fr, 1fr, 1fr), [*Before*], [*Shifted G*], [*After*],
-  [`10101010000`], [`10111000000`], [`00010010000`],
-  [`00010010000`], [`00010111000`], [`00000101000`],
-  [`00000101000`], [`00000101110`], [`00000000110`])
-#tip[Send 10101010110 for remainder 0110. At the receiver, divide the full codeword without appending zeros. A zero remainder means no error was detected. Single parity detects an odd number of flips; two-dimensional parity can locate one flip.]
-#sub[02  Shared media: ALOHA and CSMA/CD]
-TDMA divides time, FDMA divides frequency, polling asks each station, and a token grants permission to transmit. For N stations and send probability p in slotted ALOHA:
-$ P_"named station" = p(1-p)^(N-1) quad P_"any one" = N p(1-p)^(N-1) quad p_"best" = 1/N $
-Slotted ALOHA approaches 0.37 at large N; pure ALOHA approaches 0.18. Carrier sensing cannot prevent collisions if signals have not arrived. On a shared half-duplex link, collision detection stops the transmission, sends a jam signal and picks a backoff K from 0 to $2^m-1$ in the slide model.
-$ T_"wait" = (K times 512)/R quad "Example: K = 4, R = 100 Mb/s" => 20.48 "µs" $
-#tip[512 is in bit times. Switched full-duplex Ethernet does not use collision detection.]
-#sub[03  ARP and Ethernet: follow IP and MAC separately]
-*ARP* maps the local next-hop IPv4 address to a MAC. Broadcast the request; the owner replies directly. Use the destination MAC on the same subnet, or the gateway MAC for a remote subnet. Without NAT, IP endpoints stay the same and MAC addresses change at each router. Ethernet fields: destination 6 B, source 6 B, type 2 B, data and padding 46–1500 B, CRC 4 B (untagged).
-#sub[04  Switch and VLAN: learn from the source, look up the destination]
-Record the source MAC on the ingress port. For an unknown destination, flood within its VLAN except ingress. A known destination on another port goes only there; a destination on the same port is filtered. Trunks carry multiple VLANs with 802.1Q; routing connects different VLANs.
-#tip[A on port 1 sends to unknown B: learn A:1, then flood. B replies on port 2: learn B:2 and forward only to port 1. Do not learn B from A’s first frame.]
+#pg(6)[
+#rows("Error detection",
+r("6.1")[generator G, data D, find R][G has r + 1 bits. Add r zeros to D. XOR with G under the first 1. Repeat. R = last r bits. Send D and R.][G = 10111, D = 1010101: *R = 0110*, send *1010101 0110*],
+r("6.1")[is the received frame correct?][Divide *all* received bits by G. Do not add zeros. Remainder 0 = no error detected.][1010101 0110 ÷ 10111: remainder *0000*],
+r(29)[single bit parity][Even parity: the total number of 1s is even. It detects an odd number of bit errors.][1011 → parity bit *1*],
+r("6.3")[two-dimensional parity][Find the row and the column with wrong parity. The wrong bit is where they cross.][Row 2 and column 3: *flip this bit*])
+#if not draft { v(1fr) }
+#block(above: 7pt, below: 2pt, text(10.2pt, weight: "bold", fill: blue)[CRC division: D = 101110, G = 1001, r = 3 #h(1fr) #guide(31)[Ex 6.2, p. 31]])
+#block(above: 4pt, below: 4pt, inset: (x: 5pt), grid(columns: (1fr, 1fr, 1fr, 1fr), gutter: 8pt, row-gutter: 5pt,
+[*1.* Add 3 zeros], [*2.* XOR with G], [*3.* Move to the next 1], [*4.* Repeat],
+raw("101110000"), raw("101110000\n1001\n001010000"), raw("001010000\n  1001\n000011000"), raw("000011000\n    1001\n000001010\n     1001\n000000011")))
+Last 3 bits: *R = 011*. Transmit *101110 011*.
+#rows("Shared channel",
+r("6.4")[ALOHA, N nodes, probability p][One given node: $p(1 - p)^(N - 1)$. Any node: $N p (1 - p)^(N - 1)$. Empty slot: $(1 - p)^N$. Collision: the rest.][N = 4, p = 0.25: *0.105, 0.422, 0.316, 0.262*],
+r(29)[maximum efficiency][Slotted ALOHA: $1\/e$ = 0.37 (best p = 1/N). Pure ALOHA: $1\/(2e)$ = 0.18.][Slotted is *two times* better.],
+r("6.5")[after the m-th collision, backoff][Choose K from 0 to $2^m - 1$. Wait $K times 512 \/ R$.][m = 3: 0 to 7. K = 4, 100 Mb/s: *20.48 µs*],
+r("6.5")[smallest frame for collision detection][$L_"min" = 2 t_"prop" times R$][2 km, 100 Mb/s: $20 "µs" times 10^8$ = *2,000 b = 250 B*],
+r("6.5")[CSMA/CD efficiency][$1 \/ (1 + 5 t_"prop" \/ t_"trans")$][$1\/(1 + 5 times 10\/120)$ = *0.706*],
+r(29)[why do collisions still occur?][Propagation delay: two nodes sense an idle channel and both start.][CSMA/CD: stop and send a *jam signal*.])
+#rows("ARP, switch, VLAN",
+r(30)[ARP, same subnet][Broadcast the query to FF-FF-FF-FF-FF-FF. The owner of the IP address replies to A only.][A gets the MAC address of *B*.],
+r("6.6")[destination in another subnet][Ask for the MAC address of the *first-hop router*. The router makes a new frame.][A asks for *111.111.111.110* (R left)],
+r("6.6")[IP and MAC addresses on each link][IP source and destination stay the same. MAC source and destination change on every link.][A → R: MAC A → R left. R → B: MAC *R right → B*],
+r("6.7")[fill in the switch table][Learn the *source* and its interface. Destination unknown: flood. Known: forward. Same interface: drop.][A → D, empty table: learn *A: 1*, flood to *2, 3, 4*],
+r(30)[switch or router?][Switch: layer 2, self-learning, forwards broadcasts. Router: layer 3, routing algorithms, stops broadcasts.][MAC addresses change only at a *router*.],
+r("6.8")[VLAN, trunk][Each VLAN is one broadcast domain. A trunk carries several VLANs (802.1Q). VLAN to VLAN: use a router.][VLAN 10 broadcast: only *VLAN 10 ports* receive it],
+r("6.9")[new laptop opens a Web page][DHCP → ARP (router) → DNS → TCP → HTTP][ARP first: the DNS query must leave the LAN.],
+r(30)[Ethernet frame][Preamble 8, destination MAC 6, source MAC 6, type 2, data 46–1500, CRC 4 (bytes)][20 B of data: add *26 B* of padding])
+#if not draft { v(1fr) }
+#tab((1fr, 1fr, 1.25fr, 1.9fr, .9fr), size: 1em, pad: 2.8pt, [*ARP table*], [*Switch table*], [*Forwarding table*], [*NAT table*], [*DNS cache*],
+[IP → MAC], [MAC → interface], [IP prefix → interface], [public IP, port → private IP, port], [name → IP])
+#trap[R always has r bits: write 0110, not 110. A switch never learns from the destination address.]
+]
