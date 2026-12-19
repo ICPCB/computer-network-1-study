@@ -1,16 +1,33 @@
 # Mạng máy tính 1
 
-- [`docs/on-thi/`](docs/on-thi/): 10 PDF tự soạn để học và ôn thi. Bắt đầu với `CN1_HocTuDau_1-6.pdf`; dùng `CN1_TraNhanh_90p.pdf` để tra nhanh.
-- [`docs/slides/`](docs/slides/): 8 PDF bài giảng. Đây là tài liệu của giảng viên, chỉ dùng để học riêng; không đăng công khai hoặc phát tán lại.
+[Ôn tập trên Study Hub](https://study-hub-opal-mu.vercel.app/subjects/computer-network-1/) · [Mục lục các môn](../../README.md)
+
+## Chọn tài liệu
+
+| Mục đích | PDF | Dùng thế nào |
+| --- | --- | --- |
+| **Bản chính để in thi** | [Exam Guide · 32 trang](docs/on-thi/CN1_ExamGuide.pdf) | Tiếng Anh; mỗi chương có lý thuyết trước, bài mẫu sau. In hai mặt: 16 tờ. Trang 1 là mục lục từng trang kèm từ khóa; trang 2 có bảng đổi byte, bit và tốc độ. |
+| **Tra nhanh bổ trợ** | [90-Minute Quick Reference · 6 trang](docs/on-thi/CN1_TraNhanh_90p.pdf) | Tiếng Anh. Mỗi dòng đi từ dấu hiệu trong đề → cách giải → ví dụ → trang tương ứng trong Exam Guide. Trang 1 có bảng đổi byte, bit và tốc độ (SI/IEC). In thêm 3 tờ hai mặt nếu cần. |
+| **Học ở nhà** | [Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) | Đọc kỹ khái niệm và ví dụ. Không cần in cả cuốn để đi thi. |
+
+Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản. In thêm **Tra nhanh** là tùy chọn (tổng 19 tờ hai mặt).
+
+## Tài liệu khác
+
+- [`docs/slides/`](docs/slides/): 8 PDF bài giảng. Đây là tài liệu của giảng viên, chỉ dùng để học riêng; không phát tán lại.
 - [`docs/bai-tap/`](docs/bai-tap/): đề bài tập. [`web/`](web/) có trang ôn tập (`index.html`); [`scripts/`](scripts/) có công cụ đồng bộ định nghĩa.
 - [`skills/computer-network/`](skills/computer-network/): mở [`SKILL.md`](skills/computer-network/SKILL.md) để chọn chủ đề cần học hoặc đưa tệp này cho trợ lý AI làm điểm bắt đầu. Đọc `chapters/` theo chương, xem `cheatsheet.md` để tra nhanh và dùng `exercises.md` để luyện tập. `nguon/` chứa ghi chú nguồn. [`skills/book-to-skill/`](skills/book-to-skill/) ghi lại phương pháp và công cụ dùng để tạo skill.
 
 ## Xuất lại PDF
 
-Cài [Typst](https://typst.app/). Ví dụ từ thư mục gốc (giữ `style.typ` cạnh các tệp nguồn):
+Cài [Typst](https://typst.app/). Từ thư mục gốc của kho:
 
 ```sh
-typst compile docs/on-thi/CN1_Chapter3_VI.typ docs/on-thi/CN1_Chapter3_VI.pdf
+cd subjects/computer-network-1/docs/on-thi
+typst compile CN1_ExamGuide.typ CN1_ExamGuide.pdf
+typst compile CN1_TraNhanh_90p.typ CN1_TraNhanh_90p.pdf
 ```
 
-Hai bản `CN1_HocTuDau_1-6.pdf` và `CN1_TraNhanh_90p.pdf` có mã nguồn và hình trong `CN1_Nguon_HocVaTra.zip`. Giải nén vào thư mục riêng, rồi chạy `typst compile all.typ CN1_HocTuDau_1-6.pdf` và `typst compile quick.typ CN1_TraNhanh_90p.pdf` trong thư mục đó.
+Hai bản tiếng Anh dùng chung [`exam.typ`](docs/on-thi/exam.typ) (kiểu trình bày và bản đồ trang). Nếu một trang hoặc bài tập bị dời chỗ, lệnh biên dịch sẽ báo lỗi để sửa lại số trang. Dùng [`CN1_TraNhanh_90p.typ`](docs/on-thi/CN1_TraNhanh_90p.typ) để xuất bản tra nhanh hiện tại; `quick.typ` trong ZIP là nguồn của bản cũ.
+
+Mã nguồn và hình của các chương 1, 2, 4, 5, 6 của **Học từ đầu** nằm trong [`CN1_Nguon_HocVaTra.zip`](docs/on-thi/CN1_Nguon_HocVaTra.zip) (giải nén vào thư mục riêng rồi biên dịch `all.typ`). Chương 3 (trang 22–58) được biên dịch từ [`CN1_Chapter3_HocTuDau.typ`](docs/on-thi/CN1_Chapter3_HocTuDau.typ) cùng `style.typ`, rồi ghép vào sau trang 21 của bản xuất từ `all.typ`.
