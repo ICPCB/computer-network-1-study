@@ -10,7 +10,7 @@
 | **Tra nhanh bổ trợ** | [Tra nhanh 90 phút · 6 trang](docs/on-thi/CN1_TraNhanh_90p.pdf) | Mỗi trang một nhóm: TCP, IP, Reno, HTTP, định tuyến và LAN. Nếu cần tra lật nhanh, in thêm 3 tờ hai mặt. Trang 4 nhắc quy đổi cơ bản, không có bảng đổi byte đầy đủ. |
 | **Học ở nhà** | [Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) | Đọc kỹ khái niệm và ví dụ. Các số sau chữ “Đọc” trong bản tra nhanh chỉ trang trong bản này. Không cần in cả cuốn để đi thi. |
 
-Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản. In thêm **Tra nhanh** là tùy chọn (tổng 19 tờ hai mặt). Không cần in PDF trong [kho lưu trữ](docs/on-thi/archive/): bốn bản chỉ về chương 3 và ba bản ôn nhiều chương theo bố cục cũ, kèm mã nguồn tương ứng.
+Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản. In thêm **Tra nhanh** là tùy chọn (tổng 19 tờ hai mặt).
 
 ## Tài liệu khác
 
@@ -27,4 +27,4 @@ cd subjects/computer-network-1/docs/on-thi
 typst compile CN1_ExamGuide.typ CN1_ExamGuide.pdf
 ```
 
-Mã nguồn và hình của **Học từ đầu** và **Tra nhanh** nằm trong [`CN1_Nguon_HocVaTra.zip`](docs/on-thi/CN1_Nguon_HocVaTra.zip). Giải nén vào thư mục riêng, rồi chạy `typst compile all.typ CN1_HocTuDau_1-6.pdf` và `typst compile quick.typ CN1_TraNhanh_90p.pdf` trong thư mục đó. Tệp Typst cũ trong [`archive/`](docs/on-thi/archive/) dùng `style.typ` ngay trong thư mục đó.
+Mã nguồn và hình của **Tra nhanh** và các chương 1, 2, 4, 5, 6 của **Học từ đầu** nằm trong [`CN1_Nguon_HocVaTra.zip`](docs/on-thi/CN1_Nguon_HocVaTra.zip) (giải nén vào thư mục riêng rồi biên dịch `quick.typ` và `all.typ`). Chương 3 (trang 22–58) của **Học từ đầu** được biên dịch từ [`CN1_Chapter3_HocTuDau.typ`](docs/on-thi/CN1_Chapter3_HocTuDau.typ) cùng [`style.typ`](docs/on-thi/style.typ) rồi ghép vào sau trang 21 của bản xuất từ `all.typ`.

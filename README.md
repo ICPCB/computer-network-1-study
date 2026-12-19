@@ -10,7 +10,7 @@ Trang ôn tập VGU CSE: [study-hub-opal-mu.vercel.app](https://study-hub-opal-m
 ## Cấu trúc
 
 - `site/`: trang chủ, CSS và JavaScript dùng chung.
-- `subjects/<ma-mon>/`: README hướng dẫn của môn, trang ôn tập (`index.html`), dữ liệu (`study.json`) và tài liệu. PDF đặt trực tiếp trong `docs/on-thi/` được đưa lên web; thư mục con như `docs/on-thi/archive/`, tệp Typst và slide chỉ nằm trong kho.
+- `subjects/<ma-mon>/`: README hướng dẫn của môn, trang ôn tập (`index.html`), dữ liệu (`study.json`) và tài liệu. PDF đặt trực tiếp trong `docs/on-thi/` được đưa lên web; tệp Typst, gói nguồn và slide chỉ nằm trong kho.
 - `build.mjs`: tạo trang tĩnh trong `dist/`. Vercel triển khai từ nhánh `main`.
 
 ## Thêm môn học
