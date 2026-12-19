@@ -6,6 +6,13 @@
 #let amber = rgb("#8a4b00")
 #let grey = luma(95)
 
+// Keep worked equations together in prose and in table cells.
+#let work(eq) = block(above: 1pt, below: 1pt, breakable: false, {
+  set align(left)
+  show math.equation.where(block: true): set block(spacing: 0pt)
+  math.equation(block: true, eq.body)
+})
+
 #let chapters = ("Network basics", "Application layer", "Transport layer", "Network layer: data plane", "Network layer: control plane", "Link layer and LANs")
 
 // page, chapter, kind (T = theory, E = exercises), title, words to look for in the question
@@ -43,8 +50,8 @@
   (32, 6, "E", "ARP across a router, switch table, VLAN", "which MAC address, which ports, Web request"),
 )
 
-// exercise number -> guide page
-#let expage = (
+// Exercise number -> guide section (section IDs remain stable as pages are added).
+#let ex-section = (
   "1.1": 3, "1.2": 3, "1.3": 3, "1.4": 3,
   "2.1": 6, "2.2": 6, "2.3": 6, "2.4": 7, "2.5": 7, "2.6": 7, "2.7": 7,
   "3.1": 12, "3.2": 12, "3.3": 13, "3.4": 13, "3.5": 14, "3.6": 14, "3.7": 15, "3.8": 15, "3.9": 15, "3.10": 15, "3.11": 16, "3.12": 16, "3.13": 16,
@@ -60,6 +67,21 @@
     stroke: (_, y) => (bottom: if y == 0 { .9pt + blue } else { .4pt + luma(185) }),
     fill: (_, y) => if y == 0 { pale }, ..cells)
 })
+
+// Section IDs with a continuation, and the first exercise on that continuation.
+#let continuations = (
+  (2, none), (3, "1.2"), (6, "2.3"), (7, "2.6"), (11, none),
+  (15, "3.9"), (16, "3.12"), (22, "4.9"), (23, "4.11"), (29, none), (31, "6.4"),
+)
+#let guide-page(n, continued: false) = n + continuations.filter(x => x.first() < n).len() + if continued { 1 } else { 0 }
+#let guide-section(page) = range(2, 33).rev().find(n => guide-page(n) <= page)
+#let guide-page-count = guide-page(32)
+#let exercise-page(id) = {
+  let n = ex-section.at(id)
+  let first = continuations.find(x => x.first() == n)
+  let ids = ex-section.keys()
+  guide-page(n, continued: first != none and first.last() != none and ids.position(x => x == id) >= ids.position(x => x == first.last()))
+}
 
 // network drawing: nodes (x, y, name), edges (from, to, label)
 #let net(nodes, edges, h, w: 100%, nw: 26pt) = block(width: w, height: h, above: 5pt, below: 5pt, breakable: false, {
