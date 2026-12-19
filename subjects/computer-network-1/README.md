@@ -6,11 +6,11 @@
 
 | Mục đích | PDF | Dùng thế nào |
 | --- | --- | --- |
-| **Bản chính để in thi** | [Exam Guide · 32 trang](docs/on-thi/CN1_ExamGuide.pdf) | Tiếng Anh; mỗi chương có lý thuyết trước, bài mẫu sau. In hai mặt: 16 tờ. Trang 1 là mục lục từng trang kèm từ khóa; trang 2 có bảng đổi byte, bit và tốc độ. |
+| **Bản chính để in thi** | [Exam Guide · 32 trang](docs/on-thi/CN1_ExamGuide.pdf) | Bản tiếng Anh. Mục lục trang 1 đánh dấu trang lý thuyết, bài tập hoặc kết hợp; bảng đổi byte, bit và tốc độ ở trang 2. In hai mặt: 16 tờ. |
 | **Tra nhanh bổ trợ** | [90-Minute Quick Reference · 6 trang](docs/on-thi/CN1_TraNhanh_90p.pdf) | Tiếng Anh. Mỗi dòng đi từ dấu hiệu trong đề → cách giải → ví dụ → trang tương ứng trong Exam Guide. Trang 1 có bảng đổi byte, bit và tốc độ (SI/IEC). In thêm 3 tờ hai mặt nếu cần. |
 | **Học ở nhà** | [Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) | Đọc kỹ khái niệm và ví dụ. Không cần in cả cuốn để đi thi. |
 
-Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản. In thêm **Tra nhanh** là tùy chọn (tổng 19 tờ hai mặt).
+Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản; **Tra nhanh** là tùy chọn. Chọn giấy **A4 dọc**, tỷ lệ **100%** (kích thước thực), **1 trang mỗi mặt**, lật theo **cạnh dài**. Cả hai bản cần **19 tờ** khi in hai mặt.
 
 ## Tài liệu khác
 
