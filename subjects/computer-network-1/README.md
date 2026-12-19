@@ -6,9 +6,9 @@
 
 | Mục đích | PDF | Dùng thế nào |
 | --- | --- | --- |
-| **Bản chính để in thi** | [Exam Guide · 32 trang](docs/on-thi/CN1_ExamGuide.pdf) | Lý thuyết và bài mẫu theo chương. In hai mặt: 16 tờ. Mở trang 1 để chọn dạng bài; xem trang 3 và 32 khi cần đổi đơn vị. |
-| **Tra nhanh bổ trợ** | [Tra nhanh 90 phút · 6 trang](docs/on-thi/CN1_TraNhanh_90p.pdf) | Mỗi trang một nhóm: TCP, IP, Reno, HTTP, định tuyến và LAN. Nếu cần tra lật nhanh, in thêm 3 tờ hai mặt. Trang 4 nhắc quy đổi cơ bản, không có bảng đổi byte đầy đủ. |
-| **Học ở nhà** | [Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) | Đọc kỹ khái niệm và ví dụ. Các số sau chữ “Đọc” trong bản tra nhanh chỉ trang trong bản này. Không cần in cả cuốn để đi thi. |
+| **Bản chính để in thi** | [Exam Guide · 32 trang](docs/on-thi/CN1_ExamGuide.pdf) | Tiếng Anh; mỗi chương có lý thuyết trước, bài mẫu sau. In hai mặt: 16 tờ. Trang 1 là mục lục, trang 2–3 và 32 hướng dẫn đổi đơn vị. |
+| **Tra nhanh bổ trợ** | [90-Minute Quick Reference · 6 trang](docs/on-thi/CN1_TraNhanh_90p.pdf) | Tiếng Anh, tra theo dạng bài: TCP, IP, Reno, HTTP, định tuyến và LAN. Trang 4 có bảng đổi byte, bit và tốc độ (SI/IEC). In thêm 3 tờ hai mặt nếu cần. |
+| **Học ở nhà** | [Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) | Đọc kỹ khái niệm và ví dụ. Dòng **Full Study Guide** trong bản tra nhanh chỉ trang ở bản này. Không cần in cả cuốn để đi thi. |
 
 Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản. In thêm **Tra nhanh** là tùy chọn (tổng 19 tờ hai mặt).
 
@@ -25,6 +25,9 @@ Cài [Typst](https://typst.app/). Từ thư mục gốc của kho:
 ```sh
 cd subjects/computer-network-1/docs/on-thi
 typst compile CN1_ExamGuide.typ CN1_ExamGuide.pdf
+typst compile CN1_TraNhanh_90p.typ CN1_TraNhanh_90p.pdf
 ```
 
-Mã nguồn và hình của **Tra nhanh** và các chương 1, 2, 4, 5, 6 của **Học từ đầu** nằm trong [`CN1_Nguon_HocVaTra.zip`](docs/on-thi/CN1_Nguon_HocVaTra.zip) (giải nén vào thư mục riêng rồi biên dịch `quick.typ` và `all.typ`). Chương 3 (trang 22–58) của **Học từ đầu** được biên dịch từ [`CN1_Chapter3_HocTuDau.typ`](docs/on-thi/CN1_Chapter3_HocTuDau.typ) cùng [`style.typ`](docs/on-thi/style.typ) rồi ghép vào sau trang 21 của bản xuất từ `all.typ`.
+Hai bản tiếng Anh dùng chung [`style.typ`](docs/on-thi/style.typ). Dùng [`CN1_TraNhanh_90p.typ`](docs/on-thi/CN1_TraNhanh_90p.typ) để xuất bản tra nhanh hiện tại; `quick.typ` trong ZIP là nguồn của bản cũ.
+
+Mã nguồn và hình của các chương 1, 2, 4, 5, 6 của **Học từ đầu** nằm trong [`CN1_Nguon_HocVaTra.zip`](docs/on-thi/CN1_Nguon_HocVaTra.zip) (giải nén vào thư mục riêng rồi biên dịch `all.typ`). Chương 3 (trang 22–58) được biên dịch từ [`CN1_Chapter3_HocTuDau.typ`](docs/on-thi/CN1_Chapter3_HocTuDau.typ) cùng `style.typ`, rồi ghép vào sau trang 21 của bản xuất từ `all.typ`.
