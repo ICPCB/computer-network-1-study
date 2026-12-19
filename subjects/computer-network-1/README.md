@@ -2,20 +2,24 @@
 
 [Ôn tập trên Study Hub](https://study-hub-opal-mu.vercel.app/subjects/computer-network-1/) · [Mục lục các môn](../../README.md)
 
-## Chọn tài liệu
+## Hai PDF dùng trong phòng thi
 
-| Mục đích | PDF | Dùng thế nào |
-| --- | --- | --- |
-| **Bản chính để in thi** | [Exam Guide · 36 trang](docs/on-thi/CN1_ExamGuide.pdf) | Bản tiếng Anh. Mục lục trang 1 dẫn tới phần lý thuyết và bài tập của từng chương; bảng đổi byte, bit và tốc độ ở trang 2. In hai mặt: 18 tờ. |
-| **Tra nhanh bổ trợ** | [90-Minute Quick Reference · 6 trang](docs/on-thi/CN1_TraNhanh_90p.pdf) | Tiếng Anh. Mỗi dòng đi từ dấu hiệu trong đề → cách giải → ví dụ → trang tương ứng trong Exam Guide. Trang 1 có bảng đổi byte, bit và tốc độ (SI/IEC). In thêm 3 tờ hai mặt nếu cần. |
-| **Học ở nhà** | [Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) | Đọc kỹ khái niệm và ví dụ. Không cần in cả cuốn để đi thi. |
+| Ưu tiên | Tên tệp | Số trang | In hai mặt |
+| --- | --- | ---: | ---: |
+| **Bản chính** | [`CN1_ExamGuide.pdf`](docs/on-thi/CN1_ExamGuide.pdf) — Exam Guide | 34 | 17 tờ |
+| **Tùy chọn** | [`CN1_TraNhanh_90p.pdf`](docs/on-thi/CN1_TraNhanh_90p.pdf) — Tra nhanh | 6 | 3 tờ |
+| **Cả hai** | | **40** | **20 tờ** |
 
-Nếu quy chế kỳ thi cho phép mang tài liệu, chỉ in **Exam Guide** khi muốn một bản; **Tra nhanh** là tùy chọn. Chọn giấy **A4 dọc**, tỷ lệ **100%** (kích thước thực), **1 trang mỗi mặt**, lật theo **cạnh dài**. Cả hai bản cần **21 tờ** khi in hai mặt.
+Nếu quy chế kỳ thi cho phép mang tài liệu, cách in ít giấy nhất mà vẫn có đủ lý thuyết và bài giải là chỉ in **Exam Guide**. Chọn **A4 dọc**, **100% (kích thước thực)**, **1 trang mỗi mặt**, in hai mặt và lật theo **cạnh dài**. Tra nhanh là chỉ mục theo từ khóa, dẫn đến trang tương ứng trong Exam Guide; chỉ in thêm nếu cần.
+
+## Học ở nhà, không thuộc bộ in
+
+[Học từ đầu chương 1–6 · 105 trang](docs/on-thi/CN1_HocTuDau_1-6.pdf) dùng để đọc kỹ khái niệm và ví dụ. Slide và đề bài tập nằm trong mục [Tài liệu khác](#tài-liệu-khác).
 
 ## Nguồn bài và hình
 
 - **Course**: diễn đạt lại bài có dữ kiện đã đối chiếu; **Adapted**: bài phỏng theo có thay dữ kiện hoặc câu hỏi; **Practice**: bài tự luyện. Không có đề thi thật đã được xác minh trong hai bản in.
-- Hình công khai được cắt từ [slide chính thức Kurose & Ross 8e](https://gaia.cs.umass.edu/kurose_ross/ppt.php) theo điều kiện ghi nguồn và bản quyền của tác giả: Go-Back-N (slide 3-74, Exam Guide tr. 15), Selective Repeat (3-78, tr. 16), count-to-infinity (5-51, tr. 31). © 1996–2025 J. F. Kurose và K. W. Ross. Không đưa slide nội bộ hoặc hình từ sách in lên kho.
+- Hình công khai được cắt từ [slide chính thức Kurose & Ross 8e](https://gaia.cs.umass.edu/kurose_ross/ppt.php) theo điều kiện ghi nguồn và bản quyền của tác giả: Go-Back-N (slide 3-74, Exam Guide tr. 14), Selective Repeat (3-78, tr. 15), count-to-infinity (5-51, tr. 30). © 1996–2025 J. F. Kurose và K. W. Ross. Không đưa slide nội bộ hoặc hình từ sách in lên kho.
 - Đồ thị Reno và sơ đồ VLSM/Dijkstra được vẽ lại theo dữ kiện, có ghi nguồn và trang đối chiếu. Không cần hình từ tài liệu riêng để làm các bài trong bản công khai.
 
 ## Tài liệu khác
